@@ -135,6 +135,13 @@ docker compose exec -T wordpress sh -c 'find /var/www/html/wp-content/themes/rag
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md) before opening a pull request.
 
+## Support
+
+Ragnamok Builder is free and open-source (GPL-2.0-or-later). If it saves you time or a subscription, you can support ongoing development here:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-29ABE0?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/mohalfan)
+[![Support on Trakteer](https://img.shields.io/badge/Support%20on-Trakteer-D62839?style=for-the-badge)](https://trakteer.id/mohalfan)
+
 ## License
 
 [GPL-2.0-or-later](LICENSE)
