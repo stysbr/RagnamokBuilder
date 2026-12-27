@@ -1,0 +1,31 @@
+{
+  "name": "ragnamok/ragnamok-builder",
+  "description": "AI-Agent-First WordPress Visual Website Builder Theme (clean-room, zero external lock-in).",
+  "type": "wordpress-theme",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.2"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Ragnamok\\": "src/Php/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Ragnamok\\Tests\\": "tests/Php/"
+    }
+  },
+  "scripts": {
+    "lint": "phpstan analyse --configuration=phpstan.neon",
+    "test": "phpunit --configuration=phpunit.xml.dist"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}

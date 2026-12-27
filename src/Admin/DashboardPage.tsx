@@ -1,0 +1,268 @@
+import { useEffect, useState } from 'react';
+import { ExternalLinkIcon, HeartIcon } from '@radix-ui/react-icons';
+import { RagnamokApiClient } from '@shared/apiClient';
+import type { AdminBootData } from './types';
+
+const SUPPORT_LINKS = [
+  {
+    id: 'kofi',
+    label: 'Support on Ko-fi',
+    href: 'https://ko-fi.com/mohalfan',
+  },
+  {
+    id: 'trakteer',
+    label: 'Support on Trakteer',
+    href: 'https://trakteer.id/mohalfan',
+  },
+] as const;
+
+const SUPPORT_CLIENT_COPY =
+  'Ragnamok Builder is free and open-source software (GPL-2.0). If you would like to support ongoing development, you can contribute via Ko-fi or Trakteer.';
+
+const SUPPORT_QUIPS = [
+  'No license keys, no locked features, no "Pro" badge nagging you. If Ragnamok saved you a subscription, buy the dev a coffee.',
+  'Built for free, powered by caffeine and questionable sleep habits. Tips are optional—bug reports without steps to reproduce are not.',
+  'Your client paid you. Ragnamok charged you $0. We both know how this math works.',
+] as const;
+
+function formatBytes(bytes: number): string {
+  if (bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
+  const stats = bootData.stats;
+  const urls = bootData.adminUrls;
+  const mcpReady = bootData.settings.enable_mcp_server && bootData.settings.mcp_token_configured;
+  const showJokes = !bootData.clientModeEnabled;
+  const [joke, setJoke] = useState(bootData.joke ?? '');
+  const [refreshingJoke, setRefreshingJoke] = useState(false);
+  const [supportQuip] = useState(
+    () => SUPPORT_QUIPS[Math.floor(Math.random() * SUPPORT_QUIPS.length)] ?? SUPPORT_QUIPS[0],
+  );
+
+  useEffect(() => {
+    if (!showJokes || !bootData.jokesNeedsRefresh) return;
+    const client = new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
+    const run = () => {
+      void client
+        .post<{ ok: boolean; jokes?: string[] }>('/personality/jokes/refresh', {})
+        .then((res) => {
+          if (res.ok && Array.isArray(res.jokes) && res.jokes.length > 0) {
+            setJoke(res.jokes[Math.floor(Math.random() * res.jokes.length)] ?? joke);
+          }
+        })
+        .catch(() => undefined);
+    };
+    const timer = window.setTimeout(run, 1200);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showJokes, bootData.jokesNeedsRefresh]);
+
+  const handleRefreshJoke = async () => {
+    if (!showJokes || refreshingJoke) return;
+    setRefreshingJoke(true);
+    try {
+      const client = new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
+      const res = await client.post<{ ok: boolean; jokes?: string[] }>('/personality/jokes/refresh', { force: true });
+      if (Array.isArray(res.jokes) && res.jokes.length > 0) {
+        setJoke(res.jokes[Math.floor(Math.random() * res.jokes.length)] ?? '');
+      }
+    } catch {
+      // Ignore offline errors quietly.
+    } finally {
+      setRefreshingJoke(false);
+    }
+  };
+
+  const cards = [
+    {
+      label: 'Pages Built',
+      value: stats?.pages_built ?? 0,
+      hint: 'Using Visual Builder',
+      href: urls?.openBuilder,
+    },
+    {
+      label: 'Templates',
+      value: stats?.templates_count ?? 0,
+      hint: 'Header, footer, popup, archive',
+      href: urls?.templates,
+    },
+    {
+      label: 'Components',
+      value: stats?.components_count ?? 0,
+      hint: 'Reusable design blocks',
+      href: urls?.openBuilder,
+    },
+    {
+      label: 'Submissions',
+      value: stats?.submissions_count ?? 0,
+      hint: 'Saved atomic form entries',
+      href: urls?.submissions,
+    },
+  ];
+
+  const checklist = [
+    {
+      done: (stats?.pages_built ?? 0) > 0,
+      title: 'Build your first page',
+      desc: 'Open Visual Builder and compose sections, CSS classes, and GSAP animations.',
+      cta: urls?.openBuilder ? { label: 'Open Visual Builder', href: urls.openBuilder } : null,
+    },
+    {
+      done: (stats?.templates_count ?? 0) > 0,
+      title: 'Set up global templates',
+      desc: 'Create reusable header, footer, or popup templates with display conditions.',
+      cta: urls?.newTemplate ? { label: 'Add Template', href: urls.newTemplate } : null,
+    },
+    {
+      done: mcpReady,
+      title: 'Connect AI Agent (optional)',
+      desc: `Enable the native MCP server (${stats?.mcp_tools_count ?? 27} tools) with a Bearer token.`,
+      cta: urls?.settings ? { label: 'Configure AI & MCP', href: `${urls.settings}#ai-mcp` } : null,
+    },
+  ];
+
+  return (
+    <div className="rgm-ed-stack">
+      <div className="rgm-ed-stats-grid">
+        {cards.map((card) => (
+          <a key={card.label} className="rgm-ed-stat-card" href={card.href || '#'}>
+            <span className="rgm-ed-stat-label">{card.label}</span>
+            <strong className="rgm-ed-stat-value">{card.value}</strong>
+            <span className="rgm-ed-stat-hint">{card.hint}</span>
+          </a>
+        ))}
+      </div>
+
+      <section className="rgm-ed-card">
+        <h2>Quick Actions</h2>
+        <div className="rgm-ed-row">
+          {urls?.openBuilder && (
+            <a className="button button-primary" href={urls.openBuilder}>
+              Open Visual Builder
+            </a>
+          )}
+          {urls?.newPage && (
+            <a className="button" href={urls.newPage}>
+              New Page
+            </a>
+          )}
+          {urls?.newTemplate && (
+            <a className="button" href={urls.newTemplate}>
+              New Template
+            </a>
+          )}
+          {urls?.globalStyles && (
+            <a className="button" href={urls.globalStyles}>
+              Global Styles
+            </a>
+          )}
+          {urls?.settings && (
+            <a className="button" href={`${urls.settings}#tools`}>
+              Tools &amp; Export
+            </a>
+          )}
+        </div>
+      </section>
+
+      <div className="rgm-ed-two-col">
+        <section className="rgm-ed-card">
+          <h2>Getting Started Checklist</h2>
+          <ul className="rgm-ed-checklist">
+            {checklist.map((item) => (
+              <li key={item.title} className={item.done ? 'is-done' : ''}>
+                <span className="rgm-ed-check-dot" aria-hidden="true">
+                  {item.done ? '✓' : '·'}
+                </span>
+                <div className="rgm-ed-check-body">
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </div>
+                {!item.done && item.cta && (
+                  <a className="button button-small" href={item.cta.href}>
+                    {item.cta.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="rgm-ed-card">
+          <h2>Runtime Snapshot</h2>
+          <dl className="rgm-ed-kv">
+            <div>
+              <dt>Theme</dt>
+              <dd>v{bootData.systemInfo.theme_version} · GPL-2.0</dd>
+            </div>
+            <div>
+              <dt>PHP / WordPress</dt>
+              <dd>
+                PHP {bootData.systemInfo.php_version} · WP {bootData.systemInfo.wordpress_version}
+              </dd>
+            </div>
+            <div>
+              <dt>Derived CSS Cache</dt>
+              <dd>
+                {stats?.css_cache_files ?? 0} file(s) ({formatBytes(stats?.css_cache_bytes ?? 0)})
+              </dd>
+            </div>
+            <div>
+              <dt>Uploads Writable</dt>
+              <dd className={stats?.uploads_writable ? 'rgm-ed-status--ok' : 'rgm-ed-status--err'}>
+                {stats?.uploads_writable ? 'Yes' : 'No'}
+              </dd>
+            </div>
+            <div>
+              <dt>SEO Mode</dt>
+              <dd>{bootData.seoPlugin ? `Delegated to ${bootData.seoPlugin}` : 'Built-in Ragnamok SEO'}</dd>
+            </div>
+            <div>
+              <dt>MCP Server</dt>
+              <dd>{mcpReady ? `Ready (${stats?.mcp_tools_count ?? 27} tools)` : 'Not configured'}</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section className="rgm-ed-card rgm-ed-support-card" aria-label="Support Ragnamok Builder">
+        <div className="rgm-ed-support-copy">
+          <h2 className="rgm-ed-support-title">
+            <span className="rgm-ed-support-icon" aria-hidden="true">
+              <HeartIcon width={14} height={14} />
+            </span>
+            <span>Support Ragnamok Builder</span>
+            <span className="rgm-ed-support-pill">Open Source · Free</span>
+          </h2>
+          <p>{bootData.clientModeEnabled ? SUPPORT_CLIENT_COPY : supportQuip}</p>
+        </div>
+        <div className="rgm-ed-support-links">
+          {SUPPORT_LINKS.map((link) => (
+            <a
+              key={link.href}
+              className={`rgm-ed-support-btn rgm-ed-support-btn--${link.id}`}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{link.label}</span>
+              <ExternalLinkIcon width={13} height={13} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {showJokes && joke && (
+        <section className="rgm-ed-card rgm-ed-joke-card">
+          <p>{joke}</p>
+          <button type="button" className="button button-small" disabled={refreshingJoke} onClick={() => void handleRefreshJoke()}>
+            {refreshingJoke ? 'Refreshing...' : 'Another joke'}
+          </button>
+        </section>
+      )}
+    </div>
+  );
+}

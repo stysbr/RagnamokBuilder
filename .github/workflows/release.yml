@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-theme:
+    name: Build & Package Installable Theme ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test -- --run
+      - run: npm run build
+      - name: Package ragnamok-builder.zip
+        run: |
+          mkdir -p /tmp/release/ragnamok-builder
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='vendor' \
+            --exclude='graphify-out' \
+            --exclude='tests' \
+            --exclude='docker-compose.yml' \
+            --exclude='.env*' \
+            ./ /tmp/release/ragnamok-builder/
+          (cd /tmp/release && zip -r "${GITHUB_WORKSPACE}/ragnamok-builder.zip" ragnamok-builder)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ragnamok-builder
+          path: ragnamok-builder.zip
+      - name: Attach ZIP to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ragnamok-builder.zip

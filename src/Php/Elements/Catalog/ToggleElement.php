@@ -1,0 +1,32 @@
+<?php
+declare(strict_types=1);
+
+namespace Ragnamok\Elements\Catalog;
+
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+use Ragnamok\Domain\ElementNode;
+use Ragnamok\Elements\AbstractElement;
+
+final class ToggleElement extends AbstractElement
+{
+    public function name(): string { return 'toggle'; }
+    public function label(): string { return 'Toggle'; }
+    public function category(): string { return 'interactive'; }
+
+    public function controls(): array
+    {
+        return [
+            'text' => ['type' => 'text', 'label' => 'Label', 'default' => 'Toggle'],
+        ];
+    }
+
+    public function render(ElementNode $node, string $childrenHtml = ''): string
+    {
+        $rawText = isset($node->settings['text']) && is_string($node->settings['text']) ? trim($node->settings['text']) : '';
+        $inner = $childrenHtml !== '' ? $childrenHtml : esc_html($rawText !== '' ? $rawText : 'Toggle');
+        return sprintf('<button%s type="button" data-rgm-toggle="true" aria-expanded="false">%s</button>', $this->renderRootAttrs($node, ['rgm-toggle']), $inner);
+    }
+}

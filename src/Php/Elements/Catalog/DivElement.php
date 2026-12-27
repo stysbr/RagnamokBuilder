@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+
+namespace Ragnamok\Elements\Catalog;
+
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+use Ragnamok\Domain\ElementNode;
+use Ragnamok\Elements\AbstractElement;
+
+final class DivElement extends AbstractElement
+{
+    public function name(): string { return 'div'; }
+    public function label(): string { return 'Div'; }
+    public function category(): string { return 'layout'; }
+    public function isNestable(): bool { return true; }
+
+    public function controls(): array
+    {
+        return [
+            'tag' => ['type' => 'select', 'default' => 'div', 'options' => ['div', 'span', 'a', 'li', 'figure', 'figcaption', 'article', 'aside']],
+        ];
+    }
+
+    public function render(ElementNode $node, string $childrenHtml = ''): string
+    {
+        $tag = $this->resolveTag($node, 'div');
+        $attrs = $this->renderRootAttrs($node, ['rgm-div']);
+
+        return sprintf('<%1$s%2$s>%3$s</%1$s>', $tag, $attrs, $childrenHtml);
+    }
+}
