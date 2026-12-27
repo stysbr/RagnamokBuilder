@@ -27,6 +27,7 @@ export function BorderShadowControlGroup({ read, scope, forceOpen = false, onPat
     <AccordionGroup title="Border & Shadow" forceOpen={forceOpen} hasActive={hasAny} scope={scope} onResetGroup={() => onReset(BORDER_KEYS)}>
       <SpacingBoxControl
         label="Border Width"
+        varFilter="borderWidth"
         value={box(read('_borderWidth'))}
         scope={scope}
         onChange={(next) => onPatch({ _borderWidth: next })}
@@ -50,6 +51,7 @@ export function BorderShadowControlGroup({ read, scope, forceOpen = false, onPat
       </PropertyField>
       <SpacingBoxControl
         label="Border Radius"
+        varFilter="radius"
         value={box(read('_borderRadiusBox'))}
         sideLabels={['Top Left', 'Top Right', 'Bottom Right', 'Bottom Left']}
         scope={scope}
@@ -57,7 +59,7 @@ export function BorderShadowControlGroup({ read, scope, forceOpen = false, onPat
         onReset={() => onReset(['_borderRadiusBox'])}
       />
       <PropertyField label="Shorthand Radius" modified={hasValue(read('_borderRadius'))} scope={scope} onReset={() => onReset(['_borderRadius'])}>
-        <UnitValueInput value={str(read('_borderRadius'))} placeholder="12px" onChange={(v) => onPatch({ _borderRadius: v })} />
+        <UnitValueInput varFilter="radius" value={str(read('_borderRadius'))} placeholder="12px" onChange={(v) => onPatch({ _borderRadius: v })} />
       </PropertyField>
       <PropertyField label="Box Shadow" modified={hasValue(read('_boxShadow'))} scope={scope} onReset={() => onReset(['_boxShadow'])}>
         <input list={CSS_VARS_DATALIST_ID} value={str(read('_boxShadow'))} placeholder="0 12px 30px rgba(0,0,0,.25)" onChange={(e) => onPatch({ _boxShadow: e.target.value })} />

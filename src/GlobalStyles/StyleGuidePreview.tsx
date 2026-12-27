@@ -49,7 +49,7 @@ export function StyleGuidePreview({ styles }: { styles: GlobalStylesState }) {
     return () => iframe.removeEventListener('load', sync);
   }, []);
 
-  const swatches = styles.palettes.flatMap((p) => p.colors);
+  const swatches = styles.palettes.flatMap((p) => (Array.isArray(p.colors) ? p.colors : []));
 
   return (
     <aside className="rgm-gs-preview" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -77,13 +77,16 @@ export function StyleGuidePreview({ styles }: { styles: GlobalStylesState }) {
           <div className="rgm-gs-spec-block">
             <div className="rgm-gs-spec-label">COLOR PALETTES ({swatches.length})</div>
             <div className="rgm-gs-swatch-grid">
-              {swatches.map((sw, i) => (
-                <div key={`${sw.id}-${i}`} className="rgm-gs-swatch-card">
-                  <div className="rgm-gs-swatch-chip" style={{ background: sw.raw }} />
-                  <strong>{sw.name}</strong>
-                  <code>{sw.raw}</code>
-                </div>
-              ))}
+              {swatches.map((sw, i) => {
+                const raw = typeof sw.raw === 'string' ? sw.raw : typeof (sw as { value?: string }).value === 'string' ? (sw as { value?: string }).value! : '';
+                return (
+                  <div key={`${sw.id}-${i}`} className="rgm-gs-swatch-card">
+                    <div className="rgm-gs-swatch-chip" style={{ background: raw }} />
+                    <strong>{sw.name}</strong>
+                    <code>{raw}</code>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

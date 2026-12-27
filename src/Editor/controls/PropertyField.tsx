@@ -6,10 +6,11 @@ interface PropertyFieldProps {
   modified?: boolean;
   scope?: ActiveScopeKind;
   onReset?: () => void;
+  action?: ReactNode;
   children: ReactNode;
 }
 
-export function PropertyField({ label, modified = false, scope = 'id', onReset, children }: PropertyFieldProps) {
+export function PropertyField({ label, modified = false, scope = 'id', onReset, action, children }: PropertyFieldProps) {
   return (
     <div className="rgm-ed-prop">
       <div className="rgm-ed-prop__head">
@@ -17,10 +18,15 @@ export function PropertyField({ label, modified = false, scope = 'id', onReset, 
           {modified && <span className={`rgm-ed-mdot rgm-ed-mdot--${scope}`} title={`Modified on ${scope}`} />}
           {label}
         </span>
-        {modified && onReset && (
-          <button type="button" className="rgm-ed-reset-btn" onClick={onReset} title={`Reset ${label}`}>
-            ×
-          </button>
+        {(action || (modified && onReset)) && (
+          <span className="rgm-ed-prop__actions">
+            {action}
+            {modified && onReset && (
+              <button type="button" className="rgm-ed-reset-btn" onClick={onReset} title={`Reset ${label}`}>
+                ×
+              </button>
+            )}
+          </span>
         )}
       </div>
       {children}

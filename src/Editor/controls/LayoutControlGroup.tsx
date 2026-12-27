@@ -70,8 +70,8 @@ export function LayoutControlGroup({
 
   return (
     <AccordionGroup title="Layout & Spacing" defaultOpen forceOpen={forceOpen} hasActive={hasAny} scope={scope} onResetGroup={() => onReset(LAYOUT_KEYS)}>
-      <SpacingBoxControl label="Padding" value={read('_padding') as SpacingBoxValue | undefined} scope={scope} onChange={(v) => onPatch({ _padding: v })} onReset={() => onReset(['_padding'])} />
-      <SpacingBoxControl label="Margin" value={read('_margin') as SpacingBoxValue | undefined} scope={scope} onChange={(v) => onPatch({ _margin: v })} onReset={() => onReset(['_margin'])} />
+      <SpacingBoxControl label="Padding" varFilter="padding" value={read('_padding') as SpacingBoxValue | undefined} scope={scope} onChange={(v) => onPatch({ _padding: v })} onReset={() => onReset(['_padding'])} />
+      <SpacingBoxControl label="Margin" varFilter="margin" value={read('_margin') as SpacingBoxValue | undefined} scope={scope} onChange={(v) => onPatch({ _margin: v })} onReset={() => onReset(['_margin'])} />
 
       <PropertyField label="Display" modified={hasValue(display)} scope={scope} onReset={() => onReset(['_display'])}>
         <select value={display} onChange={(e) => togglePatch('_display', e.target.value)}>
@@ -169,15 +169,15 @@ export function LayoutControlGroup({
       )}
 
       <PropertyField label="Gap" modified={hasValue(read('_gap'))} scope={scope} onReset={() => onReset(['_gap'])}>
-        <UnitValueInput value={str(read('_gap'))} placeholder={str(effective('_gap')) || '1rem'} defaultUnit="rem" onChange={(v) => onPatch({ _gap: v })} />
+        <UnitValueInput varFilter="gap" value={str(read('_gap'))} placeholder={str(effective('_gap')) || '1rem'} defaultUnit="rem" onChange={(v) => onPatch({ _gap: v })} />
       </PropertyField>
 
       <div className="rgm-ed-row">
         <PropertyField label="Row Gap" modified={hasValue(read('_rowGap'))} scope={scope} onReset={() => onReset(['_rowGap'])}>
-          <UnitValueInput value={str(read('_rowGap'))} placeholder="auto" onChange={(v) => onPatch({ _rowGap: v })} />
+          <UnitValueInput varFilter="gap" value={str(read('_rowGap'))} placeholder="auto" onChange={(v) => onPatch({ _rowGap: v })} />
         </PropertyField>
         <PropertyField label="Col Gap" modified={hasValue(read('_columnGap'))} scope={scope} onReset={() => onReset(['_columnGap'])}>
-          <UnitValueInput value={str(read('_columnGap'))} placeholder="auto" onChange={(v) => onPatch({ _columnGap: v })} />
+          <UnitValueInput varFilter="gap" value={str(read('_columnGap'))} placeholder="auto" onChange={(v) => onPatch({ _columnGap: v })} />
         </PropertyField>
       </div>
 
@@ -193,27 +193,27 @@ export function LayoutControlGroup({
       </PropertyField>
 
       <PropertyField label="Width" modified={hasValue(read('_width'))} scope={scope} onReset={() => onReset(['_width'])}>
-        <UnitValueInput value={str(read('_width'))} placeholder={str(effective('_width')) || '100%'} defaultUnit="%" onChange={(v) => onPatch({ _width: v })} />
+        <UnitValueInput varFilter="width" value={str(read('_width'))} placeholder={str(effective('_width')) || '100%'} defaultUnit="%" onChange={(v) => onPatch({ _width: v })} />
       </PropertyField>
 
       <PropertyField label="Max Width" modified={hasValue(read('_maxWidth'))} scope={scope} onReset={() => onReset(['_maxWidth'])}>
-        <UnitValueInput value={str(read('_maxWidth'))} placeholder={str(effective('_maxWidth')) || '1140px'} onChange={(v) => onPatch({ _maxWidth: v })} />
+        <UnitValueInput varFilter="width" value={str(read('_maxWidth'))} placeholder={str(effective('_maxWidth')) || '1140px'} onChange={(v) => onPatch({ _maxWidth: v })} />
       </PropertyField>
 
       <PropertyField label="Min Width" modified={hasValue(read('_minWidth'))} scope={scope} onReset={() => onReset(['_minWidth'])}>
-        <UnitValueInput value={str(read('_minWidth'))} placeholder="auto" onChange={(v) => onPatch({ _minWidth: v })} />
+        <UnitValueInput varFilter="width" value={str(read('_minWidth'))} placeholder="auto" onChange={(v) => onPatch({ _minWidth: v })} />
       </PropertyField>
 
       <PropertyField label="Height" modified={hasValue(read('_height'))} scope={scope} onReset={() => onReset(['_height'])}>
-        <UnitValueInput value={str(read('_height'))} placeholder="auto" onChange={(v) => onPatch({ _height: v })} />
+        <UnitValueInput varFilter="height" value={str(read('_height'))} placeholder="auto" onChange={(v) => onPatch({ _height: v })} />
       </PropertyField>
 
       <div className="rgm-ed-row">
         <PropertyField label="Min Height" modified={hasValue(read('_minHeight'))} scope={scope} onReset={() => onReset(['_minHeight'])}>
-          <UnitValueInput value={str(read('_minHeight'))} placeholder="auto" onChange={(v) => onPatch({ _minHeight: v })} />
+          <UnitValueInput varFilter="height" value={str(read('_minHeight'))} placeholder="auto" onChange={(v) => onPatch({ _minHeight: v })} />
         </PropertyField>
         <PropertyField label="Max Height" modified={hasValue(read('_maxHeight'))} scope={scope} onReset={() => onReset(['_maxHeight'])}>
-          <UnitValueInput value={str(read('_maxHeight'))} placeholder="none" onChange={(v) => onPatch({ _maxHeight: v })} />
+          <UnitValueInput varFilter="height" value={str(read('_maxHeight'))} placeholder="none" onChange={(v) => onPatch({ _maxHeight: v })} />
         </PropertyField>
       </div>
 

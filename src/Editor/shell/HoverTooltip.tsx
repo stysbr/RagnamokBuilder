@@ -7,9 +7,12 @@ interface TipState {
   y: number;
 }
 
+const SHOW_DELAY_MS = 550;
+const TOOL_SELECTOR = 'button[title], button[data-rgm-tip], [role="tab"][title], [role="tab"][data-rgm-tip], [role="menuitem"][title], [role="menuitem"][data-rgm-tip], a[title], a[data-rgm-tip]';
+
 /**
- * Lightweight instant floating cursor tooltip for all controls inside `.rgm-ed-shell`.
- * Temporarily moves `title` to `data-rgm-tip` on hover so native slow tooltips never double-fire.
+ * Calm floating tooltip for toolbar/feature buttons and icons inside `.rgm-ed-shell`.
+ * Skips the canvas and non-button elements, and only appears after the cursor pauses.
  */
 export function HoverTooltip() {
   const [tip, setTip] = useState<TipState | null>(null);
@@ -41,9 +44,30 @@ export function HoverTooltip() {
       setTip(null);
     };
 
+    const scheduleFor = (target: HTMLElement, text: string) => {
+      clearTimer();
+      timerRef.current = window.setTimeout(() => {
+        if (activeElRef.current !== target) return;
+        const rect = target.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const top = rect.bottom + 8 + 28 > window.innerHeight - 8
+          ? Math.max(8, rect.top - 32)
+          : rect.bottom + 8;
+        setTip({ text, x: centerX, y: top });
+        timerRef.current = null;
+      }, SHOW_DELAY_MS);
+    };
+
+    const findEligibleTool = (rawTarget: EventTarget | null): HTMLElement | null => {
+      const el = (rawTarget as HTMLElement | null)?.closest?.(TOOL_SELECTOR) as HTMLElement | null;
+      if (!el || !el.closest('.rgm-ed-shell')) return null;
+      if (el.closest('.rgm-ed-canvas-wrap, .rgm-ed-canvas, iframe')) return null;
+      return el;
+    };
+
     const onPointerOver = (e: PointerEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest?.('[title], [data-rgm-tip]') as HTMLElement | null;
-      if (!target || !target.closest('.rgm-ed-shell')) {
+      const target = findEligibleTool(e.target);
+      if (!target) {
         hide();
         return;
       }
@@ -56,19 +80,16 @@ export function HoverTooltip() {
       target.setAttribute('data-rgm-tip', text);
       target.removeAttribute('title');
       activeElRef.current = target;
-
-      const x = e.clientX;
-      const y = e.clientY;
-      timerRef.current = window.setTimeout(() => {
-        setTip({ text, x, y });
-      }, 80);
+      scheduleFor(target, text);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (!activeElRef.current) return;
-      const nextX = e.clientX;
-      const nextY = e.clientY;
-      setTip((prev) => (prev ? { ...prev, x: nextX, y: nextY } : null));
+    const onPointerMove = () => {
+      const target = activeElRef.current;
+      if (!target || tipRef.current) return;
+      const text = (target.getAttribute('data-rgm-tip') ?? '').trim();
+      if (!text) return;
+      // Reset delay while cursor is still moving so tooltip only appears once pointer rests.
+      scheduleFor(target, text);
     };
 
     const onPointerOut = (e: PointerEvent) => {
@@ -78,11 +99,16 @@ export function HoverTooltip() {
       hide();
     };
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') hide();
+    };
+
     document.addEventListener('pointerover', onPointerOver, true);
     document.addEventListener('pointermove', onPointerMove, true);
     document.addEventListener('pointerout', onPointerOut, true);
     document.addEventListener('pointerdown', hide, true);
     document.addEventListener('scroll', hide, true);
+    document.addEventListener('keydown', onKeyDown, true);
     return () => {
       hide();
       document.removeEventListener('pointerover', onPointerOver, true);
@@ -90,26 +116,21 @@ export function HoverTooltip() {
       document.removeEventListener('pointerout', onPointerOut, true);
       document.removeEventListener('pointerdown', hide, true);
       document.removeEventListener('scroll', hide, true);
+      document.removeEventListener('keydown', onKeyDown, true);
     };
   }, []);
 
   if (!tip) return null;
 
   const estW = Math.min(280, tip.text.length * 6.5 + 18);
-  const estH = 26;
-  const left = tip.x + 12 + estW > window.innerWidth - 8
-    ? Math.max(8, tip.x - estW - 10)
-    : tip.x + 12;
-  const top = tip.y + 18 + estH > window.innerHeight - 8
-    ? Math.max(8, tip.y - estH - 10)
-    : tip.y + 18;
+  const left = Math.min(Math.max(8 + estW / 2, tip.x), window.innerWidth - 8 - estW / 2);
 
   return createPortal(
     <div
       ref={tipRef}
       className="rgm-hover-tip"
       role="tooltip"
-      style={{ left, top }}
+      style={{ left, top: tip.y, transform: 'translateX(-50%)' }}
     >
       {tip.text}
     </div>,

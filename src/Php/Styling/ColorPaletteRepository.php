@@ -18,7 +18,7 @@ final class ColorPaletteRepository
     {
         $stored = get_option(self::OPTION_NAME, []);
         if (is_array($stored) && $stored !== []) {
-            return array_values($stored);
+            return $this->normalize($stored);
         }
 
         return self::defaults();
@@ -29,7 +29,44 @@ final class ColorPaletteRepository
      */
     public function save(array $palettes): bool
     {
-        return update_option(self::OPTION_NAME, array_values($palettes), false);
+        return update_option(self::OPTION_NAME, $this->normalize($palettes), false);
+    }
+
+    /**
+     * Normalize stored palettes so every swatch exposes a string `raw` field (accepting legacy `value` keys).
+     *
+     * @param array<int|string, mixed> $palettes
+     * @return list<array{id: string, name: string, colors: list<array{id: string, name: string, raw: string}>}>
+     */
+    private function normalize(array $palettes): array
+    {
+        $out = [];
+        foreach ($palettes as $palette) {
+            if (!is_array($palette)) {
+                continue;
+            }
+            $colors = [];
+            $rawColors = isset($palette['colors']) && is_array($palette['colors']) ? $palette['colors'] : [];
+            foreach ($rawColors as $swatch) {
+                if (!is_array($swatch)) {
+                    continue;
+                }
+                $raw = isset($swatch['raw']) && is_string($swatch['raw'])
+                    ? $swatch['raw']
+                    : (isset($swatch['value']) && is_string($swatch['value']) ? $swatch['value'] : '');
+                $colors[] = [
+                    'id' => isset($swatch['id']) && is_string($swatch['id']) ? $swatch['id'] : '',
+                    'name' => isset($swatch['name']) && is_string($swatch['name']) ? $swatch['name'] : '',
+                    'raw' => $raw,
+                ];
+            }
+            $out[] = [
+                'id' => isset($palette['id']) && is_string($palette['id']) ? $palette['id'] : 'default',
+                'name' => isset($palette['name']) && is_string($palette['name']) ? $palette['name'] : 'Palette',
+                'colors' => $colors,
+            ];
+        }
+        return $out !== [] ? $out : self::defaults();
     }
 
     /**

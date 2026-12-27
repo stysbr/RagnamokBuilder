@@ -230,7 +230,7 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
         )}
       </PropertyField>
       <PropertyField label="Font Size" modified={hasValue(read('_fontSize'))} scope={scope} onReset={() => onReset(['_fontSize'])}>
-        <UnitValueInput value={str(read('_fontSize'))} placeholder="1rem / clamp(...)" defaultUnit="rem" onChange={(v) => onPatch({ _fontSize: v })} />
+        <UnitValueInput varFilter="fontSize" value={str(read('_fontSize'))} placeholder="1rem / clamp(...)" defaultUnit="rem" onChange={(v) => onPatch({ _fontSize: v })} />
       </PropertyField>
       <div className="rgm-ed-row">
         <PropertyField label="Weight" modified={hasValue(read('_fontWeight'))} scope={scope} onReset={() => onReset(['_fontWeight'])}>
@@ -240,11 +240,11 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
           </select>
         </PropertyField>
         <PropertyField label="Line Height" modified={hasValue(read('_lineHeight'))} scope={scope} onReset={() => onReset(['_lineHeight'])}>
-          <UnitValueInput value={str(read('_lineHeight'))} placeholder="1.5" allowUnitless defaultUnit="" onChange={(v) => onPatch({ _lineHeight: v })} />
+          <UnitValueInput varFilter="lineHeight" value={str(read('_lineHeight'))} placeholder="1.5" allowUnitless defaultUnit="" onChange={(v) => onPatch({ _lineHeight: v })} />
         </PropertyField>
       </div>
       <PropertyField label="Letter Spacing" modified={hasValue(read('_letterSpacing'))} scope={scope} onReset={() => onReset(['_letterSpacing'])}>
-        <UnitValueInput value={str(read('_letterSpacing'))} placeholder="-0.02em" defaultUnit="em" onChange={(v) => onPatch({ _letterSpacing: v })} />
+        <UnitValueInput varFilter="letterSpacing" value={str(read('_letterSpacing'))} placeholder="-0.02em" defaultUnit="em" onChange={(v) => onPatch({ _letterSpacing: v })} />
       </PropertyField>
       <PropertyField label="Text Align" modified={hasValue(read('_textAlign'))} scope={scope} onReset={() => onReset(['_textAlign'])}>
         <IconButtonGroup

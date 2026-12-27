@@ -4,6 +4,21 @@ All notable changes to **Ragnamok Builder** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-27
+
+### Added
+- Column layout preset picker on the empty canvas (`1`, `50/50`, `3`, `4`, `33/67`, `67/33`, `25/50/25`) with visual bar previews.
+- Inline steppers (`▲`/`▼` + `ArrowUp`/`ArrowDown`, `Shift` for ×10), automatic `auto` normalization, `clamp()`/`calc()` expression support, and live typed variable autocomplete in `UnitValueInput`.
+- Strict property-scoped CSS variable filtering (`padding`, `margin`, `gap`, `radius`, `borderWidth`, `width`, `height`, `fontSize`, `lineHeight`, `letterSpacing`, `color`) across both inline autocomplete and the globe picker.
+
+### Changed
+- `SpacingBoxControl` (`Padding`, `Margin`, `Border Width`, `Border Radius`) now uses `UnitValueInput` per side, collapses to a single input when linked, and expands to 4 independent side rows when unlinked.
+- `HoverTooltip` now targets buttons/tool icons only, excludes the canvas iframe area, waits 550ms after the cursor stops, and anchors cleanly to the button.
+- Empty canvas **Templates** and **Layout Guide (`?`)** buttons are marked as *Coming soon* until those workflows ship.
+
+### Fixed
+- Blank screen when opening Global Styles caused by palette swatches stored with legacy `value` instead of `raw`; normalized in `ColorPaletteRepository` and guarded in `PalettesSection` and `StyleGuidePreview`.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

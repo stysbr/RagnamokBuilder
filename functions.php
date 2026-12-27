@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('RAGNAMOK_VERSION', '0.1.0');
+define('RAGNAMOK_VERSION', '0.1.1');
 define('RAGNAMOK_THEME_DIR', get_template_directory());
 define('RAGNAMOK_THEME_URI', get_template_directory_uri());
 
