@@ -71,6 +71,10 @@ Log into WP Admin -> **Pages**, hover a page, and click **Edit with Ragnamok**, 
 /?ragnamok=run&post_id=<POST_ID>
 ```
 
+### 4. Starter Child Theme (Recommended)
+
+A ready-to-use starter child theme is included at [`child-theme/ragnamok-builder-child/`](child-theme/ragnamok-builder-child/). Zip that folder and upload it via **Appearance -> Themes -> Add New -> Upload Theme** to safely add custom CSS, JavaScript, and PHP hooks without losing changes on parent theme updates.
+
 ---
 
 ## Connecting AI Agents via Native MCP
