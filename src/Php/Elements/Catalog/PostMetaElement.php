@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class PostMetaElement extends AbstractElement
 {
@@ -37,19 +37,19 @@ final class PostMetaElement extends AbstractElement
         if ($showAuthor && function_exists('get_the_author')) {
             $author = get_the_author();
             if ($author !== '') {
-                $parts[] = '<span class="rgm-meta-author">' . esc_html($author) . '</span>';
+                $parts[] = '<span class="rgmx-meta-author">' . esc_html($author) . '</span>';
             }
         }
         if ($showDate && function_exists('get_the_date')) {
             $date = get_the_date();
             if (is_string($date) && $date !== '') {
-                $parts[] = sprintf('<time class="rgm-meta-date" datetime="%s">%s</time>', esc_attr((string) get_the_date('c')), esc_html($date));
+                $parts[] = sprintf('<time class="rgmx-meta-date" datetime="%s">%s</time>', esc_attr((string) get_the_date('c')), esc_html($date));
             }
         }
         if ($showCats && function_exists('get_the_category_list')) {
             $cats = get_the_category_list(', ');
             if (is_string($cats) && $cats !== '') {
-                $parts[] = '<span class="rgm-meta-cats">' . wp_kses_post($cats) . '</span>';
+                $parts[] = '<span class="rgmx-meta-cats">' . wp_kses_post($cats) . '</span>';
             }
         }
 
@@ -57,10 +57,10 @@ final class PostMetaElement extends AbstractElement
             return '';
         }
 
-        $sepHtml = sprintf(' <span class="rgm-meta-sep" aria-hidden="true">%s</span> ', esc_html($sep));
+        $sepHtml = sprintf(' <span class="rgmx-meta-sep" aria-hidden="true">%s</span> ', esc_html($sep));
         return sprintf(
             '<div%s>%s</div>',
-            $this->renderRootAttrs($node, ['rgm-post-meta']),
+            $this->renderRootAttrs($node, ['rgmx-post-meta']),
             implode($sepHtml, $parts)
         );
     }

@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\WooCommerce;
+namespace Ragnamox\WooCommerce;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\DynamicData\DynamicDataParser;
+use Ragnamox\DynamicData\DynamicDataParser;
 
 final class WooBootstrap
 {
@@ -66,7 +66,7 @@ final class WooBootstrap
             if (!$product || !method_exists($product, 'is_in_stock')) {
                 return '';
             }
-            return esc_html($product->is_in_stock() ? __('In stock', 'ragnamok') : __('Out of stock', 'ragnamok'));
+            return esc_html($product->is_in_stock() ? __('In stock', 'ragnamox') : __('Out of stock', 'ragnamox'));
         });
     }
 

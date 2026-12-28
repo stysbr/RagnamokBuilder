@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp;
+namespace Ragnamox\Mcp;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Rest\BaseController;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Rest\BaseController;
+use Ragnamox\Storage\SaveCoordinator;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;

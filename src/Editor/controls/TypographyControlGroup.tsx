@@ -106,7 +106,7 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
   return (
     <AccordionGroup title="Typography" forceOpen={forceOpen} hasActive={hasAny} scope={scope} onResetGroup={() => onReset(TYPO_KEYS)}>
       <PropertyField label="Color" modified={hasValue(read('_color'))} scope={scope} onReset={() => onReset(['_color'])}>
-        <ColorTokenInput value={str(read('_color'))} placeholder="var(--rgm-text)" onChange={(v) => onPatch({ _color: v })} />
+        <ColorTokenInput value={str(read('_color'))} placeholder="var(--rgmx-text)" onChange={(v) => onPatch({ _color: v })} />
       </PropertyField>
       <PropertyField label="Font Family" modified={hasValue(read('_fontFamily'))} scope={scope} onReset={() => { setCustomFontMode(false); setBrowseGoogleMode(false); onReset(['_fontFamily']); }}>
         <select
@@ -181,37 +181,37 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
                 }}
                 style={{ flex: 1 }}
               />
-              <button type="button" className="rgm-ed-btn" onClick={() => setBrowseGoogleMode(false)} title="Cancel">×</button>
+              <button type="button" className="rgmx-ed-btn" onClick={() => setBrowseGoogleMode(false)} title="Cancel">×</button>
             </div>
             <div
               style={{
                 maxHeight: 160,
                 overflowY: 'auto',
-                border: '1px solid var(--rgm-ui-border-strong)',
+                border: '1px solid var(--rgmx-ui-border-strong)',
                 borderRadius: 6,
-                background: 'var(--rgm-ui-panel)',
+                background: 'var(--rgmx-ui-panel)',
                 display: 'flex',
                 flexDirection: 'column',
               }}
             >
               {filteredGoogleCatalog.length === 0 ? (
-                <span style={{ fontSize: 11, color: 'var(--rgm-ui-muted)', padding: '6px 8px' }}>No matching fonts.</span>
+                <span style={{ fontSize: 11, color: 'var(--rgmx-ui-muted)', padding: '6px 8px' }}>No matching fonts.</span>
               ) : (
                 <>
                   {filteredGoogleCatalog.map((f) => (
                     <button
                       key={f.family}
                       type="button"
-                      className="rgm-ed-btn"
+                      className="rgmx-ed-btn"
                       style={{ justifyContent: 'space-between', height: 26, padding: '0 8px', border: 'none', borderRadius: 0, background: 'transparent' }}
                       onClick={() => applyCatalogFont(f.family)}
                     >
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.family}</span>
-                      <small style={{ fontSize: 9.5, color: 'var(--rgm-ui-muted)' }}>{f.category}</small>
+                      <small style={{ fontSize: 9.5, color: 'var(--rgmx-ui-muted)' }}>{f.category}</small>
                     </button>
                   ))}
                   {totalGoogleMatches > filteredGoogleCatalog.length && (
-                    <span style={{ fontSize: 10, color: 'var(--rgm-ui-muted)', padding: '4px 8px', borderTop: '1px solid var(--rgm-ui-border)' }}>
+                    <span style={{ fontSize: 10, color: 'var(--rgmx-ui-muted)', padding: '4px 8px', borderTop: '1px solid var(--rgmx-ui-border)' }}>
                       Showing {filteredGoogleCatalog.length} of {totalGoogleMatches.toLocaleString()} — refine search
                     </span>
                   )}
@@ -232,7 +232,7 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
       <PropertyField label="Font Size" modified={hasValue(read('_fontSize'))} scope={scope} onReset={() => onReset(['_fontSize'])}>
         <UnitValueInput varFilter="fontSize" value={str(read('_fontSize'))} placeholder="1rem / clamp(...)" defaultUnit="rem" onChange={(v) => onPatch({ _fontSize: v })} />
       </PropertyField>
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Weight" modified={hasValue(read('_fontWeight'))} scope={scope} onReset={() => onReset(['_fontWeight'])}>
           <select value={str(read('_fontWeight'))} onChange={(e) => onPatch({ _fontWeight: e.target.value })}>
             <option value="">Default</option>
@@ -274,7 +274,7 @@ export function TypographyControlGroup({ read, scope, forceOpen = false, onPatch
           ]}
         />
       </PropertyField>
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Transform" modified={hasValue(read('_textTransform'))} scope={scope} onReset={() => onReset(['_textTransform'])}>
           <select value={str(read('_textTransform'))} onChange={(e) => onPatch({ _textTransform: e.target.value })}>
             <option value="">Default</option>

@@ -8,10 +8,10 @@ interface TipState {
 }
 
 const SHOW_DELAY_MS = 550;
-const TOOL_SELECTOR = 'button[title], button[data-rgm-tip], [role="tab"][title], [role="tab"][data-rgm-tip], [role="menuitem"][title], [role="menuitem"][data-rgm-tip], a[title], a[data-rgm-tip]';
+const TOOL_SELECTOR = 'button[title], button[data-rgmx-tip], [role="tab"][title], [role="tab"][data-rgmx-tip], [role="menuitem"][title], [role="menuitem"][data-rgmx-tip], a[title], a[data-rgmx-tip]';
 
 /**
- * Calm floating tooltip for toolbar/feature buttons and icons inside `.rgm-ed-shell`.
+ * Calm floating tooltip for toolbar/feature buttons and icons inside `.rgmx-ed-shell`.
  * Skips the canvas and non-button elements, and only appears after the cursor pauses.
  */
 export function HoverTooltip() {
@@ -30,10 +30,10 @@ export function HoverTooltip() {
 
     const restoreTitle = (el: HTMLElement | null) => {
       if (!el) return;
-      const saved = el.getAttribute('data-rgm-tip');
+      const saved = el.getAttribute('data-rgmx-tip');
       if (saved !== null) {
         el.setAttribute('title', saved);
-        el.removeAttribute('data-rgm-tip');
+        el.removeAttribute('data-rgmx-tip');
       }
     };
 
@@ -60,8 +60,8 @@ export function HoverTooltip() {
 
     const findEligibleTool = (rawTarget: EventTarget | null): HTMLElement | null => {
       const el = (rawTarget as HTMLElement | null)?.closest?.(TOOL_SELECTOR) as HTMLElement | null;
-      if (!el || !el.closest('.rgm-ed-shell')) return null;
-      if (el.closest('.rgm-ed-canvas-wrap, .rgm-ed-canvas, iframe')) return null;
+      if (!el || !el.closest('.rgmx-ed-shell')) return null;
+      if (el.closest('.rgmx-ed-canvas-wrap, .rgmx-ed-canvas, iframe')) return null;
       return el;
     };
 
@@ -74,10 +74,10 @@ export function HoverTooltip() {
       if (activeElRef.current === target) return;
 
       hide();
-      const text = (target.getAttribute('data-rgm-tip') ?? target.getAttribute('title') ?? '').trim();
+      const text = (target.getAttribute('data-rgmx-tip') ?? target.getAttribute('title') ?? '').trim();
       if (!text) return;
 
-      target.setAttribute('data-rgm-tip', text);
+      target.setAttribute('data-rgmx-tip', text);
       target.removeAttribute('title');
       activeElRef.current = target;
       scheduleFor(target, text);
@@ -86,7 +86,7 @@ export function HoverTooltip() {
     const onPointerMove = () => {
       const target = activeElRef.current;
       if (!target || tipRef.current) return;
-      const text = (target.getAttribute('data-rgm-tip') ?? '').trim();
+      const text = (target.getAttribute('data-rgmx-tip') ?? '').trim();
       if (!text) return;
       // Reset delay while cursor is still moving so tooltip only appears once pointer rests.
       scheduleFor(target, text);
@@ -128,7 +128,7 @@ export function HoverTooltip() {
   return createPortal(
     <div
       ref={tipRef}
-      className="rgm-hover-tip"
+      className="rgmx-hover-tip"
       role="tooltip"
       style={{ left, top: tip.y, transform: 'translateX(-50%)' }}
     >

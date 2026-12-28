@@ -76,7 +76,7 @@ export function SpacingBoxControl({
   const linkButton = (
     <button
       type="button"
-      className={`rgm-spacing-link-btn ${linked ? 'is-active' : ''}`}
+      className={`rgmx-spacing-link-btn ${linked ? 'is-active' : ''}`}
       onClick={toggleLinked}
       title={linked ? 'Unlink sides (edit individually)' : 'Link all 4 sides'}
       aria-label={linked ? `Unlink ${label} sides` : `Link all ${label} sides`}
@@ -96,12 +96,12 @@ export function SpacingBoxControl({
           onChange={updateAll}
         />
       ) : (
-        <div className="rgm-spacing-sides">
+        <div className="rgmx-spacing-sides">
           {SIDE_KEYS.map((key, idx) => {
             const sideLabel = sideLabels[idx] ?? DEFAULT_SIDE_LABELS[idx]!;
             return (
-              <div key={key} className="rgm-spacing-side-row">
-                <span className="rgm-spacing-side-label" title={`${label} — ${sideLabel}`}>
+              <div key={key} className="rgmx-spacing-side-row">
+                <span className="rgmx-spacing-side-label" title={`${label} — ${sideLabel}`}>
                   {sideLabel}
                 </span>
                 <UnitValueInput

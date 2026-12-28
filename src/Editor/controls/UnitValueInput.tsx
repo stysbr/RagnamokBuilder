@@ -185,9 +185,9 @@ export function UnitValueInput({
   };
 
   return (
-    <div ref={wrapRef} className="rgm-unit-input">
+    <div ref={wrapRef} className="rgmx-unit-input">
       <input
-        className="rgm-unit-input__field"
+        className="rgmx-unit-input__field"
         value={value}
         placeholder={placeholder}
         onFocus={() => {
@@ -203,10 +203,10 @@ export function UnitValueInput({
         aria-autocomplete="list"
         aria-expanded={showSuggest}
       />
-      <div className="rgm-unit-stepper" aria-hidden="false">
+      <div className="rgmx-unit-stepper" aria-hidden="false">
         <button
           type="button"
-          className="rgm-unit-stepper__btn"
+          className="rgmx-unit-stepper__btn"
           disabled={!canStep}
           onClick={(e) => handleStep(1, e.shiftKey)}
           title="Increase (Shift for ×10)"
@@ -216,7 +216,7 @@ export function UnitValueInput({
         </button>
         <button
           type="button"
-          className="rgm-unit-stepper__btn"
+          className="rgmx-unit-stepper__btn"
           disabled={!canStep}
           onClick={(e) => handleStep(-1, e.shiftKey)}
           title="Decrease (Shift for ×10)"
@@ -226,7 +226,7 @@ export function UnitValueInput({
         </button>
       </div>
       <select
-        className={`rgm-unit-input__unit ${selectedUnit ? 'is-selected' : ''}`}
+        className={`rgmx-unit-input__unit ${selectedUnit ? 'is-selected' : ''}`}
         aria-label="Unit"
         value={selectedUnit}
         onChange={(e) => handleUnitChange(e.target.value)}
@@ -242,12 +242,12 @@ export function UnitValueInput({
       {showSuggest && createPortal(
         <div
           ref={popRef}
-          className="rgm-var-picker__pop rgm-unit-suggest"
+          className="rgmx-var-picker__pop rgmx-unit-suggest"
           role="listbox"
           aria-label="Matching CSS Variables"
           style={{ position: 'fixed', top: coords.top, left: coords.left, width: coords.width }}
         >
-          <div className="rgm-var-picker__list">
+          <div className="rgmx-var-picker__list">
             {matchedVars.map((v, idx) => {
               const isColor = /^(#|rgb|hsl|oklch)/i.test(v.value.trim());
               return (
@@ -256,20 +256,20 @@ export function UnitValueInput({
                   type="button"
                   role="option"
                   aria-selected={idx === activeIdx}
-                  className={`rgm-var-picker__item ${idx === activeIdx ? 'is-active' : ''}`}
+                  className={`rgmx-var-picker__item ${idx === activeIdx ? 'is-active' : ''}`}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     onChange(`var(${v.name})`);
                     setSuggestDismissed(true);
                   }}
                 >
-                  <span className="rgm-var-picker__item-left">
+                  <span className="rgmx-var-picker__item-left">
                     {isColor && (
-                      <span className="rgm-var-picker__swatch" style={{ background: v.value }} aria-hidden="true" />
+                      <span className="rgmx-var-picker__swatch" style={{ background: v.value }} aria-hidden="true" />
                     )}
-                    <span className="rgm-var-picker__name">{v.name}</span>
+                    <span className="rgmx-var-picker__name">{v.name}</span>
                   </span>
-                  <span className="rgm-var-picker__val">{v.value}</span>
+                  <span className="rgmx-var-picker__val">{v.value}</span>
                 </button>
               );
             })}

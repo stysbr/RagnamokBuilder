@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Storage;
+namespace Ragnamox\Storage;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class PageRevisionRepository
 {
-    public const META_KEY = '_ragnamok_revisions';
+    public const META_KEY = '_ragnamox_revisions';
     private const MAX_REVISIONS = 20;
 
     /**

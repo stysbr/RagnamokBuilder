@@ -8,7 +8,7 @@ import {
 } from '@shared/clientEditable';
 
 const makeNode = (overrides: Partial<ElementNode>): ElementNode => ({
-  id: 'rgm_1',
+  id: 'rgmx_1',
   name: 'text',
   parent: '0',
   children: [],

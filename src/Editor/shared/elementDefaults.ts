@@ -1,6 +1,6 @@
 import type { ElementNode } from './element';
 
-const uid = () => `rgm_${Math.random().toString(16).slice(2, 8)}`;
+const uid = () => `rgmx_${Math.random().toString(16).slice(2, 8)}`;
 
 /**
  * Build a Bricks-style ready-to-edit element tree (parent-first order).

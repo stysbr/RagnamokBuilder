@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Seo;
+namespace Ragnamox\Seo;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\DynamicData\DynamicDataParser;
-use Ragnamok\Storage\PageSettingsRepository;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\DynamicData\DynamicDataParser;
+use Ragnamox\Storage\PageSettingsRepository;
 
 final class SeoHeadRenderer
 {

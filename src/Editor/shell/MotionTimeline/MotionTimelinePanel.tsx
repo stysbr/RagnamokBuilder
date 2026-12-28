@@ -70,7 +70,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
       matchMedia: 'all',
       respectReducedMotion: true,
       scrollTrigger: {
-        trigger: `#${selectedElementId ?? 'rgm_root'}`,
+        trigger: `#${selectedElementId ?? 'rgmx_root'}`,
         start: 'top 80%',
         end: 'bottom 20%',
         scrub: false,
@@ -99,7 +99,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
   };
 
   const addTween = () => {
-    const targetId = selectedElementId ?? 'rgm_root';
+    const targetId = selectedElementId ?? 'rgmx_root';
     const tween: GsapTweenConfig = {
       id: `tw_${Math.random().toString(16).slice(2, 7)}`,
       targetId,
@@ -290,22 +290,22 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
   const menuModified = active ? isTweenModified(active.id, menuTween) : false;
 
   return (
-    <section className={`rgm-ed-motion ${collapsed ? 'is-collapsed' : 'is-open'}`}>
-      <header className="rgm-mt-bar">
-        <div className="rgm-mt-bar__group">
+    <section className={`rgmx-ed-motion ${collapsed ? 'is-collapsed' : 'is-open'}`}>
+      <header className="rgmx-mt-bar">
+        <div className="rgmx-mt-bar__group">
           <button
             type="button"
-            className="rgm-ed-btn rgm-mt-toggle"
+            className="rgmx-ed-btn rgmx-mt-toggle"
             onClick={() => setCollapsed((v) => !v)}
             title={collapsed ? 'Expand Motion Studio' : 'Collapse Motion Studio'}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center' }}>{collapsed ? <ChevronRightIcon width={12} height={12} aria-hidden /> : <ChevronDownIcon width={12} height={12} aria-hidden />}</span>
             <strong>Motion Studio</strong>
-            <span className="rgm-mt-count">{timelines.length}</span>
+            <span className="rgmx-mt-count">{timelines.length}</span>
           </button>
           {timelines.length > 0 && (
             <select
-              className="rgm-mt-select"
+              className="rgmx-mt-select"
               value={safeIdx}
               aria-label="Active timeline"
               onChange={(e) => {
@@ -322,10 +322,10 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
             </select>
           )}
           {active && (
-            <div className="rgm-mt-transport" role="group" aria-label="Playback controls">
+            <div className="rgmx-mt-transport" role="group" aria-label="Playback controls">
               <button
                 type="button"
-                className={`rgm-ed-btn ${playing ? 'rgm-ed-btn--primary' : ''}`}
+                className={`rgmx-ed-btn ${playing ? 'rgmx-ed-btn--primary' : ''}`}
                 onClick={handlePlayPause}
                 disabled={active.tweens.length === 0}
                 title={playing ? 'Pause preview on Canvas' : 'Play animation live on Canvas'}
@@ -335,7 +335,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               </button>
               <button
                 type="button"
-                className="rgm-ed-btn"
+                className="rgmx-ed-btn"
                 onClick={handleRestart}
                 disabled={active.tweens.length === 0}
                 title="Restart timeline from 0s"
@@ -345,7 +345,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               </button>
               <button
                 type="button"
-                className="rgm-ed-btn"
+                className="rgmx-ed-btn"
                 onClick={handleReset}
                 title="Stop & restore Canvas preview to default state"
                 aria-label="Stop preview"
@@ -357,8 +357,8 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
         </div>
 
         {!collapsed && active && (
-          <div className="rgm-mt-scrubber">
-            <span className="rgm-mt-time">{playhead.toFixed(2)}s</span>
+          <div className="rgmx-mt-scrubber">
+            <span className="rgmx-mt-time">{playhead.toFixed(2)}s</span>
             <input
               type="range"
               min={0}
@@ -368,16 +368,16 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               onChange={(e) => handleScrub(Number(e.target.value))}
               aria-label="Timeline scrubber"
             />
-            <span className="rgm-mt-time">{totalDuration.toFixed(2)}s</span>
+            <span className="rgmx-mt-time">{totalDuration.toFixed(2)}s</span>
           </div>
         )}
 
-        <div className="rgm-mt-bar__group">
+        <div className="rgmx-mt-bar__group">
           {!collapsed && active && (
             <>
               <button
                 type="button"
-                className={`rgm-ed-btn ${showSettings ? 'rgm-ed-btn--active' : ''}`}
+                className={`rgmx-ed-btn ${showSettings ? 'rgmx-ed-btn--active' : ''}`}
                 onClick={() => setShowSettings((v) => !v)}
                 title="Trigger, ScrollTrigger & MatchMedia settings"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
@@ -387,7 +387,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               {activeModified && (
                 <button
                   type="button"
-                  className="rgm-ed-btn rgm-mt-revert-btn is-dirty"
+                  className="rgmx-ed-btn rgmx-mt-revert-btn is-dirty"
                   onClick={revertActiveTimeline}
                   title="Reset all changes in this timeline to previous values"
                   aria-label="Reset timeline settings"
@@ -397,7 +397,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               )}
               <button
                 type="button"
-                className="rgm-ed-btn rgm-ed-btn--danger"
+                className="rgmx-ed-btn rgmx-ed-btn--danger"
                 onClick={removeActiveTimeline}
                 title="Delete current timeline"
                 aria-label="Delete current timeline"
@@ -406,36 +406,36 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
               </button>
             </>
           )}
-          <button type="button" className="rgm-ed-btn" onClick={addTimeline} title="Create a new timeline">
+          <button type="button" className="rgmx-ed-btn" onClick={addTimeline} title="Create a new timeline">
             + Timeline
           </button>
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={addTween} title="Add a motion step for selected element">
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={addTween} title="Add a motion step for selected element">
             + Step {selectedElementId ? `(#${selectedElementId})` : ''}
           </button>
         </div>
       </header>
 
       {!collapsed && (
-        <div className={`rgm-mt-scroll ${showSettings ? 'has-settings' : ''}`}>
+        <div className={`rgmx-mt-scroll ${showSettings ? 'has-settings' : ''}`}>
           {active && showSettings && <TimelineSettingsBar timeline={active} onChange={updateActive} />}
 
           {!active || active.tweens.length === 0 ? (
-            <div className="rgm-mt-empty">
+            <div className="rgmx-mt-empty">
               <p>
                 No motion steps in this timeline yet. Select an element on the Canvas and click <strong>+ Step</strong>, or use Quick Presets in the right panel&apos;s <strong>Motion</strong> tab.
               </p>
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={addTween}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={addTween}>
                 + Add First Step
               </button>
             </div>
           ) : (
-            <div className="rgm-mt-body">
-              <div className="rgm-mt-tracks-col">
-                <div className="rgm-mt-tracks-head">
+            <div className="rgmx-mt-body">
+              <div className="rgmx-mt-tracks-col">
+                <div className="rgmx-mt-tracks-head">
                   <span>Steps ({active.tweens.length})</span>
-                  <span className="rgm-mt-hint">Right-click step for more actions</span>
+                  <span className="rgmx-mt-hint">Right-click step for more actions</span>
                 </div>
-                <div className="rgm-ed-tl-tracks">
+                <div className="rgmx-ed-tl-tracks">
                   {active.tweens.map((tw, idx) => {
                     const leftPct = Math.min(96, (tw.delay / totalDuration) * 100);
                     const widthPct = Math.max(5, ((tw.method === 'set' ? 0.08 : tw.duration) / totalDuration) * 100);
@@ -446,7 +446,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
                         key={tw.id}
                         role="button"
                         tabIndex={0}
-                        className={`rgm-ed-tl-row ${isSelected ? 'is-selected' : ''}`}
+                        className={`rgmx-ed-tl-row ${isSelected ? 'is-selected' : ''}`}
                         onClick={() => setSelectedTweenId(tw.id)}
                         onContextMenu={(e) => openTrackMenu(e, tw.id)}
                         onKeyDown={(e) => {
@@ -462,7 +462,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
                       >
                         <button
                           type="button"
-                          className="rgm-mt-play-mini"
+                          className="rgmx-mt-play-mini"
                           onClick={(e) => {
                             e.stopPropagation();
                             motionPreviewBus.dispatch({ type: 'previewTween', timelineId: active.id, tweenId: tw.id });
@@ -473,26 +473,26 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
                           <PlayIcon width={10} height={10} aria-hidden />
                         </button>
                         <code
-                          className="rgm-ed-id-pill"
+                          className="rgmx-ed-id-pill"
                           title={`${label} (double-click to select on Canvas)`}
                           onDoubleClick={(e) => {
                             e.stopPropagation();
                             if (elementsById[tw.targetId]) selectElement(tw.targetId);
                           }}
                         >
-                          <span className="rgm-mt-step-num">{idx + 1}.</span> {label}
+                          <span className="rgmx-mt-step-num">{idx + 1}.</span> {label}
                         </code>
-                        <div className="rgm-ed-tl-lane">
-                          <div className="rgm-ed-tl-bar" style={{ left: `${leftPct}%`, width: `${widthPct}%` }}>
+                        <div className="rgmx-ed-tl-lane">
+                          <div className="rgmx-ed-tl-bar" style={{ left: `${leftPct}%`, width: `${widthPct}%` }}>
                             {tw.method} · {tw.duration}s{tw.splitText && tw.splitText !== 'none' ? ` · ${tw.splitText}` : ''}
                           </div>
-                          <div className="rgm-mt-playhead-line" style={{ left: `${playheadPct}%` }} />
+                          <div className="rgmx-mt-playhead-line" style={{ left: `${playheadPct}%` }} />
                         </div>
-                        <span className="rgm-mt-ease-badge" title={tw.ease}>{tw.ease}</span>
-                        <div className="rgm-mt-row-actions" onClick={(e) => e.stopPropagation()}>
+                        <span className="rgmx-mt-ease-badge" title={tw.ease}>{tw.ease}</span>
+                        <div className="rgmx-mt-row-actions" onClick={(e) => e.stopPropagation()}>
                           <button
                             type="button"
-                            className="rgm-mt-icon-btn"
+                            className="rgmx-mt-icon-btn"
                             onClick={() => duplicateTween(tw.id)}
                             title="Duplicate step"
                             aria-label="Duplicate step"
@@ -501,7 +501,7 @@ export function MotionTimelinePanel({ selectedElementId }: { selectedElementId: 
                           </button>
                           <button
                             type="button"
-                            className="rgm-mt-icon-btn is-danger"
+                            className="rgmx-mt-icon-btn is-danger"
                             onClick={() => removeTween(tw.id)}
                             title="Delete step"
                             aria-label="Delete step"

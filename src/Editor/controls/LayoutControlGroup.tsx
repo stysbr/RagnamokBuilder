@@ -122,7 +122,7 @@ export function LayoutControlGroup({
               ]}
             />
           </PropertyField>
-          <div className="rgm-ed-row">
+          <div className="rgmx-ed-row">
             <PropertyField label="Flex Wrap" modified={hasValue(read('_flexWrap'))} scope={scope} onReset={() => onReset(['_flexWrap'])}>
               <select value={str(read('_flexWrap'))} onChange={(e) => togglePatch('_flexWrap', e.target.value)}>
                 <option value="">Default</option>
@@ -172,7 +172,7 @@ export function LayoutControlGroup({
         <UnitValueInput varFilter="gap" value={str(read('_gap'))} placeholder={str(effective('_gap')) || '1rem'} defaultUnit="rem" onChange={(v) => onPatch({ _gap: v })} />
       </PropertyField>
 
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Row Gap" modified={hasValue(read('_rowGap'))} scope={scope} onReset={() => onReset(['_rowGap'])}>
           <UnitValueInput varFilter="gap" value={str(read('_rowGap'))} placeholder="auto" onChange={(v) => onPatch({ _rowGap: v })} />
         </PropertyField>
@@ -208,7 +208,7 @@ export function LayoutControlGroup({
         <UnitValueInput varFilter="height" value={str(read('_height'))} placeholder="auto" onChange={(v) => onPatch({ _height: v })} />
       </PropertyField>
 
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Min Height" modified={hasValue(read('_minHeight'))} scope={scope} onReset={() => onReset(['_minHeight'])}>
           <UnitValueInput varFilter="height" value={str(read('_minHeight'))} placeholder="auto" onChange={(v) => onPatch({ _minHeight: v })} />
         </PropertyField>
@@ -217,7 +217,7 @@ export function LayoutControlGroup({
         </PropertyField>
       </div>
 
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Position" modified={hasValue(position)} scope={scope} onReset={() => onReset(['_position'])}>
           <select value={position} onChange={(e) => togglePatch('_position', e.target.value)}>
             <option value="">Default</option>
@@ -250,7 +250,7 @@ export function LayoutControlGroup({
       )}
 
       {(parentIsGrid || hasValue(read('_gridColumn')) || hasValue(read('_gridRow'))) && (
-        <div className="rgm-ed-row">
+        <div className="rgmx-ed-row">
           <PropertyField label="Grid Col Span" modified={hasValue(read('_gridColumn'))} scope={scope} onReset={() => onReset(['_gridColumn'])}>
             <input value={str(read('_gridColumn'))} placeholder="span 2" onChange={(e) => onPatch({ _gridColumn: e.target.value })} />
           </PropertyField>
@@ -260,7 +260,7 @@ export function LayoutControlGroup({
         </div>
       )}
 
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Overflow" modified={hasValue(read('_overflow'))} scope={scope} onReset={() => onReset(['_overflow'])}>
           <select value={str(read('_overflow'))} onChange={(e) => togglePatch('_overflow', e.target.value)}>
             <option value="">Default</option>

@@ -35,17 +35,17 @@ export function ElementPicker({ schemas, onInsert }: ElementPickerProps) {
   }, [schemas, query]);
 
   return (
-    <div className="rgm-ed-panel-body">
-      <div className="rgm-ed-picker-top">
+    <div className="rgmx-ed-panel-body">
+      <div className="rgmx-ed-picker-top">
         <SearchInput
-          className="rgm-ed-picker-search"
+          className="rgmx-ed-picker-search"
           value={query}
           onValueChange={setQuery}
           placeholder="Search elements..."
         />
         <button
           type="button"
-          className={`rgm-ed-icon-btn ${iconOnly ? 'is-active' : ''}`}
+          className={`rgmx-ed-icon-btn ${iconOnly ? 'is-active' : ''}`}
           onClick={() => setIconOnly((v) => !v)}
           title={iconOnly ? 'Show labels' : 'Icon only (Bricks compact)'}
           style={{ width: 30, flexShrink: 0 }}
@@ -55,25 +55,25 @@ export function ElementPicker({ schemas, onInsert }: ElementPickerProps) {
       </div>
 
       {grouped.map(([cat, items]) => (
-        <div key={cat} className="rgm-ed-picker-group">
-          <div className="rgm-ed-picker-cat">{cat}</div>
-          <div className={`rgm-ed-el-grid ${iconOnly ? 'is-icon-only' : ''}`}>
+        <div key={cat} className="rgmx-ed-picker-group">
+          <div className="rgmx-ed-picker-cat">{cat}</div>
+          <div className={`rgmx-ed-el-grid ${iconOnly ? 'is-icon-only' : ''}`}>
             {items.map((schema) => (
               <button
                 key={schema.name}
                 type="button"
                 draggable
                 onDragStart={(e) => {
-                  e.dataTransfer.setData('application/x-rgm-new-element', schema.name);
+                  e.dataTransfer.setData('application/x-rgmx-new-element', schema.name);
                   e.dataTransfer.effectAllowed = 'copy';
                 }}
-                className={`rgm-ed-el-tile ${iconOnly ? 'is-icon-only' : ''}`}
+                className={`rgmx-ed-el-tile ${iconOnly ? 'is-icon-only' : ''}`}
                 title={`${schema.label} — Click to insert or drag`}
                 aria-label={schema.label}
                 onClick={() => onInsert(schema)}
               >
                 <ElementIcon name={schema.name} size={iconOnly ? 20 : 18} />
-                {!iconOnly && <span className="rgm-ed-el-tile__lbl">{schema.label}</span>}
+                {!iconOnly && <span className="rgmx-ed-el-tile__lbl">{schema.label}</span>}
               </button>
             ))}
           </div>

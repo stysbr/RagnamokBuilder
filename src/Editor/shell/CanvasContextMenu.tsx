@@ -94,7 +94,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
       const raw = await navigator.clipboard.readText();
       const parsed = parseSnippetJson(raw);
       if (!parsed) {
-        onNotify?.('error', 'Clipboard does not contain a valid Ragnamok snippet JSON.');
+        onNotify?.('error', 'Clipboard does not contain a valid Ragnamox snippet JSON.');
         return;
       }
       const st = useEditorStore.getState();
@@ -126,16 +126,16 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
 
   return (
     <div
-      className="rgm-ctx-menu"
+      className="rgmx-ctx-menu"
       style={{ top, left }}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="rgm-ctx-menu__head">
+      <div className="rgmx-ctx-menu__head">
         <span>{node.label || node.name}</span>
         <code>#{node.id}</code>
       </div>
 
-      <div className="rgm-ctx-menu__quick">
+      <div className="rgmx-ctx-menu__quick">
         <button type="button" onClick={() => act(() => jumpTab('content'))}>Content</button>
         <button type="button" onClick={() => act(() => jumpTab('style'))}>Style</button>
         <button type="button" onClick={() => act(() => jumpTab('motion'))}>Motion</button>
@@ -144,7 +144,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
 
       <button
         type="button"
-        className="rgm-ctx-menu__studio"
+        className="rgmx-ctx-menu__studio"
         onClick={() => act(() => {
           selectElement(node.id);
           setInspectorTab('style');
@@ -157,7 +157,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
       {['offcanvas', 'dropdown', 'toggle'].includes(node.name) && (
         <button
           type="button"
-          className="rgm-ctx-menu__studio"
+          className="rgmx-ctx-menu__studio"
           onClick={() => act(() => {
             selectElement(node.id);
             setFocusOverlayId(node.id);
@@ -167,7 +167,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
         </button>
       )}
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" onClick={() => act(() => duplicateElement(node.id))}>
         <span>Duplicate</span><small>clone</small>
       </button>
@@ -181,7 +181,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
         <span>Wrap in Container</span>
       </button>
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" onClick={() => act(() => void handleCopyId())}>
         <span>Copy #ID for AI</span><small>#{node.id}</small>
       </button>
@@ -199,11 +199,11 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
       </button>
       {onExportLibrary && (
         <button type="button" onClick={() => act(() => onExportLibrary(node.id))}>
-          <span>Export Library (.ragnamok.json)</span><small>v2</small>
+          <span>Export Library (.ragnamox.json)</span><small>v2</small>
         </button>
       )}
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       {!editingComponentId && node.name !== 'component' && (
         <button type="button" onClick={() => act(() => onSaveAsComponent(node.id))}>
           <span>Save as Component</span>
@@ -212,7 +212,7 @@ export function CanvasContextMenu({ menu, onClose, onSaveAsComponent, onExportLi
       <button type="button" onClick={() => act(() => toggleHidden(node.id))}>
         <span>{node.settings._hidden ? 'Show Element' : 'Hide Element'}</span>
       </button>
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" className="is-danger" onClick={() => act(() => removeElement(node.id))}>
         <span>Delete</span>
       </button>

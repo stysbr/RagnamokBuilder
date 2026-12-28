@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Query;
+namespace Ragnamox\Query;
 
 
 if (!defined('ABSPATH')) {
@@ -12,7 +12,7 @@ use WP_Query;
 final class QueryLoopEngine
 {
     /**
-     * Execute a posts query loop from Ragnamok JSON query configuration.
+     * Execute a posts query loop from Ragnamox JSON query configuration.
      *
      * @param array<string, mixed> $config
      * @return list<int> Matched post IDs

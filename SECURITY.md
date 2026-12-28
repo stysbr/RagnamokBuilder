@@ -16,7 +16,7 @@ We aim to acknowledge reports within 72 hours and ship a fix as quickly as possi
 ## Security Model Overview
 
 - `ABSPATH` direct-access guards across PHP theme and class files.
-- Strict WordPress capability checks (`edit_post`, `edit_pages`, `manage_options`, `unfiltered_html`, `ragnamok_edit_global_styles`) across REST controllers and MCP auth (`McpAuthGuard`).
+- Strict WordPress capability checks (`edit_post`, `edit_pages`, `manage_options`, `unfiltered_html`, `ragnamox_edit_global_styles`) across REST controllers and MCP auth (`McpAuthGuard`).
 - Fail-closed HTML/SVG/CSS/shortcode sanitization in `SaveCoordinator`:
   - `svg` elements are always sanitized through `SvgSanitizer` (DOM allowlist, DTD/ENTITY rejection, external `url()` blocking).
   - `rich-text` fields are sanitized with `wp_kses_post()`.
@@ -27,5 +27,5 @@ We aim to acknowledge reports within 72 hours and ship a fix as quickly as possi
 - URL scheme obfuscation blocking (stripping ASCII control chars/whitespace) and `srcdoc` blocking in `HtmlAttributeBuilder`.
 - Public form submission hardening: nonce verification, honeypot, post/form existence check, payload size/field caps, transient rate limiting, and `wp_safe_remote_post()` webhooks.
 - Per-site cryptographic HMAC secret generation in `CodeSignatureGuard` (uses `AUTH_SALT` or a persistent random option).
-- Fail-closed authentication (`RAGNAMOK_BRIDGE_TOKEN` required by default with `timingSafeEqual`), byte-length request cap (HTTP 413), and origin allowlisting in `mcp-server/agent-bridge.mjs`.
-- Standalone theme ZIP exports default to published posts only and write cryptographically named archives under a guarded `uploads/ragnamok/exports/` directory.
+- Fail-closed authentication (`RAGNAMOX_BRIDGE_TOKEN` required by default with `timingSafeEqual`), byte-length request cap (HTTP 413), and origin allowlisting in `mcp-server/agent-bridge.mjs`.
+- Standalone theme ZIP exports default to published posts only and write cryptographically named archives under a guarded `uploads/ragnamox/exports/` directory.

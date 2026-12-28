@@ -1,84 +1,84 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Core;
+namespace Ragnamox\Core;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Abilities\PageAbilities;
-use Ragnamok\Abilities\StyleAbilities;
-use Ragnamok\Abilities\TemplateAbilities;
-use Ragnamok\Admin\AdminMenuRegistrar;
-use Ragnamok\Admin\AdminPageRenderer;
-use Ragnamok\Admin\GlobalStylesPageRenderer;
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Admin\SettingsSanitizer;
-use Ragnamok\Builder\BuilderBootstrap;
-use Ragnamok\Cli\RagnamokCliCommand;
-use Ragnamok\Components\ComponentPropertyResolver;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Domain\ElementTreeNormalizer;
-use Ragnamok\Domain\ElementTreeValidator;
-use Ragnamok\DynamicData\DynamicDataParser;
-use Ragnamok\Elements\CodeSignatureGuard;
-use Ragnamok\Elements\ElementCatalogBootstrap;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Exporter\PackageExporter;
-use Ragnamok\Exporter\PackageImporter;
-use Ragnamok\Exporter\StandaloneThemeCompiler;
-use Ragnamok\Forms\FormSubmissionHandler;
-use Ragnamok\Mcp\McpAuthGuard;
-use Ragnamok\Mcp\McpController;
-use Ragnamok\Mcp\McpDispatcher;
-use Ragnamok\Mcp\McpToolRegistry;
-use Ragnamok\Mcp\Tools\PageTools;
-use Ragnamok\Mcp\Tools\StyleTools;
-use Ragnamok\Mcp\Tools\WorkflowTools;
-use Ragnamok\Motion\GsapAssetEnqueuer;
-use Ragnamok\Motion\GsapConfigSerializer;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Personality\JokeCacheService;
-use Ragnamok\Popups\PopupRenderer;
-use Ragnamok\Query\QueryLoopEngine;
-use Ragnamok\Rendering\ElementTreeRenderer;
-use Ragnamok\Rendering\PageRenderer;
-use Ragnamok\Rest\AdminToolsController;
-use Ragnamok\Rest\BuilderToolsController;
-use Ragnamok\Rest\ComponentsController;
-use Ragnamok\Rest\ElementsController;
-use Ragnamok\Rest\ExportController;
-use Ragnamok\Rest\MotionController;
-use Ragnamok\Rest\PageContentController;
-use Ragnamok\Rest\PageSettingsController;
-use Ragnamok\Rest\PageSwitcherController;
-use Ragnamok\Rest\PersonalityController;
-use Ragnamok\Rest\RestRouteRegistrar;
-use Ragnamok\Rest\SettingsController;
-use Ragnamok\Rest\StylesController;
-use Ragnamok\Rest\SubmissionsController;
-use Ragnamok\Seo\SeoHeadRenderer;
-use Ragnamok\Storage\DatabaseMigrator;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Storage\PageRevisionRepository;
-use Ragnamok\Storage\PageSettingsRepository;
-use Ragnamok\Storage\SaveCoordinator;
-use Ragnamok\Styling\BreakpointRegistry;
-use Ragnamok\Styling\ColorPaletteRepository;
-use Ragnamok\Styling\CssRuleBuilder;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\CustomFontStore;
-use Ragnamok\Styling\DerivedCssCacheStore;
-use Ragnamok\Styling\FrontendStyleEnqueuer;
-use Ragnamok\Styling\GlobalClassRepository;
-use Ragnamok\Styling\ResponsiveCssCompiler;
-use Ragnamok\Styling\ThemeStyleEngine;
-use Ragnamok\Styling\VariableRenamePropagator;
-use Ragnamok\Templates\TemplateConditionEvaluator;
-use Ragnamok\Templates\TemplatePostType;
-use Ragnamok\Templates\TemplateResolver;
-use Ragnamok\WooCommerce\WooBootstrap;
+use Ragnamox\Abilities\PageAbilities;
+use Ragnamox\Abilities\StyleAbilities;
+use Ragnamox\Abilities\TemplateAbilities;
+use Ragnamox\Admin\AdminMenuRegistrar;
+use Ragnamox\Admin\AdminPageRenderer;
+use Ragnamox\Admin\GlobalStylesPageRenderer;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Admin\SettingsSanitizer;
+use Ragnamox\Builder\BuilderBootstrap;
+use Ragnamox\Cli\RagnamoxCliCommand;
+use Ragnamox\Components\ComponentPropertyResolver;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Domain\ElementTreeNormalizer;
+use Ragnamox\Domain\ElementTreeValidator;
+use Ragnamox\DynamicData\DynamicDataParser;
+use Ragnamox\Elements\CodeSignatureGuard;
+use Ragnamox\Elements\ElementCatalogBootstrap;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Exporter\PackageExporter;
+use Ragnamox\Exporter\PackageImporter;
+use Ragnamox\Exporter\StandaloneThemeCompiler;
+use Ragnamox\Forms\FormSubmissionHandler;
+use Ragnamox\Mcp\McpAuthGuard;
+use Ragnamox\Mcp\McpController;
+use Ragnamox\Mcp\McpDispatcher;
+use Ragnamox\Mcp\McpToolRegistry;
+use Ragnamox\Mcp\Tools\PageTools;
+use Ragnamox\Mcp\Tools\StyleTools;
+use Ragnamox\Mcp\Tools\WorkflowTools;
+use Ragnamox\Motion\GsapAssetEnqueuer;
+use Ragnamox\Motion\GsapConfigSerializer;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Personality\JokeCacheService;
+use Ragnamox\Popups\PopupRenderer;
+use Ragnamox\Query\QueryLoopEngine;
+use Ragnamox\Rendering\ElementTreeRenderer;
+use Ragnamox\Rendering\PageRenderer;
+use Ragnamox\Rest\AdminToolsController;
+use Ragnamox\Rest\BuilderToolsController;
+use Ragnamox\Rest\ComponentsController;
+use Ragnamox\Rest\ElementsController;
+use Ragnamox\Rest\ExportController;
+use Ragnamox\Rest\MotionController;
+use Ragnamox\Rest\PageContentController;
+use Ragnamox\Rest\PageSettingsController;
+use Ragnamox\Rest\PageSwitcherController;
+use Ragnamox\Rest\PersonalityController;
+use Ragnamox\Rest\RestRouteRegistrar;
+use Ragnamox\Rest\SettingsController;
+use Ragnamox\Rest\StylesController;
+use Ragnamox\Rest\SubmissionsController;
+use Ragnamox\Seo\SeoHeadRenderer;
+use Ragnamox\Storage\DatabaseMigrator;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Storage\PageRevisionRepository;
+use Ragnamox\Storage\PageSettingsRepository;
+use Ragnamox\Storage\SaveCoordinator;
+use Ragnamox\Styling\BreakpointRegistry;
+use Ragnamox\Styling\ColorPaletteRepository;
+use Ragnamox\Styling\CssRuleBuilder;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\CustomFontStore;
+use Ragnamox\Styling\DerivedCssCacheStore;
+use Ragnamox\Styling\FrontendStyleEnqueuer;
+use Ragnamox\Styling\GlobalClassRepository;
+use Ragnamox\Styling\ResponsiveCssCompiler;
+use Ragnamox\Styling\ThemeStyleEngine;
+use Ragnamox\Styling\VariableRenamePropagator;
+use Ragnamox\Templates\TemplateConditionEvaluator;
+use Ragnamox\Templates\TemplatePostType;
+use Ragnamox\Templates\TemplateResolver;
+use Ragnamox\WooCommerce\WooBootstrap;
 
 final class ThemeKernel
 {
@@ -138,7 +138,7 @@ final class ThemeKernel
         ));
         $c->set(TemplatePostType::class, static fn(): TemplatePostType => new TemplatePostType());
         $c->set(WooBootstrap::class, static fn(ServiceContainer $s): WooBootstrap => new WooBootstrap($s->get(DynamicDataParser::class)));
-        $c->set(RagnamokCliCommand::class, static fn(): RagnamokCliCommand => new RagnamokCliCommand());
+        $c->set(RagnamoxCliCommand::class, static fn(): RagnamoxCliCommand => new RagnamoxCliCommand());
     }
 
     private function registerStylingServices(): void
@@ -357,6 +357,6 @@ final class ThemeKernel
         $this->container->get(DatabaseMigrator::class)->register();
         $this->container->get(FormSubmissionHandler::class)->register();
         $this->container->get(RestRouteRegistrar::class)->register();
-        $this->container->get(RagnamokCliCommand::class)->register();
+        $this->container->get(RagnamoxCliCommand::class)->register();
     }
 }

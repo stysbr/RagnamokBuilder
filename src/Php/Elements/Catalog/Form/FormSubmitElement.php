@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog\Form;
+namespace Ragnamox\Elements\Catalog\Form;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class FormSubmitElement extends AbstractElement
 {
@@ -35,7 +35,7 @@ final class FormSubmitElement extends AbstractElement
 
         return sprintf(
             '<button%s type="submit" data-loading-text="%s">%s</button>',
-            $this->renderRootAttrs($node, ['rgm-form-submit']),
+            $this->renderRootAttrs($node, ['rgmx-form-submit']),
             esc_attr($loadingText),
             esc_html($text)
         );

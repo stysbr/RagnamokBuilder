@@ -25,7 +25,7 @@ describe('snippetV2 buildLibraryPackageV2', () => {
           execute_php: true,
           php: 'echo "secret";',
           html: '<div>hi <?php echo 1; ?></div>',
-          css: '.x{color:var(--rgm-accent)}',
+          css: '.x{color:var(--rgmx-accent)}',
           js: 'console.log(1)',
         },
       },
@@ -57,7 +57,7 @@ describe('snippetV2 buildLibraryPackageV2', () => {
       palettes: [],
       themeStyles: {},
       variables: [
-        { id: 'v1', name: '--rgm-accent', value: '#39ff66', category: 'color' },
+        { id: 'v1', name: '--rgmx-accent', value: '#39ff66', category: 'color' },
         { id: 'v2', name: '--unused-var', value: '#000', category: 'color' },
       ],
       globalClasses: [
@@ -104,7 +104,7 @@ describe('snippetV2 buildLibraryPackageV2', () => {
     expect(formEl.settings.email_to).toBe('');
 
     expect(pkg.globalClasses.map((c) => c.name)).toEqual(['hero-box']);
-    expect(pkg.variables.map((v) => v.name)).toEqual(['--rgm-accent']);
+    expect(pkg.variables.map((v) => v.name)).toEqual(['--rgmx-accent']);
 
     // Backward-compatible with existing parseSnippetJson v1 importer.
     const parsed = parseSnippetJson(JSON.stringify(pkg));

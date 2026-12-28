@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { ElementNode } from '@shared/element';
 import { useEditorStore } from '../store/useEditorStore';
 
 interface HtmlImporterModalProps {
   open: boolean;
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onClose: () => void;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
 }
@@ -41,13 +41,13 @@ export function HtmlImporterModal({ open, client, onClose, onNotify }: HtmlImpor
   };
 
   return (
-    <div className="rgm-modal-backdrop" onClick={onClose}>
-      <div className="rgm-modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="rgm-modal-head">
-          <strong>Import HTML / CSS to Ragnamok</strong>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>Close</button>
+    <div className="rgmx-modal-backdrop" onClick={onClose}>
+      <div className="rgmx-modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="rgmx-modal-head">
+          <strong>Import HTML / CSS to Ragnamox</strong>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>Close</button>
         </div>
-        <div className="rgm-ed-row" style={{ marginBottom: 8 }}>
+        <div className="rgmx-ed-row" style={{ marginBottom: 8 }}>
           <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Block label" style={{ flex: 1 }} />
           <select value={mode} onChange={(e) => setMode(e.target.value === 'raw' ? 'raw' : 'parse')} style={{ width: 175 }}>
             <option value="parse">Parse Editable Nodes</option>
@@ -56,7 +56,7 @@ export function HtmlImporterModal({ open, client, onClose, onNotify }: HtmlImpor
         </div>
         <textarea
           rows={7}
-          className="rgm-ed-mono"
+          className="rgmx-ed-mono"
           style={{ width: '100%', marginBottom: 8 }}
           value={html}
           onChange={(e) => setHtml(e.target.value)}
@@ -65,14 +65,14 @@ export function HtmlImporterModal({ open, client, onClose, onNotify }: HtmlImpor
         {mode === 'raw' && (
           <textarea
             rows={4}
-            className="rgm-ed-mono"
+            className="rgmx-ed-mono"
             style={{ width: '100%', marginBottom: 8 }}
             value={css}
             onChange={(e) => setCss(e.target.value)}
             placeholder="Optional scoped CSS..."
           />
         )}
-        <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" disabled={busy || !html.trim()} onClick={() => void handleImport()}>
+        <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" disabled={busy || !html.trim()} onClick={() => void handleImport()}>
           {busy ? 'Converting...' : 'Convert & Insert to Canvas'}
         </button>
       </div>

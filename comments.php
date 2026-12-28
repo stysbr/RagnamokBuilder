@@ -2,6 +2,6 @@
 declare(strict_types=1);
 
 if (!defined('ABSPATH')) { exit; }
-use Ragnamok\Rendering\TemplateDispatcher;
+use Ragnamox\Rendering\TemplateDispatcher;
 
 TemplateDispatcher::renderTemplate('comments');

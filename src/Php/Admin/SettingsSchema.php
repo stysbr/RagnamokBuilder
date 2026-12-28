@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Admin;
+namespace Ragnamox\Admin;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class SettingsSchema
 {
-    public const OPTION_NAME = 'ragnamok_settings';
+    public const OPTION_NAME = 'ragnamox_settings';
 
     /**
      * @return array<string, mixed>

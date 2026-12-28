@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Abilities;
+namespace Ragnamox\Abilities;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Storage\SaveCoordinator;
-use Ragnamok\Templates\TemplateConditionEvaluator;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Storage\SaveCoordinator;
+use Ragnamox\Templates\TemplateConditionEvaluator;
+use Ragnamox\Templates\TemplatePostType;
 
 final class TemplateAbilities
 {
@@ -62,7 +62,7 @@ final class TemplateAbilities
         ];
         if ($postId > 0) {
             if (get_post_type($postId) !== TemplatePostType::POST_TYPE) {
-                return ['saved' => false, 'error' => 'Target post ID is not a Ragnamok template.'];
+                return ['saved' => false, 'error' => 'Target post ID is not a Ragnamox template.'];
             }
             $existingStatus = get_post_status($postId);
             $postData['ID'] = $postId;
@@ -89,7 +89,7 @@ final class TemplateAbilities
             }
         }
 
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
 
         return ['saved' => true, 'template_id' => (int) $savedId, 'template_type' => sanitize_key($templateType)];
     }

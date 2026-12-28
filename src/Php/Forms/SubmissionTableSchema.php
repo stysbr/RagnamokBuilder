@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Forms;
+namespace Ragnamox\Forms;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class SubmissionTableSchema
 {
-    public const TABLE_SUFFIX = 'ragnamok_form_submissions';
+    public const TABLE_SUFFIX = 'ragnamox_form_submissions';
 
     public static function tableName(): string
     {

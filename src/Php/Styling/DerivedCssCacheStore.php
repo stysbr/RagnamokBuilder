@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class DerivedCssCacheStore
 {
-    private const SUBDIR = 'ragnamok/css';
+    private const SUBDIR = 'ragnamox/css';
 
     public function __construct(
         private readonly ResponsiveCssCompiler $compiler,

@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rendering;
+namespace Ragnamox\Rendering;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\DynamicData\DynamicDataParser;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Query\QueryLoopEngine;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\DynamicData\DynamicDataParser;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Query\QueryLoopEngine;
 
 final class ElementTreeRenderer
 {
@@ -165,7 +165,7 @@ final class ElementTreeRenderer
         $postIds = $result['ids'];
         if ($postIds === []) {
             $emptyText = isset($queryConfig['empty_text']) && is_string($queryConfig['empty_text']) ? trim($queryConfig['empty_text']) : '';
-            return $emptyText !== '' ? '<p class="rgm-query-empty">' . esc_html($emptyText) . '</p>' : '';
+            return $emptyText !== '' ? '<p class="rgmx-query-empty">' . esc_html($emptyText) . '</p>' : '';
         }
 
         global $post;
@@ -208,7 +208,7 @@ final class ElementTreeRenderer
                 'type' => 'plain',
             ]);
             if (is_string($links) && $links !== '') {
-                $output .= '<nav class="rgm-query-pagination" aria-label="Pagination">' . $links . '</nav>';
+                $output .= '<nav class="rgmx-query-pagination" aria-label="Pagination">' . $links . '</nav>';
             }
         }
 
@@ -238,7 +238,7 @@ final class ElementTreeRenderer
                 ? $settings['_renderHtmlId']
                 : $node->id;
             $settings['_renderHtmlId'] = $baseHtmlId . '-loop-' . $suffix;
-            $settings['_cssClasses'] = trim((isset($settings['_cssClasses']) && is_string($settings['_cssClasses']) ? $settings['_cssClasses'] : '') . ' rgm-el-' . $node->id);
+            $settings['_cssClasses'] = trim((isset($settings['_cssClasses']) && is_string($settings['_cssClasses']) ? $settings['_cssClasses'] : '') . ' rgmx-el-' . $node->id);
         }
 
         $resolvedNode = new ElementNode(

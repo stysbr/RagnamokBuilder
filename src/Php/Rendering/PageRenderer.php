@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rendering;
+namespace Ragnamox\Rendering;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Storage\PageContentRepository;
+use Ragnamox\Storage\PageContentRepository;
 
 final class PageRenderer
 {

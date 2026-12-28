@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class VideoElement extends AbstractElement
 {
@@ -27,6 +27,6 @@ final class VideoElement extends AbstractElement
         if ($src === '') {
             return '';
         }
-        return sprintf('<video%s src="%s" controls playsinline preload="metadata"></video>', $this->renderRootAttrs($node, ['rgm-video']), $src);
+        return sprintf('<video%s src="%s" controls playsinline preload="metadata"></video>', $this->renderRootAttrs($node, ['rgmx-video']), $src);
     }
 }

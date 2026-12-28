@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Admin;
+namespace Ragnamox\Admin;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Builder\BuilderBootstrap;
-use Ragnamok\Core\SystemInfoService;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Personality\JokeCacheService;
-use Ragnamok\Rest\AdminToolsController;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Builder\BuilderBootstrap;
+use Ragnamox\Core\SystemInfoService;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Personality\JokeCacheService;
+use Ragnamox\Rest\AdminToolsController;
+use Ragnamox\Templates\TemplatePostType;
 
 final class AdminPageRenderer
 {
@@ -65,14 +65,14 @@ final class AdminPageRenderer
         }
         $bootData = [
             'screen' => $screen,
-            'restUrl' => esc_url_raw(rest_url('ragnamok/v1')),
+            'restUrl' => esc_url_raw(rest_url('ragnamox/v1')),
             'nonce' => wp_create_nonce('wp_rest'),
             'settings' => $isAdmin ? $this->settingsRepository->getPublicView() : (object) [],
             'systemInfo' => $isAdmin ? $this->systemInfoService->collect() : (object) [],
             'availablePostTypes' => $this->getSelectablePostTypes(),
             'stats' => $stats,
             'seoPlugin' => $isAdmin ? (string) ($stats['seo_plugin_active'] ?? '') : '',
-            'brandMarkUrl' => esc_url_raw(RAGNAMOK_THEME_URI . '/assets/brand/ragnamok-mark.svg'),
+            'brandMarkUrl' => esc_url_raw(RAGNAMOX_THEME_URI . '/assets/brand/ragnamox-mark.svg'),
             'clientModeEnabled' => $clientModeEnabled,
             'joke' => $joke,
             'jokesNeedsRefresh' => $jokesNeedsRefresh,
@@ -89,9 +89,9 @@ final class AdminPageRenderer
             ],
         ];
 
-        echo '<div class="wrap rgm-admin-wrap">';
-        echo '<div id="ragnamok-admin-root" data-boot="' . esc_attr((string) wp_json_encode($bootData)) . '">';
-        echo '<p style="margin:12px 0;color:#64748b;font-size:13px;">Loading Ragnamok…</p>';
+        echo '<div class="wrap rgmx-admin-wrap">';
+        echo '<div id="ragnamox-admin-root" data-boot="' . esc_attr((string) wp_json_encode($bootData)) . '">';
+        echo '<p style="margin:12px 0;color:#64748b;font-size:13px;">Loading Ragnamox…</p>';
         echo '</div>';
         echo '</div>';
     }

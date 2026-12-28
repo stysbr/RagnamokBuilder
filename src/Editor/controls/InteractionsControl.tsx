@@ -45,24 +45,24 @@ export function InteractionsControl({ value, onChange }: InteractionsControlProp
       scope="id"
       onResetGroup={list.length > 0 ? () => onChange(undefined) : undefined}
     >
-      <div className="rgm-ed-row" style={{ justifyContent: 'space-between' }}>
-        <span className="rgm-ed-scope-pill">DOM event actions</span>
-        <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={addRule}>+ Action</button>
+      <div className="rgmx-ed-row" style={{ justifyContent: 'space-between' }}>
+        <span className="rgmx-ed-scope-pill">DOM event actions</span>
+        <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={addRule}>+ Action</button>
       </div>
 
       {list.length === 0 ? (
-        <p className="rgm-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>Trigger class toggles, show/hide, attribute toggles, or smooth scroll on DOM events.</p>
+        <p className="rgmx-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>Trigger class toggles, show/hide, attribute toggles, or smooth scroll on DOM events.</p>
       ) : (
         list.map((rule) => (
-          <div key={rule.id} className="rgm-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <div className="rgm-ed-row">
+          <div key={rule.id} className="rgmx-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <div className="rgmx-ed-row">
               <select value={rule.trigger} onChange={(e) => patchRule(rule.id, { trigger: e.target.value as ElementInteractionRule['trigger'] })} style={{ flex: 1 }}>
                 <option value="click">On Click</option>
                 <option value="mouseenter">Mouse Enter</option>
                 <option value="mouseleave">Mouse Leave</option>
                 <option value="scroll_into_view">Scroll Into View</option>
               </select>
-              <button type="button" className="rgm-ed-reset-btn" onClick={() => removeRule(rule.id)} title="Delete interaction">×</button>
+              <button type="button" className="rgmx-ed-reset-btn" onClick={() => removeRule(rule.id)} title="Delete interaction">×</button>
             </div>
             <select value={rule.action} onChange={(e) => patchRule(rule.id, { action: e.target.value as ElementInteractionRule['action'] })}>
               <option value="toggle_class">Toggle Class</option>
@@ -75,14 +75,14 @@ export function InteractionsControl({ value, onChange }: InteractionsControlProp
               <option value="scroll_to">Smooth Scroll To</option>
             </select>
             <input
-              className="rgm-ed-mono"
-              placeholder="Target: self | #rgm_id | .panel"
+              className="rgmx-ed-mono"
+              placeholder="Target: self | #rgmx_id | .panel"
               value={rule.target}
               onChange={(e) => patchRule(rule.id, { target: e.target.value })}
             />
             {(rule.action.includes('class') || rule.action === 'toggle_attribute') && (
               <input
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 placeholder={rule.action === 'toggle_attribute' ? 'aria-expanded' : 'is-active'}
                 value={rule.value ?? ''}
                 onChange={(e) => patchRule(rule.id, { value: e.target.value })}

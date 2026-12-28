@@ -1,5 +1,5 @@
 {
-  "name": "ragnamok/ragnamok-builder",
+  "name": "ragnamox/ragnamox-builder",
   "description": "AI-Agent-First WordPress Visual Website Builder Theme (clean-room, zero external lock-in).",
   "type": "wordpress-theme",
   "license": "GPL-2.0-or-later",
@@ -12,12 +12,12 @@
   },
   "autoload": {
     "psr-4": {
-      "Ragnamok\\": "src/Php/"
+      "Ragnamox\\": "src/Php/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Ragnamok\\Tests\\": "tests/Php/"
+      "Ragnamox\\Tests\\": "tests/Php/"
     }
   },
   "scripts": {

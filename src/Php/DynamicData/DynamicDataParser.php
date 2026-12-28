@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\DynamicData;
+namespace Ragnamox\DynamicData;
 
 
 if (!defined('ABSPATH')) {

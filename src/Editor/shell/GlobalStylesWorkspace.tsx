@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { GlobalStylesState } from '@shared/style';
 import { useEditorStore } from '../store/useEditorStore';
 import { PalettesSection } from '../../GlobalStyles/PalettesSection';
@@ -15,7 +15,7 @@ type StudioTab = 'palettes' | 'variables' | 'classes' | 'fonts' | 'theme';
 type PreviewTab = 'guide' | 'page';
 
 interface GlobalStylesWorkspaceProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onClose: () => void;
   onReloadContent?: () => void;
   onSaveAsComponent?: (elementId: string) => void;
@@ -59,7 +59,7 @@ export function GlobalStylesWorkspace({ client, onClose, onReloadContent, onSave
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ragnamok-design-system.json';
+    a.download = 'ragnamox-design-system.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -132,53 +132,53 @@ export function GlobalStylesWorkspace({ client, onClose, onReloadContent, onSave
   };
 
   return (
-    <div className="rgm-gsw">
-      <aside className="rgm-gsw__nav">
-        <div className="rgm-gsw__nav-head">
-          <button type="button" className="rgm-gsw__back" onClick={onClose}>
+    <div className="rgmx-gsw">
+      <aside className="rgmx-gsw__nav">
+        <div className="rgmx-gsw__nav-head">
+          <button type="button" className="rgmx-gsw__back" onClick={onClose}>
             ← Back to Page Editor
           </button>
-          <div className="rgm-gsw__nav-title">Site Design System</div>
+          <div className="rgmx-gsw__nav-title">Site Design System</div>
         </div>
 
-        <div className="rgm-gsw__nav-list">
+        <div className="rgmx-gsw__nav-list">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
-              className={`rgm-gsw__nav-item ${tab === item.id ? 'is-active' : ''}`}
+              className={`rgmx-gsw__nav-item ${tab === item.id ? 'is-active' : ''}`}
               onClick={() => setTab(item.id)}
             >
-              <div className="rgm-gsw__nav-row">
+              <div className="rgmx-gsw__nav-row">
                 <span>{item.label}</span>
-                <span className="rgm-gsw__count">{countFor(item.id)}</span>
+                <span className="rgmx-gsw__count">{countFor(item.id)}</span>
               </div>
               <small>{item.desc}</small>
             </button>
           ))}
         </div>
 
-        <div className="rgm-gsw__nav-foot">
+        <div className="rgmx-gsw__nav-foot">
           <div style={{ display: 'flex', gap: 5 }}>
-            <button type="button" className="rgm-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={() => void handleAudit()}>
+            <button type="button" className="rgmx-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={() => void handleAudit()}>
               Audit
             </button>
-            <button type="button" className="rgm-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={handleExportJson}>
+            <button type="button" className="rgmx-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={handleExportJson}>
               Export
             </button>
-            <button type="button" className="rgm-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={handleImportJson}>
+            <button type="button" className="rgmx-gs-btn" style={{ flex: 1, height: 30, fontSize: 11 }} onClick={handleImportJson}>
               Import
             </button>
           </div>
-          <button type="button" className="rgm-gs-btn rgm-gs-btn--primary rgm-gsw__save" onClick={() => void saveAll()} disabled={saving}>
+          <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary rgmx-gsw__save" onClick={() => void saveAll()} disabled={saving}>
             {saving ? 'Saving...' : 'Save Global Styles'}
           </button>
-          {notice && <div className={`rgm-gsw__msg rgm-gsw__msg--${notice.kind}`}>{notice.text}</div>}
+          {notice && <div className={`rgmx-gsw__msg rgmx-gsw__msg--${notice.kind}`}>{notice.text}</div>}
         </div>
       </aside>
 
-      <section className="rgm-gsw__editor">
-        <div className="rgm-gsw__editor-inner">
+      <section className="rgmx-gsw__editor">
+        <div className="rgmx-gsw__editor-inner">
           {tab === 'palettes' && (
             <PalettesSection palettes={styles.palettes} onChange={(palettes) => setGlobalStyles({ ...styles, palettes })} />
           )}
@@ -215,10 +215,10 @@ export function GlobalStylesWorkspace({ client, onClose, onReloadContent, onSave
         </div>
       </section>
 
-      <section className="rgm-gsw__preview">
-        <div className="rgm-gsw__preview-bar">
-          <span className="rgm-gsw__preview-label">Preview</span>
-          <div className="rgm-gsw__seg">
+      <section className="rgmx-gsw__preview">
+        <div className="rgmx-gsw__preview-bar">
+          <span className="rgmx-gsw__preview-label">Preview</span>
+          <div className="rgmx-gsw__seg">
             <button type="button" className={previewTab === 'guide' ? 'is-active' : ''} onClick={() => setPreviewTab('guide')}>
               Style Guide
             </button>
@@ -227,7 +227,7 @@ export function GlobalStylesWorkspace({ client, onClose, onReloadContent, onSave
             </button>
           </div>
         </div>
-        <div className="rgm-gsw__preview-body">
+        <div className="rgmx-gsw__preview-body">
           {previewTab === 'guide' ? (
             <StyleGuidePreview styles={styles} />
           ) : (

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { GlobalStylesApp, type GlobalStylesBootData } from './GlobalStylesApp';
 import './global-styles.css';
 
-const rootEl = document.getElementById('ragnamok-global-styles-root');
+const rootEl = document.getElementById('ragnamox-global-styles-root');
 if (rootEl) {
   const raw = rootEl.getAttribute('data-boot');
   if (raw) {

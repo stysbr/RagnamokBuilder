@@ -177,14 +177,14 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
   const removeFont = (id: string) => onChange(fonts.filter((f) => f.id !== id));
 
   return (
-    <div className="rgm-gs-section">
+    <div className="rgmx-gs-section">
       {previewUrl && <link rel="stylesheet" href={previewUrl} />}
       <h2>Google Fonts &amp; Custom Fonts ({fonts.length})</h2>
-      <p className="rgm-gs-sub">
+      <p className="rgmx-gs-sub">
         Browse {catalogLoaded ? `${allCatalog.length.toLocaleString()} Google Fonts` : 'Google Fonts catalog...'} offline with zero API key, or add self-hosted <code>.woff2</code> fonts.
       </p>
 
-      <div className="rgm-gs-add-row">
+      <div className="rgmx-gs-add-row">
         <input
           value={customFamily}
           onChange={(e) => setCustomFamily(e.target.value)}
@@ -198,7 +198,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
         />
         <button
           type="button"
-          className="rgm-gs-btn rgm-gs-btn--primary"
+          className="rgmx-gs-btn rgmx-gs-btn--primary"
           disabled={!customFamily.trim()}
           onClick={() => addGoogleFont(customFamily)}
         >
@@ -207,13 +207,13 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
       </div>
 
       {googleFonts.length > 0 && (
-        <div className="rgm-gs-list" style={{ marginBottom: 18 }}>
+        <div className="rgmx-gs-list" style={{ marginBottom: 18 }}>
           {googleFonts.map((font) => {
             const activeWeights = new Set(font.weights && font.weights.length > 0 ? font.weights : [font.weight || '400']);
             const meta = catalogByFamily.get(font.family.toLowerCase());
             const availableWeights = getNumericWeights(meta?.variants);
             return (
-              <div key={font.id} className="rgm-gs-item-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+              <div key={font.id} className="rgmx-gs-item-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <div>
                     <strong style={{ fontFamily: `'${font.family.replace(/'/g, "\\'")}', system-ui, sans-serif`, fontSize: 15 }}>
@@ -223,7 +223,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
                       The quick brown fox jumps over the lazy dog — 123456
                     </div>
                   </div>
-                  <button type="button" className="rgm-gs-icon-del" onClick={() => removeFont(font.id)} title="Remove font">×</button>
+                  <button type="button" className="rgmx-gs-icon-del" onClick={() => removeFont(font.id)} title="Remove font">×</button>
                 </div>
                 <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
                   <span style={{ fontSize: 10.5, color: 'var(--gs-muted)', marginRight: 4 }}>Weights:</span>
@@ -231,7 +231,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
                     <button
                       key={w}
                       type="button"
-                      className={`rgm-gs-pill-btn ${activeWeights.has(w) ? 'is-locked' : ''}`}
+                      className={`rgmx-gs-pill-btn ${activeWeights.has(w) ? 'is-locked' : ''}`}
                       onClick={() => toggleWeight(font.id, w)}
                     >
                       {w}
@@ -244,7 +244,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
         </div>
       )}
 
-      <div className="rgm-gs-add-row" style={{ marginBottom: 8, flexWrap: 'wrap' }}>
+      <div className="rgmx-gs-add-row" style={{ marginBottom: 8, flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: 1, minWidth: 200 }}>
           <input
             type="text"
@@ -265,7 +265,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
             <button
               key={c.id}
               type="button"
-              className={`rgm-gs-pill-btn ${category === c.id ? 'is-locked' : ''}`}
+              className={`rgmx-gs-pill-btn ${category === c.id ? 'is-locked' : ''}`}
               onClick={() => {
                 setCategory(c.id);
                 setVisibleLimit(PAGE_STEP);
@@ -288,7 +288,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
             <button
               key={item.family}
               type="button"
-              className={`rgm-gs-class-row ${added ? 'is-active' : ''}`}
+              className={`rgmx-gs-class-row ${added ? 'is-active' : ''}`}
               disabled={added}
               onClick={() => addGoogleFont(item.family)}
               style={{ opacity: added ? 0.65 : 1 }}
@@ -304,7 +304,7 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
         <div style={{ marginBottom: 22 }}>
           <button
             type="button"
-            className="rgm-gs-btn"
+            className="rgmx-gs-btn"
             onClick={() => setVisibleLimit((prev) => prev + PAGE_STEP)}
           >
             Load more ({remainingCount.toLocaleString()} remaining)
@@ -313,19 +313,19 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
       )}
 
       <h3 style={{ margin: '0 0 8px', fontSize: 13.5, color: '#f8fafc' }}>Self-Hosted Custom Fonts (.woff2, .woff, .ttf, .otf)</h3>
-      <div className="rgm-gs-add-row" style={{ flexWrap: 'wrap' }}>
+      <div className="rgmx-gs-add-row" style={{ flexWrap: 'wrap' }}>
         <input value={localFamily} onChange={(e) => setLocalFamily(e.target.value)} placeholder="Font family name" />
-        <input value={localSrc} onChange={(e) => setLocalSrc(e.target.value)} placeholder="https://.../font.woff2" className="rgm-gs-mono" />
+        <input value={localSrc} onChange={(e) => setLocalSrc(e.target.value)} placeholder="https://.../font.woff2" className="rgmx-gs-mono" />
         <button
           type="button"
-          className="rgm-gs-btn"
+          className="rgmx-gs-btn"
           onClick={openFontUploader}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
         >
           <UploadIcon width={13} height={13} aria-hidden="true" />
           Upload
         </button>
-        <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" disabled={!localFamily.trim() || !localSrc.trim()} onClick={addLocalFont}>
+        <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" disabled={!localFamily.trim() || !localSrc.trim()} onClick={addLocalFont}>
           + Add Local
         </button>
       </div>
@@ -335,14 +335,14 @@ export function FontsSection({ fonts, onChange }: FontsSectionProps) {
         </p>
       )}
       {localFonts.length > 0 && (
-        <div className="rgm-gs-list">
+        <div className="rgmx-gs-list">
           {localFonts.map((f) => (
-            <div key={f.id} className="rgm-gs-item-row">
+            <div key={f.id} className="rgmx-gs-item-row">
               <strong>{f.family}</strong>
-              <code className="rgm-gs-mono" style={{ flex: 1, fontSize: 11, color: 'var(--gs-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <code className="rgmx-gs-mono" style={{ flex: 1, fontSize: 11, color: 'var(--gs-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {f.src}
               </code>
-              <button type="button" className="rgm-gs-icon-del" onClick={() => removeFont(f.id)} title="Remove font">×</button>
+              <button type="button" className="rgmx-gs-icon-del" onClick={() => removeFont(f.id)} title="Remove font">×</button>
             </div>
           ))}
         </div>

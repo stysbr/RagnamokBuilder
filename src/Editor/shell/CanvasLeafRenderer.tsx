@@ -280,9 +280,9 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
     const type = typeof node.settings.input_type === 'string' ? node.settings.input_type : 'text';
     const req = Boolean(node.settings.required);
     return (
-      <div className="rgm-field" style={{ pointerEvents: 'none' }}>
-        {label && <label className="rgm-field-label">{label}{req ? <span className="rgm-field-req"> *</span> : null}</label>}
-        <input className="rgm-field-control" type={type} placeholder={ph} readOnly tabIndex={-1} />
+      <div className="rgmx-field" style={{ pointerEvents: 'none' }}>
+        {label && <label className="rgmx-field-label">{label}{req ? <span className="rgmx-field-req"> *</span> : null}</label>}
+        <input className="rgmx-field-control" type={type} placeholder={ph} readOnly tabIndex={-1} />
       </div>
     );
   }
@@ -292,9 +292,9 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
     const rows = typeof node.settings.rows === 'number' ? node.settings.rows : 4;
     const req = Boolean(node.settings.required);
     return (
-      <div className="rgm-field" style={{ pointerEvents: 'none' }}>
-        {label && <label className="rgm-field-label">{label}{req ? <span className="rgm-field-req"> *</span> : null}</label>}
-        <textarea className="rgm-field-control" rows={rows} placeholder={ph} readOnly tabIndex={-1} />
+      <div className="rgmx-field" style={{ pointerEvents: 'none' }}>
+        {label && <label className="rgmx-field-label">{label}{req ? <span className="rgmx-field-req"> *</span> : null}</label>}
+        <textarea className="rgmx-field-control" rows={rows} placeholder={ph} readOnly tabIndex={-1} />
       </div>
     );
   }
@@ -305,9 +305,9 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
     const req = Boolean(node.settings.required);
     const opts = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     return (
-      <div className="rgm-field" style={{ pointerEvents: 'none' }}>
-        {label && <label className="rgm-field-label">{label}{req ? <span className="rgm-field-req"> *</span> : null}</label>}
-        <select className="rgm-field-control" tabIndex={-1} defaultValue="">
+      <div className="rgmx-field" style={{ pointerEvents: 'none' }}>
+        {label && <label className="rgmx-field-label">{label}{req ? <span className="rgmx-field-req"> *</span> : null}</label>}
+        <select className="rgmx-field-control" tabIndex={-1} defaultValue="">
           {ph && <option value="">{ph}</option>}
           {opts.map((line) => {
             const [val, txt] = line.split('|');
@@ -321,10 +321,10 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
     const label = typeof node.settings.label === 'string' ? node.settings.label : 'Checkbox';
     const req = Boolean(node.settings.required);
     return (
-      <div className="rgm-field" style={{ pointerEvents: 'none' }}>
-        <label className="rgm-field-check">
+      <div className="rgmx-field" style={{ pointerEvents: 'none' }}>
+        <label className="rgmx-field-check">
           <input type="checkbox" checked={Boolean(node.settings.default_checked)} readOnly tabIndex={-1} />
-          <span>{label}{req ? <span className="rgm-field-req"> *</span> : null}</span>
+          <span>{label}{req ? <span className="rgmx-field-req"> *</span> : null}</span>
         </label>
       </div>
     );
@@ -335,13 +335,13 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
     const req = Boolean(node.settings.required);
     const opts = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     return (
-      <div className="rgm-field" style={{ pointerEvents: 'none' }}>
-        {label && <div className="rgm-field-label">{label}{req ? <span className="rgm-field-req"> *</span> : null}</div>}
-        <div className="rgm-field-radio-list">
+      <div className="rgmx-field" style={{ pointerEvents: 'none' }}>
+        {label && <div className="rgmx-field-label">{label}{req ? <span className="rgmx-field-req"> *</span> : null}</div>}
+        <div className="rgmx-field-radio-list">
           {opts.map((line) => {
             const [val, txt] = line.split('|');
             return (
-              <label key={val} className="rgm-field-check">
+              <label key={val} className="rgmx-field-check">
                 <input type="radio" readOnly tabIndex={-1} />
                 <span>{txt || val}</span>
               </label>
@@ -353,7 +353,7 @@ export function renderLeafContent(node: ElementNode, previewMode = false, action
   }
   if (node.name === 'form-submit') {
     const text = typeof node.settings.text === 'string' && node.settings.text ? node.settings.text : 'Send Message';
-    return <button type="button" className="rgm-form-submit" style={{ pointerEvents: 'none' }}>{text}</button>;
+    return <button type="button" className="rgmx-form-submit" style={{ pointerEvents: 'none' }}>{text}</button>;
   }
   if (node.name === 'form') {
     if (previewMode) return null;

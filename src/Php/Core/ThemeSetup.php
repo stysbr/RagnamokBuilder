@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Core;
+namespace Ragnamox\Core;
 
 
 if (!defined('ABSPATH')) {
@@ -21,15 +21,15 @@ final class ThemeSetup
         if (function_exists('has_site_icon') && has_site_icon()) {
             return;
         }
-        $markPath = RAGNAMOK_THEME_DIR . '/assets/brand/ragnamok-mark.svg';
+        $markPath = RAGNAMOX_THEME_DIR . '/assets/brand/ragnamox-mark.svg';
         if (is_readable($markPath)) {
-            echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(RAGNAMOK_THEME_URI . '/assets/brand/ragnamok-mark.svg') . '">' . "\n";
+            echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(RAGNAMOX_THEME_URI . '/assets/brand/ragnamox-mark.svg') . '">' . "\n";
         }
     }
 
     public function configureThemeSupports(): void
     {
-        load_theme_textdomain('ragnamok', RAGNAMOK_THEME_DIR . '/languages');
+        load_theme_textdomain('ragnamox', RAGNAMOX_THEME_DIR . '/languages');
 
         add_theme_support('title-tag');
         add_theme_support('post-thumbnails');
@@ -47,20 +47,20 @@ final class ThemeSetup
         ]);
 
         register_nav_menus([
-            'primary' => __('Primary Menu', 'ragnamok'),
-            'footer' => __('Footer Menu', 'ragnamok'),
+            'primary' => __('Primary Menu', 'ragnamox'),
+            'footer' => __('Footer Menu', 'ragnamox'),
         ]);
     }
 
     public function registerSidebars(): void
     {
         register_sidebar([
-            'name' => __('Main Sidebar', 'ragnamok'),
-            'id' => 'ragnamok-main-sidebar',
-            'description' => __('Default sidebar area for Ragnamok Builder.', 'ragnamok'),
-            'before_widget' => '<div id="%1$s" class="rgm-widget %2$s">',
+            'name' => __('Main Sidebar', 'ragnamox'),
+            'id' => 'ragnamox-main-sidebar',
+            'description' => __('Default sidebar area for Ragnamox Builder.', 'ragnamox'),
+            'before_widget' => '<div id="%1$s" class="rgmx-widget %2$s">',
             'after_widget' => '</div>',
-            'before_title' => '<h3 class="rgm-widget-title">',
+            'before_title' => '<h3 class="rgmx-widget-title">',
             'after_title' => '</h3>',
         ]);
     }

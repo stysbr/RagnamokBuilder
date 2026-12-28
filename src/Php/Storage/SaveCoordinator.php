@@ -1,22 +1,22 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Storage;
+namespace Ragnamox\Storage;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Domain\ElementTreeNormalizer;
-use Ragnamok\Domain\ElementTreeValidator;
-use Ragnamok\Elements\CodeSignatureGuard;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Styling\CssRuleBuilder;
-use Ragnamok\Styling\SvgSanitizer;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Domain\ElementTreeNormalizer;
+use Ragnamox\Domain\ElementTreeValidator;
+use Ragnamox\Elements\CodeSignatureGuard;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Styling\CssRuleBuilder;
+use Ragnamox\Styling\SvgSanitizer;
 
 final class SaveCoordinator
 {
@@ -65,7 +65,7 @@ final class SaveCoordinator
         $this->enforceHtmlPermissions($postId, $normalized);
         $this->processCodeSignatures($normalized);
         $saved = $this->contentRepository->saveElements($postId, $normalized);
-        do_action('ragnamok_after_save_page_content', $postId, $normalized);
+        do_action('ragnamox_after_save_page_content', $postId, $normalized);
 
         return [
             'saved' => $saved,
@@ -75,7 +75,7 @@ final class SaveCoordinator
     }
 
     /**
-     * When Client Mode is enabled in Ragnamok Settings, enforce content-only edits server-side.
+     * When Client Mode is enabled in Ragnamox Settings, enforce content-only edits server-side.
      *
      * @param list<array<string, mixed>> $elements
      */

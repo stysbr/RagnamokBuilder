@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class CssVariableManager
 {
-    public const OPTION_NAME = 'ragnamok_css_variables';
+    public const OPTION_NAME = 'ragnamox_css_variables';
 
     /**
      * @return list<array{id: string, name: string, value: string, category: string}>

@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 declare global {
   interface Window {
-    __RGM_TIMELINES__?: MotionTimeline[];
+    __RGMX_TIMELINES__?: MotionTimeline[];
     gsap?: typeof gsap;
     ScrollTrigger?: typeof ScrollTrigger;
   }
@@ -29,7 +29,7 @@ function mountTimeline(engine: typeof gsap, tlConfig: MotionTimeline): () => voi
     }
     if (!triggerEl && firstTarget) {
       const escaped = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(firstTarget) : firstTarget.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-      triggerEl = document.querySelector(`[data-rgm-id="${escaped}"]`) ?? document.getElementById(firstTarget);
+      triggerEl = document.querySelector(`[data-rgmx-id="${escaped}"]`) ?? document.getElementById(firstTarget);
     }
     if (triggerEl) {
       if (tlConfig.trigger === 'click') {
@@ -55,7 +55,7 @@ function mountTimeline(engine: typeof gsap, tlConfig: MotionTimeline): () => voi
   return () => handle.revert();
 }
 
-export function initRagnamokMotion(timelines: MotionTimeline[]): void {
+export function initRagnamoxMotion(timelines: MotionTimeline[]): void {
   if (timelines.length === 0) return;
 
   window.gsap = window.gsap ?? gsap;
@@ -86,8 +86,8 @@ export function initRagnamokMotion(timelines: MotionTimeline[]): void {
   }
 }
 
-if (typeof window !== 'undefined' && Array.isArray(window.__RGM_TIMELINES__)) {
-  const run = () => initRagnamokMotion(window.__RGM_TIMELINES__ ?? []);
+if (typeof window !== 'undefined' && Array.isArray(window.__RGMX_TIMELINES__)) {
+  const run = () => initRagnamoxMotion(window.__RGMX_TIMELINES__ ?? []);
   if (document.readyState !== 'loading') {
     run();
   } else {

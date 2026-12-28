@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp;
+namespace Ragnamox\Mcp;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Storage\SaveCoordinator;
 use WP_REST_Request;
 
 final class McpAuthGuard

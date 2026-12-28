@@ -61,12 +61,12 @@ const SIMPLE_CSS_MAP: Record<string, string> = {
 };
 
 const THEME_STYLE_SELECTORS: Record<string, string> = {
-  body: '.rgm-ed-canvas',
-  headings: '.rgm-ed-canvas .rgm-el-heading',
-  links: '.rgm-ed-canvas a',
-  container: '.rgm-ed-canvas .rgm-el-container',
-  section: '.rgm-ed-canvas .rgm-el-section',
-  button: '.rgm-ed-canvas .rgm-el-button',
+  body: '.rgmx-ed-canvas',
+  headings: '.rgmx-ed-canvas .rgmx-el-heading',
+  links: '.rgmx-ed-canvas a',
+  container: '.rgmx-ed-canvas .rgmx-el-container',
+  section: '.rgmx-ed-canvas .rgmx-el-section',
+  button: '.rgmx-ed-canvas .rgmx-el-button',
 };
 
 function buildSpacing(settings: Record<string, unknown>, key: string, prop: string): string[] {
@@ -241,7 +241,7 @@ export function compilePreviewStylesheet(elements: ElementNode[], globalStyles: 
   for (const el of elements) {
     const cssId = typeof el.settings._cssId === 'string' ? el.settings._cssId.trim() : '';
     const useDataId = cssId !== '' || Boolean(el.settings._useDataIdSelector) || Boolean(el.settings._hasLoop);
-    const selector = useDataId ? `[data-rgm-id="${el.id}"]` : `#${el.id}`;
+    const selector = useDataId ? `[data-rgmx-id="${el.id}"]` : `#${el.id}`;
     const rule = compileResponsiveRule(selector, el.settings, globalStyles);
     if (rule) parts.push(rule);
   }

@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Motion;
+namespace Ragnamox\Motion;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Templates\TemplateResolver;
+use Ragnamox\Templates\TemplateResolver;
 
 final class GsapAssetEnqueuer
 {
@@ -26,7 +26,7 @@ final class GsapAssetEnqueuer
 
     public function ensureModuleType(string $tag, string $handle, string $src): string
     {
-        if ($handle !== 'ragnamok-gsap-runtime') {
+        if ($handle !== 'ragnamox-gsap-runtime') {
             return $tag;
         }
         if (preg_match('/\stype=(["\'])[^"\']*\1/i', $tag) === 1) {
@@ -89,18 +89,18 @@ final class GsapAssetEnqueuer
             return;
         }
 
-        $runtimePath = RAGNAMOK_THEME_DIR . '/dist/assets/gsap-runtime.js';
+        $runtimePath = RAGNAMOX_THEME_DIR . '/dist/assets/gsap-runtime.js';
         if (is_readable($runtimePath)) {
             $ver = (string) filemtime($runtimePath);
             wp_enqueue_script(
-                'ragnamok-gsap-runtime',
-                RAGNAMOK_THEME_URI . '/dist/assets/gsap-runtime.js',
+                'ragnamox-gsap-runtime',
+                RAGNAMOX_THEME_URI . '/dist/assets/gsap-runtime.js',
                 [],
                 $ver,
                 true
             );
-            wp_script_add_data('ragnamok-gsap-runtime', 'type', 'module');
-            wp_add_inline_script('ragnamok-gsap-runtime', 'window.__RGM_TIMELINES__ = ' . $json . ';', 'before');
+            wp_script_add_data('ragnamox-gsap-runtime', 'type', 'module');
+            wp_add_inline_script('ragnamox-gsap-runtime', 'window.__RGMX_TIMELINES__ = ' . $json . ';', 'before');
         }
     }
 }

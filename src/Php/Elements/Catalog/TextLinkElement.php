@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class TextLinkElement extends AbstractElement
 {
@@ -32,7 +32,7 @@ final class TextLinkElement extends AbstractElement
         $target = ($node->settings['target'] ?? '') === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '';
         return sprintf(
             '<a%s href="%s"%s>%s</a>',
-            $this->renderRootAttrs($node, ['rgm-text-link']),
+            $this->renderRootAttrs($node, ['rgmx-text-link']),
             esc_url($href),
             $target,
             wp_kses_post($text)

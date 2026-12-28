@@ -22,7 +22,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
       );
 
   return (
-    <div className="rgm-ed-ctrl" style={{ borderTop: '1px solid var(--rgm-ui-border)', paddingTop: 10, marginTop: 6 }}>
+    <div className="rgmx-ed-ctrl" style={{ borderTop: '1px solid var(--rgmx-ui-border)', paddingTop: 10, marginTop: 6 }}>
       <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600 }}>
         <input
           type="checkbox"
@@ -34,8 +34,8 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
       </label>
       {hasLoop && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
-          <div className="rgm-ed-row">
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+          <div className="rgmx-ed-row">
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Post Type</span>
               {cptSchema.postTypes.length > 0 ? (
                 <select
@@ -58,7 +58,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
                 />
               )}
             </label>
-            <label className="rgm-ed-ctrl" style={{ width: 72 }}>
+            <label className="rgmx-ed-ctrl" style={{ width: 72 }}>
               <span>Limit</span>
               <input
                 type="number"
@@ -67,8 +67,8 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
               />
             </label>
           </div>
-          <div className="rgm-ed-row">
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+          <div className="rgmx-ed-row">
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Order By</span>
               <select
                 value={typeof query.orderby === 'string' ? query.orderby : 'date'}
@@ -81,7 +81,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
                 <option value="modified">Modified</option>
               </select>
             </label>
-            <label className="rgm-ed-ctrl" style={{ width: 78 }}>
+            <label className="rgmx-ed-ctrl" style={{ width: 78 }}>
               <span>Order</span>
               <select
                 value={typeof query.order === 'string' ? query.order : 'DESC'}
@@ -91,7 +91,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
                 <option value="ASC">ASC</option>
               </select>
             </label>
-            <label className="rgm-ed-ctrl" style={{ width: 64 }}>
+            <label className="rgmx-ed-ctrl" style={{ width: 64 }}>
               <span>Offset</span>
               <input
                 type="number"
@@ -101,8 +101,8 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
               />
             </label>
           </div>
-          <div className="rgm-ed-row">
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+          <div className="rgmx-ed-row">
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Taxonomy</span>
               {availableTaxonomies.length > 0 ? (
                 <select
@@ -127,7 +127,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
                 />
               )}
             </label>
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Term Slug(s)</span>
               <input
                 placeholder="news, featured"
@@ -136,8 +136,8 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
               />
             </label>
           </div>
-          <div className="rgm-ed-row">
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+          <div className="rgmx-ed-row">
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Meta Key</span>
               <input
                 list={cptSchema.customFields.length > 0 ? metaListId : undefined}
@@ -153,7 +153,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
                 </datalist>
               )}
             </label>
-            <label className="rgm-ed-ctrl" style={{ flex: 1 }}>
+            <label className="rgmx-ed-ctrl" style={{ flex: 1 }}>
               <span>Meta Value</span>
               <input
                 placeholder="yes"
@@ -162,7 +162,7 @@ export function QueryLoopControls({ hasLoop, query, onUpdateSettings }: QueryLoo
               />
             </label>
           </div>
-          <label className="rgm-ed-ctrl">
+          <label className="rgmx-ed-ctrl">
             <span>Empty State Text</span>
             <input
               placeholder="No items found."

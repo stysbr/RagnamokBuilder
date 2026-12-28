@@ -20,19 +20,19 @@ export function SearchInput({
   ...rest
 }: SearchInputProps) {
   return (
-    <div className={`rgm-search-wrap ${wrapperClassName}`.trim()} style={style}>
+    <div className={`rgmx-search-wrap ${wrapperClassName}`.trim()} style={style}>
       <input
         ref={inputRef}
         type="text"
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
-        className={`rgm-search-input ${className}`.trim()}
+        className={`rgmx-search-input ${className}`.trim()}
         {...rest}
       />
       {value !== '' && (
         <button
           type="button"
-          className="rgm-search-clear"
+          className="rgmx-search-clear"
           onClick={() => onValueChange('')}
           aria-label={clearLabel}
           title={clearLabel}

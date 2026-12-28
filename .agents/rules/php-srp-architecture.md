@@ -1,5 +1,5 @@
 ---
-description: PHP 8.1+ SRP, Anti-God-Object, WordPress hook isolation, and security rules for Ragnamok Builder backend.
+description: PHP 8.1+ SRP, Anti-God-Object, WordPress hook isolation, and security rules for Ragnamox Builder backend.
 ---
 
 # PHP & WordPress SRP Architecture Rules
@@ -31,4 +31,4 @@ Saat membangun fitur besar, selalu pecah sesuai batas tanggung jawab berikut:
 - Cek `permission_callback` eksplisit di setiap `register_rest_route()` (dilarang `__return_true` untuk endpoint mutasi atau data privat).
 - Sanitasi semua input saat masuk (`sanitize_text_field`, `absint`, schema validator), escape semua output saat keluar.
 - Jangan pernah gunakan `unserialize()` pada input pengguna; simpan struktur dalam JSON atau array WP meta tervalidasi.
-- Seluruh file CSS cache di `uploads/ragnamok/css/` harus menghindari path traversal (validasi slug/post ID ketat dengan `absint` / regex aman).
+- Seluruh file CSS cache di `uploads/ragnamox/css/` harus menghindari path traversal (validasi slug/post ID ketat dengan `absint` / regex aman).

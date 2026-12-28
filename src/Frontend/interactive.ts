@@ -7,16 +7,16 @@ function escapeSelectorId(id: string): string {
   return id.replace(/[^a-zA-Z0-9_-]/g, '\\$&');
 }
 
-export function initRagnamokInteractive(root: ParentNode = document): void {
-  root.querySelectorAll<HTMLElement>('[data-rgm-back-to-top="true"]').forEach((btn) => {
-    if (btn.dataset.rgmTopBound === '1') return;
-    btn.dataset.rgmTopBound = '1';
+export function initRagnamoxInteractive(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('[data-rgmx-back-to-top="true"]').forEach((btn) => {
+    if (btn.dataset.rgmxTopBound === '1') return;
+    btn.dataset.rgmxTopBound = '1';
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-toggle="true"]').forEach((btn) => {
-    if (btn.dataset.rgmToggleBound === '1') return;
-    btn.dataset.rgmToggleBound = '1';
+  root.querySelectorAll<HTMLElement>('[data-rgmx-toggle="true"]').forEach((btn) => {
+    if (btn.dataset.rgmxToggleBound === '1') return;
+    btn.dataset.rgmxToggleBound = '1';
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
@@ -24,10 +24,10 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     });
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-dropdown="true"]').forEach((wrap) => {
-    if (wrap.dataset.rgmDropBound === '1') return;
-    wrap.dataset.rgmDropBound = '1';
-    const trigger = wrap.querySelector<HTMLElement>('[data-rgm-dropdown-trigger]');
+  root.querySelectorAll<HTMLElement>('[data-rgmx-dropdown="true"]').forEach((wrap) => {
+    if (wrap.dataset.rgmxDropBound === '1') return;
+    wrap.dataset.rgmxDropBound = '1';
+    const trigger = wrap.querySelector<HTMLElement>('[data-rgmx-dropdown-trigger]');
     if (!trigger) return;
     const setOpen = (open: boolean) => {
       wrap.classList.toggle('is-open', open);
@@ -48,12 +48,12 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     });
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-accordion="true"]').forEach((acc) => {
-    if (acc.dataset.rgmAccBound === '1') return;
-    acc.dataset.rgmAccBound = '1';
-    acc.querySelectorAll<HTMLElement>('[data-rgm-acc-trigger]').forEach((trigger) => {
+  root.querySelectorAll<HTMLElement>('[data-rgmx-accordion="true"]').forEach((acc) => {
+    if (acc.dataset.rgmxAccBound === '1') return;
+    acc.dataset.rgmxAccBound = '1';
+    acc.querySelectorAll<HTMLElement>('[data-rgmx-acc-trigger]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        const item = trigger.closest('[data-rgm-acc-item]');
+        const item = trigger.closest('[data-rgmx-acc-item]');
         if (!item) return;
         const open = item.classList.toggle('is-open');
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -61,11 +61,11 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     });
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-tabs="true"]').forEach((tabs) => {
-    if (tabs.dataset.rgmTabsBound === '1') return;
-    tabs.dataset.rgmTabsBound = '1';
-    const triggers = tabs.querySelectorAll<HTMLElement>('[data-rgm-tab]');
-    const panels = tabs.querySelectorAll<HTMLElement>('[data-rgm-tab-panel]');
+  root.querySelectorAll<HTMLElement>('[data-rgmx-tabs="true"]').forEach((tabs) => {
+    if (tabs.dataset.rgmxTabsBound === '1') return;
+    tabs.dataset.rgmxTabsBound = '1';
+    const triggers = tabs.querySelectorAll<HTMLElement>('[data-rgmx-tab]');
+    const panels = tabs.querySelectorAll<HTMLElement>('[data-rgmx-tab-panel]');
     triggers.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         triggers.forEach((t) => t.classList.remove('is-active'));
@@ -75,11 +75,11 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
       });
     });
   });
-  root.querySelectorAll<HTMLElement>('[data-rgm-offcanvas-trigger]').forEach((trigger) => {
-    if (trigger.dataset.rgmOcTriggerBound === '1') return;
-    trigger.dataset.rgmOcTriggerBound = '1';
+  root.querySelectorAll<HTMLElement>('[data-rgmx-offcanvas-trigger]').forEach((trigger) => {
+    if (trigger.dataset.rgmxOcTriggerBound === '1') return;
+    trigger.dataset.rgmxOcTriggerBound = '1';
     trigger.addEventListener('click', () => {
-      const targetId = trigger.getAttribute('data-rgm-offcanvas-trigger');
+      const targetId = trigger.getAttribute('data-rgmx-offcanvas-trigger');
       const panel = targetId ? document.getElementById(targetId) : null;
       if (!panel) return;
       const open = panel.getAttribute('aria-hidden') === 'true' || !panel.classList.contains('is-open');
@@ -89,15 +89,15 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     });
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-offcanvas-close]').forEach((btn) => {
-    if (btn.dataset.rgmOcCloseBound === '1') return;
-    btn.dataset.rgmOcCloseBound = '1';
+  root.querySelectorAll<HTMLElement>('[data-rgmx-offcanvas-close]').forEach((btn) => {
+    if (btn.dataset.rgmxOcCloseBound === '1') return;
+    btn.dataset.rgmxOcCloseBound = '1';
     btn.addEventListener('click', () => {
-      const panel = btn.closest<HTMLElement>('[data-rgm-offcanvas]');
+      const panel = btn.closest<HTMLElement>('[data-rgmx-offcanvas]');
       if (!panel) return;
       panel.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
-      const trigger = document.querySelector<HTMLElement>(`[data-rgm-offcanvas-trigger="${escapeSelectorId(panel.id)}"]`);
+      const trigger = document.querySelector<HTMLElement>(`[data-rgmx-offcanvas-trigger="${escapeSelectorId(panel.id)}"]`);
       if (trigger) {
         trigger.setAttribute('aria-expanded', 'false');
         trigger.focus();
@@ -109,10 +109,10 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     offcanvasKeyBound = true;
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      document.querySelectorAll<HTMLElement>('[data-rgm-offcanvas].is-open').forEach((panel) => {
+      document.querySelectorAll<HTMLElement>('[data-rgmx-offcanvas].is-open').forEach((panel) => {
         panel.classList.remove('is-open');
         panel.setAttribute('aria-hidden', 'true');
-        const trigger = document.querySelector<HTMLElement>(`[data-rgm-offcanvas-trigger="${escapeSelectorId(panel.id)}"]`);
+        const trigger = document.querySelector<HTMLElement>(`[data-rgmx-offcanvas-trigger="${escapeSelectorId(panel.id)}"]`);
         if (trigger) {
           trigger.setAttribute('aria-expanded', 'false');
           trigger.focus();
@@ -121,14 +121,14 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     });
   }
 
-  root.querySelectorAll<HTMLFormElement>('[data-rgm-form]').forEach((form) => {
-    if (form.dataset.rgmBound === '1') return;
-    form.dataset.rgmBound = '1';
+  root.querySelectorAll<HTMLFormElement>('[data-rgmx-form]').forEach((form) => {
+    if (form.dataset.rgmxBound === '1') return;
+    form.dataset.rgmxBound = '1';
     form.addEventListener('submit', async (ev) => {
       const actionUrl = form.getAttribute('action');
       if (!actionUrl) return;
       ev.preventDefault();
-      const status = form.querySelector<HTMLElement>('.rgm-form-status');
+      const status = form.querySelector<HTMLElement>('.rgmx-form-status');
       const submitBtn = form.querySelector<HTMLButtonElement>('[type="submit"]');
       const originalLabel = submitBtn?.textContent ?? '';
       const loadingLabel = submitBtn?.getAttribute('data-loading-text') || 'Sending...';
@@ -138,7 +138,7 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
       }
       if (status) {
         status.textContent = loadingLabel;
-        status.className = 'rgm-form-status is-loading';
+        status.className = 'rgmx-form-status is-loading';
       }
       try {
         const res = await fetch(actionUrl, {
@@ -151,19 +151,19 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
           form.reset();
           if (status) {
             status.textContent = json.data?.message || 'Form submitted successfully.';
-            status.className = 'rgm-form-status is-success';
+            status.className = 'rgmx-form-status is-success';
           }
           if (json.data?.redirect_url) {
             window.location.href = json.data.redirect_url;
           }
         } else if (status) {
           status.textContent = json?.data?.message || 'Submission failed. Please try again.';
-          status.className = 'rgm-form-status is-error';
+          status.className = 'rgmx-form-status is-error';
         }
       } catch {
         if (status) {
           status.textContent = 'Network error. Please try again.';
-          status.className = 'rgm-form-status is-error';
+          status.className = 'rgmx-form-status is-error';
         }
       } finally {
         if (submitBtn) {
@@ -173,12 +173,12 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
       }
     });
   });
-  root.querySelectorAll<HTMLElement>('[data-rgm-interactions]').forEach((el) => {
-    if (el.dataset.rgmIntBound === '1') return;
-    el.dataset.rgmIntBound = '1';
+  root.querySelectorAll<HTMLElement>('[data-rgmx-interactions]').forEach((el) => {
+    if (el.dataset.rgmxIntBound === '1') return;
+    el.dataset.rgmxIntBound = '1';
     let rules: Array<{ trigger?: string; action?: string; target?: string; value?: string }> = [];
     try {
-      const parsed = JSON.parse(el.getAttribute('data-rgm-interactions') || '[]');
+      const parsed = JSON.parse(el.getAttribute('data-rgmx-interactions') || '[]');
       if (Array.isArray(parsed)) rules = parsed;
     } catch {
       return;
@@ -234,9 +234,9 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     }
   });
 
-  root.querySelectorAll<HTMLElement>('[data-rgm-popup="true"]').forEach((popup) => {
-    if (popup.dataset.rgmPopupBound === '1') return;
-    popup.dataset.rgmPopupBound = '1';
+  root.querySelectorAll<HTMLElement>('[data-rgmx-popup="true"]').forEach((popup) => {
+    if (popup.dataset.rgmxPopupBound === '1') return;
+    popup.dataset.rgmxPopupBound = '1';
     const open = () => {
       popup.classList.add('is-open');
       popup.setAttribute('aria-hidden', 'false');
@@ -248,13 +248,13 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
     popup.addEventListener('click', (e) => {
       if (e.target === popup) close();
     });
-    popup.querySelectorAll<HTMLElement>('[data-rgm-popup-close]').forEach((btn) => btn.addEventListener('click', close));
+    popup.querySelectorAll<HTMLElement>('[data-rgmx-popup-close]').forEach((btn) => btn.addEventListener('click', close));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && popup.classList.contains('is-open')) close();
     });
 
-    const trigger = popup.getAttribute('data-rgm-popup-trigger') || 'click';
-    const val = (popup.getAttribute('data-rgm-popup-value') || '').trim();
+    const trigger = popup.getAttribute('data-rgmx-popup-trigger') || 'click';
+    const val = (popup.getAttribute('data-rgmx-popup-value') || '').trim();
     let fired = false;
 
     if (trigger === 'click' && val) {
@@ -293,8 +293,8 @@ export function initRagnamokInteractive(root: ParentNode = document): void {
 
 if (typeof document !== 'undefined') {
   if (document.readyState !== 'loading') {
-    initRagnamokInteractive();
+    initRagnamoxInteractive();
   } else {
-    document.addEventListener('DOMContentLoaded', () => initRagnamokInteractive());
+    document.addEventListener('DOMContentLoaded', () => initRagnamoxInteractive());
   }
 }

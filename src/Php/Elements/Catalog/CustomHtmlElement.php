@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class CustomHtmlElement extends AbstractElement
 {
@@ -26,7 +26,7 @@ final class CustomHtmlElement extends AbstractElement
     public function render(ElementNode $node, string $childrenHtml = ''): string
     {
         $html = isset($node->settings['html']) && is_string($node->settings['html']) ? $node->settings['html'] : '';
-        $attrs = $this->renderRootAttrs($node, ['rgm-custom-html']);
+        $attrs = $this->renderRootAttrs($node, ['rgmx-custom-html']);
 
         return sprintf('<div%s>%s</div>', $attrs, $html);
     }

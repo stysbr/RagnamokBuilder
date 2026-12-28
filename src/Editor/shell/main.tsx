@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { RagnamokApiClient } from '@shared/apiClient';
+import { RagnamoxApiClient } from '@shared/apiClient';
 import type { ElementNode, ElementSchema } from '@shared/element';
 import type { GlobalStylesState } from '@shared/style';
 import type { MotionTimeline } from '@shared/motion';
@@ -32,12 +32,12 @@ interface EditorBootData {
   components?: ReusableComponent[];
 }
 
-const rootEl = document.getElementById('ragnamok-editor-root');
+const rootEl = document.getElementById('ragnamox-editor-root');
 if (rootEl) {
   const raw = rootEl.getAttribute('data-boot');
   if (raw) {
     const boot = JSON.parse(raw) as EditorBootData;
-    const client = new RagnamokApiClient({ restUrl: boot.restUrl, nonce: boot.nonce });
+    const client = new RagnamoxApiClient({ restUrl: boot.restUrl, nonce: boot.nonce });
     useEditorStore.getState().hydrate({
       pageId: boot.pageId,
       pageTitle: boot.pageTitle,

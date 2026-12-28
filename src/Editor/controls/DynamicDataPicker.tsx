@@ -69,7 +69,7 @@ export function DynamicDataPicker({ onInsert }: { onInsert: (token: string) => v
     <div ref={rootRef} style={{ position: 'relative', flexShrink: 0 }}>
       <button
         type="button"
-        className={`rgm-ed-btn ${open ? 'rgm-ed-btn--active' : ''}`}
+        className={`rgmx-ed-btn ${open ? 'rgmx-ed-btn--active' : ''}`}
         onClick={() => setOpen((v) => !v)}
         title="Insert Dynamic Data tag"
         aria-label="Dynamic Data"
@@ -87,8 +87,8 @@ export function DynamicDataPicker({ onInsert }: { onInsert: (token: string) => v
             maxHeight: 240,
             overflowY: 'auto',
             zIndex: 60,
-            background: 'var(--rgm-ui-panel)',
-            border: '1px solid var(--rgm-ui-border-strong)',
+            background: 'var(--rgmx-ui-panel)',
+            border: '1px solid var(--rgmx-ui-border-strong)',
             borderRadius: 6,
             padding: 6,
             boxShadow: '0 10px 28px rgba(0,0,0,0.45)',
@@ -99,14 +99,14 @@ export function DynamicDataPicker({ onInsert }: { onInsert: (token: string) => v
         >
           {groups.map((g) => (
             <div key={g.group} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span style={{ fontSize: 9.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--rgm-ui-muted)', padding: '2px 4px' }}>
+              <span style={{ fontSize: 9.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--rgmx-ui-muted)', padding: '2px 4px' }}>
                 {g.group}
               </span>
               {g.tags.map((t) => (
                 <button
                   key={t.token}
                   type="button"
-                  className="rgm-ed-btn"
+                  className="rgmx-ed-btn"
                   style={{ justifyContent: 'space-between', height: 24, padding: '0 6px', border: 'none', background: 'transparent' }}
                   onClick={() => {
                     onInsert(t.token);
@@ -114,7 +114,7 @@ export function DynamicDataPicker({ onInsert }: { onInsert: (token: string) => v
                   }}
                 >
                   <span>{t.label}</span>
-                  <code style={{ fontSize: 9.5, color: 'var(--rgm-ui-accent-text)' }}>
+                  <code style={{ fontSize: 9.5, color: 'var(--rgmx-ui-accent-text)' }}>
                     {t.token.startsWith('{post_meta:') ? t.token.slice('{post_meta:'.length, -1) : t.token.replace(/^{|}$/g, '')}
                   </code>
                 </button>

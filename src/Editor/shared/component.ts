@@ -41,7 +41,7 @@ export function cloneSubtreeWithFreshIds(
 ): { nodes: ElementNode[]; rootIds: string[] } {
   const idMap = new Map<string, string>();
   for (const el of elements) {
-    idMap.set(el.id, `rgm_${Math.random().toString(16).slice(2, 8)}`);
+    idMap.set(el.id, `rgmx_${Math.random().toString(16).slice(2, 8)}`);
   }
   const byOldId = new Map(elements.map((e) => [e.id, e]));
   const rootIds: string[] = [];

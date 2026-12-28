@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Motion;
+namespace Ragnamox\Motion;
 
 
 if (!defined('ABSPATH')) {

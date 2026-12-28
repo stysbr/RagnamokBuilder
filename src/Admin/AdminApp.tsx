@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { RagnamokApiClient } from '@shared/apiClient';
+import { RagnamoxApiClient } from '@shared/apiClient';
 import { DashboardPage } from './DashboardPage';
 import { McpTokenSection } from './McpTokenSection';
 import { SubmissionsPage } from './SubmissionsPage';
 import { ToolsPage } from './ToolsPage';
-import type { AdminBootData, RagnamokSettings, SettingsUpdatePayload } from './types';
+import type { AdminBootData, RagnamoxSettings, SettingsUpdatePayload } from './types';
 
 type SettingsTab = 'general' | 'performance' | 'seo-a11y' | 'custom-code' | 'ai-mcp' | 'tools' | 'system-info';
 
@@ -20,7 +20,7 @@ const SETTINGS_TABS: Array<{ id: SettingsTab; label: string }> = [
 
 interface SaveResponse {
   saved: boolean;
-  settings: RagnamokSettings;
+  settings: RagnamoxSettings;
 }
 
 function getInitialTab(): SettingsTab {
@@ -30,12 +30,12 @@ function getInitialTab(): SettingsTab {
 
 export function AdminApp({ bootData }: { bootData: AdminBootData }) {
   const screen = bootData.screen ?? 'settings';
-  const [settings, setSettings] = useState<RagnamokSettings>(bootData.settings);
+  const [settings, setSettings] = useState<RagnamoxSettings>(bootData.settings);
   const [activeTab, setActiveTab] = useState<SettingsTab>(getInitialTab);
   const [mcpToken, setMcpToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [copiedReport, setCopiedReport] = useState(false);
-  const [client] = useState(() => new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce }));
+  const [client] = useState(() => new RagnamoxApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce }));
 
   useEffect(() => {
     if (screen === 'settings') {
@@ -93,7 +93,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
     const info = bootData.systemInfo;
     const stats = bootData.stats;
     const report = [
-      '## Ragnamok Builder System Report',
+      '## Ragnamox Builder System Report',
       `- Theme: ${info.theme_name} v${info.theme_version} (GPL-2.0-or-later)`,
       `- PHP: ${info.php_version}`,
       `- WordPress: ${info.wordpress_version}`,
@@ -119,31 +119,31 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
 
   const pageTitle =
     screen === 'dashboard'
-      ? 'Ragnamok Dashboard'
+      ? 'Ragnamox Dashboard'
       : screen === 'submissions'
         ? 'Form Submissions'
         : screen === 'tools'
           ? 'Tools & Export'
-          : 'Ragnamok Settings';
+          : 'Ragnamox Settings';
 
   return (
-    <div className="rgm-ed-admin">
-      <header className="rgm-ed-admin__header">
-        <div className="rgm-ed-admin__title">
+    <div className="rgmx-ed-admin">
+      <header className="rgmx-ed-admin__header">
+        <div className="rgmx-ed-admin__title">
           {bootData.brandMarkUrl && (
             <img
               src={bootData.brandMarkUrl}
-              alt="Ragnamok"
+              alt="Ragnamox"
               width={32}
               height={32}
               style={{ display: 'block', borderRadius: 7 }}
             />
           )}
           <h1>{pageTitle}</h1>
-          <span className="rgm-ed-badge">v{bootData.systemInfo.theme_version} · Open Source · GPL-2.0</span>
+          <span className="rgmx-ed-badge">v{bootData.systemInfo.theme_version} · Open Source · GPL-2.0</span>
         </div>
         {bootData.adminUrls?.openBuilder && screen !== 'dashboard' && (
-          <div className="rgm-ed-row">
+          <div className="rgmx-ed-row">
             {bootData.adminUrls.globalStyles && (
               <a className="button" href={bootData.adminUrls.globalStyles}>
                 Global Styles
@@ -162,12 +162,12 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
 
       {screen === 'settings' && (
         <>
-          <nav className="rgm-ed-tabs" aria-label="Settings sections">
+          <nav className="rgmx-ed-tabs" aria-label="Settings sections">
             {SETTINGS_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                className={`rgm-ed-tab ${activeTab === tab.id ? 'is-active' : ''}`}
+                className={`rgmx-ed-tab ${activeTab === tab.id ? 'is-active' : ''}`}
                 onClick={() => selectTab(tab.id)}
               >
                 {tab.label}
@@ -176,12 +176,12 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           </nav>
 
           {activeTab === 'general' && (
-            <section className="rgm-ed-card">
+            <section className="rgmx-ed-card">
               <h2>General &amp; Builder Access</h2>
-              <p className="rgm-ed-muted" style={{ margin: 0 }}>
-                Choose which public post types can be edited inside Ragnamok Visual Builder.
+              <p className="rgmx-ed-muted" style={{ margin: 0 }}>
+                Choose which public post types can be edited inside Ragnamox Visual Builder.
               </p>
-              <div className="rgm-ed-checks">
+              <div className="rgmx-ed-checks">
                 {bootData.availablePostTypes.map((pt) => (
                   <label key={pt.slug}>
                     <input
@@ -193,8 +193,8 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                   </label>
                 ))}
               </div>
-              <hr className="rgm-ed-hr" />
-              <label className="rgm-ed-toggle">
+              <hr className="rgmx-ed-hr" />
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.enable_dynamic_php}
@@ -202,7 +202,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Allow Signed Dynamic PHP in Code Element
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.client_mode_enabled}
@@ -210,7 +210,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Enable Client Mode (Content-Only Editing — hides layout, style &amp; motion panels and locks structure server-side)
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.maintenance_mode}
@@ -222,9 +222,9 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           )}
 
           {activeTab === 'performance' && (
-            <section className="rgm-ed-card">
+            <section className="rgmx-ed-card">
               <h2>CSS &amp; Performance</h2>
-              <label className="rgm-ed-field">
+              <label className="rgmx-ed-field">
                 <span>CSS Output Mode</span>
                 <select
                   value={settings.css_output_mode}
@@ -236,15 +236,15 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                   <option value="inline">Inline Style Tag</option>
                 </select>
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.enable_cascade_layers}
                   onChange={(e) => setSettings((p) => ({ ...p, enable_cascade_layers: e.target.checked }))}
                 />
-                Use CSS Cascade Layers (<code>@layer ragnamok</code>)
+                Use CSS Cascade Layers (<code>@layer ragnamox</code>)
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.disable_emojis}
@@ -252,7 +252,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Disable WordPress Emojis
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.disable_wp_embed}
@@ -260,7 +260,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Disable <code>wp-embed</code> Script
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.disable_jquery_migrate}
@@ -268,7 +268,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Disable <code>jQuery Migrate</code> on Frontend
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.disable_google_fonts}
@@ -276,7 +276,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Disable Remote Google Fonts (Self-Host / Privacy Mode)
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.preload_custom_fonts}
@@ -284,7 +284,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Preload Self-Hosted Custom Fonts (<code>rel="preload"</code>)
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.disable_lazy_load}
@@ -296,17 +296,17 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           )}
 
           {activeTab === 'seo-a11y' && (
-            <section className="rgm-ed-card">
+            <section className="rgmx-ed-card">
               <h2>SEO &amp; Accessibility</h2>
               {bootData.seoPlugin && (
-                <div className="rgm-ed-notice">
+                <div className="rgmx-ed-notice">
                   Detected <strong>{bootData.seoPlugin}</strong> — built-in SEO tags automatically step aside to prevent duplicate meta output.
                 </div>
               )}
-              <p className="rgm-ed-muted" style={{ margin: 0 }}>
+              <p className="rgmx-ed-muted" style={{ margin: 0 }}>
                 Built-in tags automatically step aside when Rank Math, Yoast SEO, or SEOPress is active.
               </p>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.enable_seo_meta}
@@ -314,7 +314,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Enable Built-in SEO Meta Tags (Title, Description, Robots, Canonical)
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.enable_open_graph}
@@ -322,7 +322,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 />
                 Enable Open Graph &amp; Twitter Card Tags
               </label>
-              <label className="rgm-ed-toggle">
+              <label className="rgmx-ed-toggle">
                 <input
                   type="checkbox"
                   checked={settings.enable_skip_links}
@@ -334,9 +334,9 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           )}
 
           {activeTab === 'custom-code' && (
-            <section className="rgm-ed-card">
+            <section className="rgmx-ed-card">
               <h2>Custom Code (Head &amp; Footer)</h2>
-              <label className="rgm-ed-field">
+              <label className="rgmx-ed-field">
                 <span>Custom Head Code (<code>wp_head</code>)</span>
                 <textarea
                   rows={5}
@@ -345,7 +345,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                   style={{ width: '100%', fontFamily: 'monospace' }}
                 />
               </label>
-              <label className="rgm-ed-field">
+              <label className="rgmx-ed-field">
                 <span>Custom Footer Code (<code>wp_footer</code>)</span>
                 <textarea
                   rows={5}
@@ -372,14 +372,14 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           {activeTab === 'tools' && <ToolsPage client={client} initialStats={bootData.stats} />}
 
           {activeTab === 'system-info' && (
-            <section className="rgm-ed-card">
-              <div className="rgm-ed-row rgm-ed-row--between">
+            <section className="rgmx-ed-card">
+              <div className="rgmx-ed-row rgmx-ed-row--between">
                 <h2>System Info</h2>
                 <button type="button" className="button" onClick={() => void copySystemReport()}>
                   {copiedReport ? 'Copied Markdown' : 'Copy System Report'}
                 </button>
               </div>
-              <dl className="rgm-ed-kv">
+              <dl className="rgmx-ed-kv">
                 <div>
                   <dt>Theme</dt>
                   <dd>
@@ -408,19 +408,19 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
                 </div>
                 <div>
                   <dt>External License Calls</dt>
-                  <dd className="rgm-ed-status--ok">None (100% Local / Open Source)</dd>
+                  <dd className="rgmx-ed-status--ok">None (100% Local / Open Source)</dd>
                 </div>
               </dl>
             </section>
           )}
 
           {activeTab !== 'tools' && (
-            <div className="rgm-ed-save-bar">
+            <div className="rgmx-ed-save-bar">
               <button type="button" className="button button-primary" onClick={handleSave} disabled={status === 'saving'}>
                 {status === 'saving' ? 'Saving...' : 'Save Settings'}
               </button>
-              {status === 'saved' && <span className="rgm-ed-status rgm-ed-status--ok">Settings saved.</span>}
-              {status === 'error' && <span className="rgm-ed-status rgm-ed-status--err">Failed to save settings.</span>}
+              {status === 'saved' && <span className="rgmx-ed-status rgmx-ed-status--ok">Settings saved.</span>}
+              {status === 'error' && <span className="rgmx-ed-status rgmx-ed-status--err">Failed to save settings.</span>}
             </div>
           )}
         </>

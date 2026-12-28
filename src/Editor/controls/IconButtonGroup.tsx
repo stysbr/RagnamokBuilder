@@ -14,14 +14,14 @@ interface IconButtonGroupProps {
 
 export function IconButtonGroup({ value, options, onChange }: IconButtonGroupProps) {
   return (
-    <div className="rgm-ed-icon-group">
+    <div className="rgmx-ed-icon-group">
       {options.map((opt) => {
         const active = value === opt.value;
         return (
           <button
             key={opt.value}
             type="button"
-            className={`rgm-ed-icon-btn ${active ? 'is-active' : ''}`}
+            className={`rgmx-ed-icon-btn ${active ? 'is-active' : ''}`}
             title={opt.title}
             onClick={() => onChange(active ? '' : opt.value)}
           >

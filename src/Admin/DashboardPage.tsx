@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ExternalLinkIcon, HeartIcon } from '@radix-ui/react-icons';
-import { RagnamokApiClient } from '@shared/apiClient';
+import { RagnamoxApiClient } from '@shared/apiClient';
 import type { AdminBootData } from './types';
 
 const SUPPORT_LINKS = [
@@ -17,12 +17,12 @@ const SUPPORT_LINKS = [
 ] as const;
 
 const SUPPORT_CLIENT_COPY =
-  'Ragnamok Builder is free and open-source software (GPL-2.0). If you would like to support ongoing development, you can contribute via Ko-fi or Trakteer.';
+  'Ragnamox Builder is free and open-source software (GPL-2.0). If you would like to support ongoing development, you can contribute via Ko-fi or Trakteer.';
 
 const SUPPORT_QUIPS = [
-  'No license keys, no locked features, no "Pro" badge nagging you. If Ragnamok saved you a subscription, buy the dev a coffee.',
+  'No license keys, no locked features, no "Pro" badge nagging you. If Ragnamox saved you a subscription, buy the dev a coffee.',
   'Built for free, powered by caffeine and questionable sleep habits. Tips are optional—bug reports without steps to reproduce are not.',
-  'Your client paid you. Ragnamok charged you $0. We both know how this math works.',
+  'Your client paid you. Ragnamox charged you $0. We both know how this math works.',
 ] as const;
 
 function formatBytes(bytes: number): string {
@@ -45,7 +45,7 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
 
   useEffect(() => {
     if (!showJokes || !bootData.jokesNeedsRefresh) return;
-    const client = new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
+    const client = new RagnamoxApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
     const run = () => {
       void client
         .post<{ ok: boolean; jokes?: string[] }>('/personality/jokes/refresh', {})
@@ -65,7 +65,7 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
     if (!showJokes || refreshingJoke) return;
     setRefreshingJoke(true);
     try {
-      const client = new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
+      const client = new RagnamoxApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce });
       const res = await client.post<{ ok: boolean; jokes?: string[] }>('/personality/jokes/refresh', { force: true });
       if (Array.isArray(res.jokes) && res.jokes.length > 0) {
         setJoke(res.jokes[Math.floor(Math.random() * res.jokes.length)] ?? '');
@@ -126,20 +126,20 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
   ];
 
   return (
-    <div className="rgm-ed-stack">
-      <div className="rgm-ed-stats-grid">
+    <div className="rgmx-ed-stack">
+      <div className="rgmx-ed-stats-grid">
         {cards.map((card) => (
-          <a key={card.label} className="rgm-ed-stat-card" href={card.href || '#'}>
-            <span className="rgm-ed-stat-label">{card.label}</span>
-            <strong className="rgm-ed-stat-value">{card.value}</strong>
-            <span className="rgm-ed-stat-hint">{card.hint}</span>
+          <a key={card.label} className="rgmx-ed-stat-card" href={card.href || '#'}>
+            <span className="rgmx-ed-stat-label">{card.label}</span>
+            <strong className="rgmx-ed-stat-value">{card.value}</strong>
+            <span className="rgmx-ed-stat-hint">{card.hint}</span>
           </a>
         ))}
       </div>
 
-      <section className="rgm-ed-card">
+      <section className="rgmx-ed-card">
         <h2>Quick Actions</h2>
-        <div className="rgm-ed-row">
+        <div className="rgmx-ed-row">
           {urls?.openBuilder && (
             <a className="button button-primary" href={urls.openBuilder}>
               Open Visual Builder
@@ -168,16 +168,16 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
         </div>
       </section>
 
-      <div className="rgm-ed-two-col">
-        <section className="rgm-ed-card">
+      <div className="rgmx-ed-two-col">
+        <section className="rgmx-ed-card">
           <h2>Getting Started Checklist</h2>
-          <ul className="rgm-ed-checklist">
+          <ul className="rgmx-ed-checklist">
             {checklist.map((item) => (
               <li key={item.title} className={item.done ? 'is-done' : ''}>
-                <span className="rgm-ed-check-dot" aria-hidden="true">
+                <span className="rgmx-ed-check-dot" aria-hidden="true">
                   {item.done ? '✓' : '·'}
                 </span>
-                <div className="rgm-ed-check-body">
+                <div className="rgmx-ed-check-body">
                   <strong>{item.title}</strong>
                   <span>{item.desc}</span>
                 </div>
@@ -191,9 +191,9 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
           </ul>
         </section>
 
-        <section className="rgm-ed-card">
+        <section className="rgmx-ed-card">
           <h2>Runtime Snapshot</h2>
-          <dl className="rgm-ed-kv">
+          <dl className="rgmx-ed-kv">
             <div>
               <dt>Theme</dt>
               <dd>v{bootData.systemInfo.theme_version} · GPL-2.0</dd>
@@ -212,13 +212,13 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
             </div>
             <div>
               <dt>Uploads Writable</dt>
-              <dd className={stats?.uploads_writable ? 'rgm-ed-status--ok' : 'rgm-ed-status--err'}>
+              <dd className={stats?.uploads_writable ? 'rgmx-ed-status--ok' : 'rgmx-ed-status--err'}>
                 {stats?.uploads_writable ? 'Yes' : 'No'}
               </dd>
             </div>
             <div>
               <dt>SEO Mode</dt>
-              <dd>{bootData.seoPlugin ? `Delegated to ${bootData.seoPlugin}` : 'Built-in Ragnamok SEO'}</dd>
+              <dd>{bootData.seoPlugin ? `Delegated to ${bootData.seoPlugin}` : 'Built-in Ragnamox SEO'}</dd>
             </div>
             <div>
               <dt>MCP Server</dt>
@@ -228,22 +228,22 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
         </section>
       </div>
 
-      <section className="rgm-ed-card rgm-ed-support-card" aria-label="Support Ragnamok Builder">
-        <div className="rgm-ed-support-copy">
-          <h2 className="rgm-ed-support-title">
-            <span className="rgm-ed-support-icon" aria-hidden="true">
+      <section className="rgmx-ed-card rgmx-ed-support-card" aria-label="Support Ragnamox Builder">
+        <div className="rgmx-ed-support-copy">
+          <h2 className="rgmx-ed-support-title">
+            <span className="rgmx-ed-support-icon" aria-hidden="true">
               <HeartIcon width={14} height={14} />
             </span>
-            <span>Support Ragnamok Builder</span>
-            <span className="rgm-ed-support-pill">Open Source · Free</span>
+            <span>Support Ragnamox Builder</span>
+            <span className="rgmx-ed-support-pill">Open Source · Free</span>
           </h2>
           <p>{bootData.clientModeEnabled ? SUPPORT_CLIENT_COPY : supportQuip}</p>
         </div>
-        <div className="rgm-ed-support-links">
+        <div className="rgmx-ed-support-links">
           {SUPPORT_LINKS.map((link) => (
             <a
               key={link.href}
-              className={`rgm-ed-support-btn rgm-ed-support-btn--${link.id}`}
+              className={`rgmx-ed-support-btn rgmx-ed-support-btn--${link.id}`}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -256,7 +256,7 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
       </section>
 
       {showJokes && joke && (
-        <section className="rgm-ed-card rgm-ed-joke-card">
+        <section className="rgmx-ed-card rgmx-ed-joke-card">
           <p>{joke}</p>
           <button type="button" className="button button-small" disabled={refreshingJoke} onClick={() => void handleRefreshJoke()}>
             {refreshingJoke ? 'Refreshing...' : 'Another joke'}

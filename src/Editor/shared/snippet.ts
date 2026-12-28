@@ -2,10 +2,10 @@ import type { ElementNode } from '@shared/element';
 import type { CssVariableItem, GlobalClassItem, GlobalStylesState } from '@shared/style';
 import type { MotionTimeline } from '@shared/motion';
 
-export const SNIPPET_FORMAT = 'ragnamok-snippet';
+export const SNIPPET_FORMAT = 'ragnamox-snippet';
 export const SNIPPET_VERSION = 1;
 
-export interface RagnamokSnippet {
+export interface RagnamoxSnippet {
   format: typeof SNIPPET_FORMAT;
   version: number;
   elements: ElementNode[];
@@ -15,7 +15,7 @@ export interface RagnamokSnippet {
 }
 
 function makeFreshId(): string {
-  return `rgm_${Math.random().toString(16).slice(2, 8)}`;
+  return `rgmx_${Math.random().toString(16).slice(2, 8)}`;
 }
 
 export function extractElementSubtree(elementsById: Record<string, ElementNode>, rootId: string): ElementNode[] {
@@ -44,7 +44,7 @@ export function exportElementSnippet(
   rootId: string,
   globalStyles: GlobalStylesState,
   timelines: MotionTimeline[] = [],
-): RagnamokSnippet | null {
+): RagnamoxSnippet | null {
   const elements = extractElementSubtree(elementsById, rootId);
   if (elements.length === 0) return null;
 
@@ -93,9 +93,9 @@ export function exportElementSnippet(
   };
 }
 
-export function parseSnippetJson(raw: string): RagnamokSnippet | null {
+export function parseSnippetJson(raw: string): RagnamoxSnippet | null {
   try {
-    const data = JSON.parse(raw) as Partial<RagnamokSnippet>;
+    const data = JSON.parse(raw) as Partial<RagnamoxSnippet>;
     if (!data || data.format !== SNIPPET_FORMAT || !Array.isArray(data.elements) || data.elements.length === 0) {
       return null;
     }
@@ -112,7 +112,7 @@ export function parseSnippetJson(raw: string): RagnamokSnippet | null {
   }
 }
 
-export function remapSnippetForInsert(snippet: RagnamokSnippet): {
+export function remapSnippetForInsert(snippet: RagnamoxSnippet): {
   elements: ElementNode[];
   timelines: MotionTimeline[];
 } {

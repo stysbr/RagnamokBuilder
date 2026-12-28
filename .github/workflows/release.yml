@@ -23,9 +23,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run test -- --run
       - run: npm run build
-      - name: Package ragnamok-builder.zip
+      - name: Package ragnamox-builder.zip
         run: |
-          mkdir -p /tmp/release/ragnamok-builder
+          mkdir -p /tmp/release/ragnamox-builder
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \
@@ -35,14 +35,14 @@ jobs:
             --exclude='tests' \
             --exclude='docker-compose.yml' \
             --exclude='.env*' \
-            ./ /tmp/release/ragnamok-builder/
-          (cd /tmp/release && zip -r "${GITHUB_WORKSPACE}/ragnamok-builder.zip" ragnamok-builder)
+            ./ /tmp/release/ragnamox-builder/
+          (cd /tmp/release && zip -r "${GITHUB_WORKSPACE}/ragnamox-builder.zip" ragnamox-builder)
       - uses: actions/upload-artifact@v4
         with:
-          name: ragnamok-builder
-          path: ragnamok-builder.zip
+          name: ragnamox-builder
+          path: ragnamox-builder.zip
       - name: Attach ZIP to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: ragnamok-builder.zip
+          files: ragnamox-builder.zip

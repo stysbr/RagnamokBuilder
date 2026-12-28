@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RagnamokApiClient } from '@shared/apiClient';
+import { RagnamoxApiClient } from '@shared/apiClient';
 import type { GlobalStylesState } from '@shared/style';
 import { PalettesSection } from './PalettesSection';
 import { VariablesSection } from './VariablesSection';
@@ -23,7 +23,7 @@ export function GlobalStylesApp({ bootData }: { bootData: GlobalStylesBootData }
   const [tab, setTab] = useState<StudioTab>('palettes');
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
-  const [client] = useState(() => new RagnamokApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce }));
+  const [client] = useState(() => new RagnamoxApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce }));
 
   const saveAll = async () => {
     setSaving(true);
@@ -57,25 +57,25 @@ export function GlobalStylesApp({ bootData }: { bootData: GlobalStylesBootData }
   };
 
   return (
-    <div className="rgm-gs-app">
-      <header className="rgm-gs-header">
-        <div className="rgm-gs-header__left">
-          <h1>Ragnamok Global Styles</h1>
-          <span className="rgm-gs-badge">Site Design System</span>
+    <div className="rgmx-gs-app">
+      <header className="rgmx-gs-header">
+        <div className="rgmx-gs-header__left">
+          <h1>Ragnamox Global Styles</h1>
+          <span className="rgmx-gs-badge">Site Design System</span>
         </div>
-        <div className="rgm-gs-header__right">
-          <a href={bootData.builderUrl} className="rgm-gs-btn" style={{ textDecoration: 'none' }}>Open Visual Builder →</a>
-          <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" onClick={() => void saveAll()} disabled={saving}>
+        <div className="rgmx-gs-header__right">
+          <a href={bootData.builderUrl} className="rgmx-gs-btn" style={{ textDecoration: 'none' }}>Open Visual Builder →</a>
+          <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" onClick={() => void saveAll()} disabled={saving}>
             {saving ? 'Saving...' : 'Save All Global Styles'}
           </button>
         </div>
       </header>
 
       {notice && (
-        <div className={`rgm-gs-notice rgm-gs-notice--${notice.kind}`}>{notice.text}</div>
+        <div className={`rgmx-gs-notice rgmx-gs-notice--${notice.kind}`}>{notice.text}</div>
       )}
 
-      <nav className="rgm-gs-nav">
+      <nav className="rgmx-gs-nav">
         <button type="button" className={tab === 'palettes' ? 'is-active' : ''} onClick={() => setTab('palettes')}>
           Color Palettes ({styles.palettes.reduce((sum, p) => sum + (Array.isArray(p.colors) ? p.colors.length : 0), 0)})
         </button>
@@ -93,8 +93,8 @@ export function GlobalStylesApp({ bootData }: { bootData: GlobalStylesBootData }
         </button>
       </nav>
 
-      <div className="rgm-gs-grid">
-        <main className="rgm-gs-main">
+      <div className="rgmx-gs-grid">
+        <main className="rgmx-gs-main">
           {tab === 'palettes' && (
             <PalettesSection palettes={styles.palettes} onChange={(palettes) => setStyles((s) => ({ ...s, palettes }))} />
           )}

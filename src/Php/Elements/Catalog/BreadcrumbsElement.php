@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class BreadcrumbsElement extends AbstractElement
 {
@@ -68,15 +68,15 @@ final class BreadcrumbsElement extends AbstractElement
         } elseif (function_exists('is_archive') && is_archive()) {
             $items[] = sprintf('<span aria-current="page">%s</span>', esc_html(wp_strip_all_tags(get_the_archive_title())));
         } elseif (function_exists('is_search') && is_search()) {
-            $items[] = sprintf('<span aria-current="page">%s</span>', esc_html__('Search', 'ragnamok'));
+            $items[] = sprintf('<span aria-current="page">%s</span>', esc_html__('Search', 'ragnamox'));
         } elseif (function_exists('is_404') && is_404()) {
             $items[] = '<span aria-current="page">404</span>';
         }
 
-        $sepHtml = sprintf(' <span class="rgm-bc-sep" aria-hidden="true">%s</span> ', esc_html($sep));
+        $sepHtml = sprintf(' <span class="rgmx-bc-sep" aria-hidden="true">%s</span> ', esc_html($sep));
         return sprintf(
             '<nav%s aria-label="Breadcrumb">%s</nav>',
-            $this->renderRootAttrs($node, ['rgm-breadcrumbs']),
+            $this->renderRootAttrs($node, ['rgmx-breadcrumbs']),
             implode($sepHtml, $items)
         );
     }

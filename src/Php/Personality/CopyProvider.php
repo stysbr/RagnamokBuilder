@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Personality;
+namespace Ragnamox\Personality;
 
 
 if (!defined('ABSPATH')) {

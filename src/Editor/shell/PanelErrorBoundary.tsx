@@ -13,17 +13,17 @@ export class PanelErrorBoundary extends Component<{ name: string; children: Reac
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error(`[Ragnamok ${this.props.name}]`, error, info);
+    console.error(`[Ragnamox ${this.props.name}]`, error, info);
   }
 
   override render() {
     if (this.state.hasError) {
       return (
-        <aside className="rgm-ed-inspector">
-          <div className="rgm-ed-section-box" style={{ borderColor: '#ef4444' }}>
+        <aside className="rgmx-ed-inspector">
+          <div className="rgmx-ed-section-box" style={{ borderColor: '#ef4444' }}>
             <strong style={{ color: '#fca5a5' }}>{this.props.name} Error</strong>
-            <p className="rgm-ed-muted" style={{ margin: '6px 0' }}>{this.state.message}</p>
-            <button type="button" className="rgm-ed-btn" onClick={() => this.setState({ hasError: false, message: '' })}>
+            <p className="rgmx-ed-muted" style={{ margin: '6px 0' }}>{this.state.message}</p>
+            <button type="button" className="rgmx-ed-btn" onClick={() => this.setState({ hasError: false, message: '' })}>
               Retry Panel
             </button>
           </div>

@@ -19,7 +19,7 @@ import { InteractionsControl } from '../controls/InteractionsControl';
 import { ComponentInstanceControls } from '../controls/ComponentInstanceControls';
 import { FormQuickFields } from '../controls/FormQuickFields';
 import { CssVarDatalist } from '../controls/CssVarDatalist';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { ElementIcon } from './ElementIcon';
 import {
   IconCheck,
@@ -33,7 +33,7 @@ import {
 } from './EditorIcons';
 
 interface InspectorProps {
-  client?: RagnamokApiClient;
+  client?: RagnamoxApiClient;
   schemas?: ElementSchema[];
   onSyncFromServer: () => Promise<void> | void;
   onNotify?: (kind: 'ok' | 'error', text: string) => void;
@@ -78,8 +78,8 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
 
   if (!selectedId || !node) {
     return (
-      <aside className="rgm-ed-inspector">
-        <p className="rgm-ed-muted">Select an element to inspect its ID, classes, styles, motion, and AI prompt.</p>
+      <aside className="rgmx-ed-inspector">
+        <p className="rgmx-ed-muted">Select an element to inspect its ID, classes, styles, motion, and AI prompt.</p>
       </aside>
     );
   }
@@ -130,27 +130,27 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
   };
 
   return (
-    <aside className="rgm-ed-inspector">
+    <aside className="rgmx-ed-inspector">
       <CssVarDatalist />
-      <div className="rgm-ed-insp-header">
-        <div className="rgm-ed-insp-ident" title={`${node.label || node.name} (#${node.id})`}>
-          <span className="rgm-ed-insp-elicon"><ElementIcon name={node.name} size={14} /></span>
-          <div className="rgm-ed-insp-names">
+      <div className="rgmx-ed-insp-header">
+        <div className="rgmx-ed-insp-ident" title={`${node.label || node.name} (#${node.id})`}>
+          <span className="rgmx-ed-insp-elicon"><ElementIcon name={node.name} size={14} /></span>
+          <div className="rgmx-ed-insp-names">
             <strong>{node.label || node.name}</strong>
-            <button type="button" className="rgm-ed-id-inline" onClick={() => copyText(`#${node.id}`, 'id')} title="Copy unique ID">
+            <button type="button" className="rgmx-ed-id-inline" onClick={() => copyText(`#${node.id}`, 'id')} title="Copy unique ID">
               {copied === 'id' ? <IconCheck size={10} /> : null}
               <span>#{node.id}</span>
             </button>
           </div>
         </div>
-        <div className="rgm-ed-insp-tools">
-          <button type="button" className="rgm-ed-icon-tool" onClick={() => copyElementStyles(node.id)} title="Copy element styles" aria-label="Copy Style">
+        <div className="rgmx-ed-insp-tools">
+          <button type="button" className="rgmx-ed-icon-tool" onClick={() => copyElementStyles(node.id)} title="Copy element styles" aria-label="Copy Style">
             <IconCopy size={13} />
           </button>
           {!editingComponentId && node.name !== 'component' && (
             <button
               type="button"
-              className="rgm-ed-icon-tool is-accent-hover"
+              className="rgmx-ed-icon-tool is-accent-hover"
               title="Save element as reusable Component"
               aria-label="Save as Component"
               onClick={async () => {
@@ -171,14 +171,14 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
             </button>
           )}
           {hasClipboard && (
-            <button type="button" className="rgm-ed-icon-tool" onClick={() => pasteElementStyles(node.id)} title="Paste styles" aria-label="Paste Style">
+            <button type="button" className="rgmx-ed-icon-tool" onClick={() => pasteElementStyles(node.id)} title="Paste styles" aria-label="Paste Style">
               <IconPaste size={13} />
             </button>
           )}
           {['offcanvas', 'dropdown', 'toggle'].includes(node.name) && (
             <button
               type="button"
-              className={`rgm-ed-icon-tool ${focusOverlayId === node.id ? 'is-accent' : ''}`}
+              className={`rgmx-ed-icon-tool ${focusOverlayId === node.id ? 'is-accent' : ''}`}
               onClick={() => setFocusOverlayId(focusOverlayId === node.id ? null : node.id)}
               title={focusOverlayId === node.id ? 'Exit Focus View (Esc)' : 'Edit in Focus View'}
               aria-label="Focus View"
@@ -188,7 +188,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
           )}
           <button
             type="button"
-            className="rgm-ed-icon-tool is-accent-hover"
+            className="rgmx-ed-icon-tool is-accent-hover"
             onClick={() => copyText(buildAiElementContext(pageId, node), 'ctx')}
             title="Copy AI context for this element"
             aria-label="Copy AI Context"
@@ -197,7 +197,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
           </button>
           <button
             type="button"
-            className="rgm-ed-icon-tool rgm-ed-icon-tool--danger"
+            className="rgmx-ed-icon-tool rgmx-ed-icon-tool--danger"
             onClick={() => removeElement(node.id)}
             title={`Delete ${node.label || node.name}`}
             aria-label={`Delete ${node.label || node.name}`}
@@ -209,7 +209,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
 
       <ClassStateBar elementId={node.id} />
 
-      <div className="rgm-ed-insp-tabs" role="tablist" aria-label="Inspector sections">
+      <div className="rgmx-ed-insp-tabs" role="tablist" aria-label="Inspector sections">
         {([
           { id: 'content', label: 'Content', icon: <IconContent size={13} /> },
           { id: 'style', label: 'Style', icon: <IconSliders size={13} /> },
@@ -233,7 +233,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
       </div>
 
       {inspectorTab === 'content' && (
-        <div className="rgm-ed-insp-body">
+        <div className="rgmx-ed-insp-body">
           {node.name === 'component' && (
             <ComponentInstanceControls
               node={node}
@@ -245,11 +245,11 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
           {(node.name === 'form' || node.name === 'form-field-group') && (
             <FormQuickFields formId={node.id} />
           )}
-          <label className="rgm-ed-ctrl">
+          <label className="rgmx-ed-ctrl">
             <span>Label</span>
             <input value={node.label} onChange={(e) => updateElementLabel(node.id, e.target.value)} />
           </label>
-          <label className="rgm-ed-ctrl">
+          <label className="rgmx-ed-ctrl">
             <span>HTML Tag</span>
             <input
               value={typeof node.settings.tag === 'string' ? node.settings.tag : ''}
@@ -257,7 +257,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
               onChange={(e) => updateElementSettings(node.id, { tag: e.target.value })}
             />
           </label>
-          <label className="rgm-ed-ctrl">
+          <label className="rgmx-ed-ctrl">
             <span>Custom HTML ID</span>
             <input
               value={typeof node.settings._cssId === 'string' ? node.settings._cssId : ''}
@@ -282,8 +282,8 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
       )}
 
       {inspectorTab === 'style' && (
-        <div className="rgm-ed-insp-body">
-          <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--rgm-ui-border)' }}>
+        <div className="rgmx-ed-insp-body">
+          <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--rgmx-ui-border)' }}>
             <SearchInput
               value={styleSearch}
               onValueChange={setStyleSearch}
@@ -291,7 +291,7 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
             />
           </div>
           {(activePseudo === '::before' || activePseudo === '::after') && (
-            <label className="rgm-ed-ctrl" style={{ padding: '6px 10px' }}>
+            <label className="rgmx-ed-ctrl" style={{ padding: '6px 10px' }}>
               <span>Pseudo Content ({activePseudo})</span>
               <input
                 value={typeof read('_content') === 'string' ? (read('_content') as string) : ''}
@@ -332,13 +332,13 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
               hasActive={Boolean(read('_cssCustom'))}
               scope={scope}
             >
-              <label className="rgm-ed-ctrl">
+              <label className="rgmx-ed-ctrl">
                 <span>
                   Custom CSS (%root% = {activeClass ? `.${activeClass.name}` : `#${node.id}`}; top-level blocks supported)
                 </span>
                 <textarea
                   rows={5}
-                  className="rgm-ed-mono"
+                  className="rgmx-ed-mono"
                   placeholder={`%root% { ... }\n/* or plain declarations */`}
                   value={typeof read('_cssCustom') === 'string' ? (read('_cssCustom') as string) : ''}
                   onChange={(e) => patchActiveStyle({ _cssCustom: e.target.value })}
@@ -354,13 +354,13 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
       )}
 
       {inspectorTab === 'motion' && (
-        <div className="rgm-ed-insp-body">
+        <div className="rgmx-ed-insp-body">
           <MotionControlGroup elementId={node.id} />
         </div>
       )}
 
       {inspectorTab === 'ai' && (
-        <div className="rgm-ed-insp-body">
+        <div className="rgmx-ed-insp-body">
           <AgentPromptBox pageId={pageId} node={node} onSyncFromServer={onSyncFromServer} />
         </div>
       )}

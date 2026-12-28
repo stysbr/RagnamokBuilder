@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Converters;
+namespace Ragnamox\Converters;
 
 
 if (!defined('ABSPATH')) {
@@ -10,14 +10,14 @@ if (!defined('ABSPATH')) {
 use DOMDocument;
 use DOMElement;
 use DOMNode;
-use Ragnamok\Domain\IdGenerator;
-use Ragnamok\Styling\CssRuleBuilder;
-use Ragnamok\Styling\SvgSanitizer;
+use Ragnamox\Domain\IdGenerator;
+use Ragnamox\Styling\CssRuleBuilder;
+use Ragnamox\Styling\SvgSanitizer;
 
-final class HtmlToRagnamokConverter
+final class HtmlToRagnamoxConverter
 {
     /**
-     * Convert raw HTML snippet (plus optional CSS) into Ragnamok elements without restricting markup.
+     * Convert raw HTML snippet (plus optional CSS) into Ragnamox elements without restricting markup.
      *
      * @return list<array<string, mixed>>
      */
@@ -47,7 +47,7 @@ final class HtmlToRagnamokConverter
     }
 
     /**
-     * Parse common HTML tags into editable Ragnamok element nodes.
+     * Parse common HTML tags into editable Ragnamox element nodes.
      *
      * @return list<array<string, mixed>>
      */
@@ -59,11 +59,11 @@ final class HtmlToRagnamokConverter
 
         $dom = new DOMDocument();
         $prev = libxml_use_internal_errors(true);
-        $dom->loadHTML('<?xml encoding="utf-8" ?><div id="__rgm_wrap__">' . $html . '</div>', LIBXML_NONET | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        $dom->loadHTML('<?xml encoding="utf-8" ?><div id="__rgmx_wrap__">' . $html . '</div>', LIBXML_NONET | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
         libxml_clear_errors();
         libxml_use_internal_errors($prev);
 
-        $wrapper = $dom->getElementById('__rgm_wrap__');
+        $wrapper = $dom->getElementById('__rgmx_wrap__');
         if (!$wrapper instanceof DOMElement) {
             return $this->convert($html, '', $label);
         }

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Exporter;
+namespace Ragnamox\Exporter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -32,13 +32,13 @@ final class ThemeZipAssetWriter
         $themeHeader = sprintf(
             "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\nText Domain: %s\n*/\n",
             str_replace('*/', '', $meta['name']),
-            str_replace('*/', '', $meta['author'] ?? 'Ragnamok Builder'),
+            str_replace('*/', '', $meta['author'] ?? 'Ragnamox Builder'),
             str_replace('*/', '', $meta['version'] ?? '1.0.0'),
             $slug
         );
 
         $hasInteractive = false;
-        $interactiveSrc = RAGNAMOK_THEME_DIR . '/dist/assets/interactive.js';
+        $interactiveSrc = RAGNAMOX_THEME_DIR . '/dist/assets/interactive.js';
         if (is_readable($interactiveSrc)) {
             $interactiveJs = file_get_contents($interactiveSrc);
             if (is_string($interactiveJs) && $interactiveJs !== '') {
@@ -48,7 +48,7 @@ final class ThemeZipAssetWriter
         }
 
         $hasGsap = false;
-        $gsapSrc = RAGNAMOK_THEME_DIR . '/dist/assets/gsap-runtime.js';
+        $gsapSrc = RAGNAMOX_THEME_DIR . '/dist/assets/gsap-runtime.js';
         if ($timelinesJson !== '' && is_readable($gsapSrc)) {
             $gsapJs = file_get_contents($gsapSrc);
             if (is_string($gsapJs) && $gsapJs !== '') {
@@ -63,13 +63,13 @@ final class ThemeZipAssetWriter
         $zip->addFromString(
             $slug . '/header.php',
             "<?php if (!defined('ABSPATH')) exit; ?><!doctype html><html <?php language_attributes(); ?>><head><meta charset=\"<?php bloginfo('charset'); ?>\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" . $preloadTags . "<?php wp_head(); ?></head><body <?php body_class(); ?>><?php wp_body_open(); ?>" . $skipLinkHtml
-            . ($headerHtml !== '' ? "\n<header class=\"rgm-header\">" . $headerHtml . "</header>" : '')
+            . ($headerHtml !== '' ? "\n<header class=\"rgmx-header\">" . $headerHtml . "</header>" : '')
             . "\n"
         );
         $zip->addFromString(
             $slug . '/footer.php',
             "<?php if (!defined('ABSPATH')) exit; ?>"
-            . ($footerHtml !== '' ? "<footer class=\"rgm-footer\">" . $footerHtml . "</footer>\n" : '')
+            . ($footerHtml !== '' ? "<footer class=\"rgmx-footer\">" . $footerHtml . "</footer>\n" : '')
             . ($popupsHtml !== '' ? $popupsHtml . "\n" : '')
             . "<?php wp_footer(); ?></body></html>\n"
         );
@@ -81,7 +81,7 @@ final class ThemeZipAssetWriter
         if ($hasGsap) {
             $phpJsonLiteral = var_export($timelinesJson, true);
             $enqueueJs .= "\n  wp_enqueue_script('{$slug}-gsap', get_template_directory_uri() . '/assets/js/gsap-runtime.js', [], '1.0.0', true);"
-                . "\n  wp_add_inline_script('{$slug}-gsap', 'window.__RGM_TIMELINES__ = ' . {$phpJsonLiteral} . ';', 'before');";
+                . "\n  wp_add_inline_script('{$slug}-gsap', 'window.__RGMX_TIMELINES__ = ' . {$phpJsonLiteral} . ';', 'before');";
             $gsapHook = "\nadd_filter('script_loader_tag', static function (string \$tag, string \$handle): string {\n"
                 . "  if (\$handle !== '{$slug}-gsap') return \$tag;\n"
                 . "  return str_contains(\$tag, 'type=') ? (string) preg_replace('/\\stype=([\"\\'])[^\"\\']*\\1/i', ' type=\"module\"', \$tag, 1) : str_replace('<script ', '<script type=\"module\" ', \$tag);\n"
@@ -101,7 +101,7 @@ final class ThemeZipAssetWriter
         );
         $zip->addFromString(
             $slug . '/index.php',
-            "<?php get_header(); ?>\n<main id=\"main\" class=\"rgm-main\"><?php while (have_posts()) : the_post(); the_content(); endwhile; ?></main>\n<?php get_footer(); ?>\n"
+            "<?php get_header(); ?>\n<main id=\"main\" class=\"rgmx-main\"><?php while (have_posts()) : the_post(); the_content(); endwhile; ?></main>\n<?php get_footer(); ?>\n"
         );
     }
 
@@ -110,7 +110,7 @@ final class ThemeZipAssetWriter
      */
     private function bundleViteImports(ZipArchive $zip, string $slug, string $entryKey): void
     {
-        $manifestPath = RAGNAMOK_THEME_DIR . '/dist/.vite/manifest.json';
+        $manifestPath = RAGNAMOX_THEME_DIR . '/dist/.vite/manifest.json';
         if (!is_readable($manifestPath)) {
             return;
         }
@@ -130,7 +130,7 @@ final class ThemeZipAssetWriter
             $seen[$key] = true;
             $relFile = isset($manifest[$key]['file']) && is_string($manifest[$key]['file']) ? $manifest[$key]['file'] : '';
             if ($relFile !== '' && str_starts_with($relFile, 'assets/')) {
-                $srcPath = RAGNAMOK_THEME_DIR . '/dist/' . $relFile;
+                $srcPath = RAGNAMOX_THEME_DIR . '/dist/' . $relFile;
                 if (is_readable($srcPath)) {
                     $chunkBody = file_get_contents($srcPath);
                     if (is_string($chunkBody)) {

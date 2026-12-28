@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rendering;
+namespace Ragnamox\Rendering;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Templates\TemplateResolver;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Templates\TemplateResolver;
 
 final class TemplateDispatcher
 {
@@ -19,13 +19,13 @@ final class TemplateDispatcher
         if ($templateId > 0) {
             $html = $container->get(PageRenderer::class)->renderPost($templateId);
             if ($html !== '') {
-                echo '<header class="rgm-header">' . $html . '</header>';
+                echo '<header class="rgmx-header">' . $html . '</header>';
                 return;
             }
         }
 
-        echo '<header class="rgm-header"><div class="rgm-container">';
-        echo '<a class="rgm-site-title" href="' . esc_url(home_url('/')) . '">' . esc_html(get_bloginfo('name')) . '</a>';
+        echo '<header class="rgmx-header"><div class="rgmx-container">';
+        echo '<a class="rgmx-site-title" href="' . esc_url(home_url('/')) . '">' . esc_html(get_bloginfo('name')) . '</a>';
         echo '</div></header>';
     }
 
@@ -36,19 +36,19 @@ final class TemplateDispatcher
         if ($templateId > 0) {
             $html = $container->get(PageRenderer::class)->renderPost($templateId);
             if ($html !== '') {
-                echo '<footer class="rgm-footer">' . $html . '</footer>';
+                echo '<footer class="rgmx-footer">' . $html . '</footer>';
                 return;
             }
         }
 
-        echo '<footer class="rgm-footer"><div class="rgm-container">';
+        echo '<footer class="rgmx-footer"><div class="rgmx-container">';
         echo '<p>' . esc_html(sprintf('© %s %s', gmdate('Y'), get_bloginfo('name'))) . '</p>';
         echo '</div></footer>';
     }
 
     public static function renderTemplate(string $context): void
     {
-        echo '<main id="main" class="rgm-main" data-rgm-template="' . esc_attr($context) . '">';
+        echo '<main id="main" class="rgmx-main" data-rgmx-template="' . esc_attr($context) . '">';
         $container = ThemeKernel::boot()->container();
         $pageRenderer = $container->get(PageRenderer::class);
 
@@ -71,7 +71,7 @@ final class TemplateDispatcher
         }
 
         if ($context === '404') {
-            echo '<section class="rgm-section"><div class="rgm-container"><h1>' . esc_html__('Page Not Found', 'ragnamok') . '</h1></div></section></main>';
+            echo '<section class="rgmx-section"><div class="rgmx-container"><h1>' . esc_html__('Page Not Found', 'ragnamox') . '</h1></div></section></main>';
             return;
         }
 
@@ -81,8 +81,8 @@ final class TemplateDispatcher
             return;
         }
 
-        if ($context === 'sidebar' && is_active_sidebar('ragnamok-main-sidebar')) {
-            dynamic_sidebar('ragnamok-main-sidebar');
+        if ($context === 'sidebar' && is_active_sidebar('ragnamox-main-sidebar')) {
+            dynamic_sidebar('ragnamox-main-sidebar');
             echo '</main>';
             return;
         }
@@ -96,9 +96,9 @@ final class TemplateDispatcher
                 continue;
             }
 
-            echo '<article id="post-' . esc_attr((string) $postId) . '" class="rgm-article">';
+            echo '<article id="post-' . esc_attr((string) $postId) . '" class="rgmx-article">';
             echo '<h1>' . esc_html(get_the_title()) . '</h1>';
-            echo '<div class="rgm-entry-content">';
+            echo '<div class="rgmx-entry-content">';
             the_content();
             echo '</div></article>';
         }

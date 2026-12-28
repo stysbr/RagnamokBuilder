@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Core;
+namespace Ragnamox\Core;
 
 
 if (!defined('ABSPATH')) {
@@ -9,12 +9,12 @@ if (!defined('ABSPATH')) {
 }
 final class CapabilityManager
 {
-    public const CAP_MANAGE_SETTINGS = 'ragnamok_manage_settings';
-    public const CAP_USE_BUILDER = 'ragnamok_use_builder';
-    public const CAP_EDIT_GLOBAL_STYLES = 'ragnamok_edit_global_styles';
-    public const CAP_EXECUTE_CODE = 'ragnamok_execute_code';
-    public const CAP_USE_MCP = 'ragnamok_use_mcp';
-    public const CAP_EXPORT_THEME = 'ragnamok_export_theme';
+    public const CAP_MANAGE_SETTINGS = 'ragnamox_manage_settings';
+    public const CAP_USE_BUILDER = 'ragnamox_use_builder';
+    public const CAP_EDIT_GLOBAL_STYLES = 'ragnamox_edit_global_styles';
+    public const CAP_EXECUTE_CODE = 'ragnamox_execute_code';
+    public const CAP_USE_MCP = 'ragnamox_use_mcp';
+    public const CAP_EXPORT_THEME = 'ragnamox_export_theme';
 
     /**
      * @return list<string>
@@ -69,7 +69,7 @@ final class CapabilityManager
             return false;
         }
         if (class_exists(ThemeKernel::class)) {
-            $settings = ThemeKernel::boot()->container()->get(\Ragnamok\Admin\SettingsRepository::class);
+            $settings = ThemeKernel::boot()->container()->get(\Ragnamox\Admin\SettingsRepository::class);
             if ((bool) $settings->get('client_mode_enabled', false)) {
                 return false;
             }

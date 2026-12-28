@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements;
+namespace Ragnamox\Elements;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Rendering\HtmlAttributeBuilder;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Rendering\HtmlAttributeBuilder;
 
 abstract class AbstractElement
 {
@@ -73,7 +73,7 @@ abstract class AbstractElement
     protected function rootAttributes(ElementNode $node, array $baseClasses = []): array
     {
         $classes = $baseClasses;
-        $classes[] = 'rgm-el-' . $this->name();
+        $classes[] = 'rgmx-el-' . $this->name();
 
         if (isset($node->settings['_cssClasses']) && is_string($node->settings['_cssClasses'])) {
             foreach (preg_split('/\s+/', trim($node->settings['_cssClasses'])) ?: [] as $cls) {
@@ -91,7 +91,7 @@ abstract class AbstractElement
 
         $attrs = [
             'id' => $htmlId,
-            'data-rgm-id' => $node->id,
+            'data-rgmx-id' => $node->id,
             'class' => implode(' ', array_unique(array_filter($classes))),
         ];
 

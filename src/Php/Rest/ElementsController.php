@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Elements\ElementRegistry;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Elements\ElementRegistry;
 use WP_REST_Response;
 use WP_REST_Server;
 

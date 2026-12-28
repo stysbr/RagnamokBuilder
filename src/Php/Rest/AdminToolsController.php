@@ -1,20 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Forms\SubmissionTableSchema;
-use Ragnamok\Mcp\McpToolRegistry;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Styling\DerivedCssCacheStore;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Forms\SubmissionTableSchema;
+use Ragnamox\Mcp\McpToolRegistry;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Styling\DerivedCssCacheStore;
+use Ragnamox\Templates\TemplatePostType;
 use WP_REST_Response;
 use WP_REST_Server;
 
@@ -83,7 +83,7 @@ final class AdminToolsController extends BaseController
         }
 
         $upload = wp_upload_dir();
-        $cacheDir = trailingslashit($upload['basedir']) . 'ragnamok/css';
+        $cacheDir = trailingslashit($upload['basedir']) . 'ragnamox/css';
         $cacheFiles = 0;
         $cacheBytes = 0;
         if (is_dir($cacheDir)) {

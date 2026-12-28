@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class SpacerElement extends AbstractElement
 {
@@ -30,7 +30,7 @@ final class SpacerElement extends AbstractElement
             : '3rem';
         return sprintf(
             '<div%s style="height:%s;" aria-hidden="true"></div>',
-            $this->renderRootAttrs($node, ['rgm-spacer']),
+            $this->renderRootAttrs($node, ['rgmx-spacer']),
             esc_attr($height)
         );
     }

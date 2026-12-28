@@ -52,7 +52,7 @@ export function SchemaControlInput({ fieldKey, control, value, onChange, onPickM
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <textarea
           rows={control.type === 'code' || fieldKey === 'html' || fieldKey === 'svg' ? 6 : 3}
-          className={isCode ? 'rgm-ed-mono' : undefined}
+          className={isCode ? 'rgmx-ed-mono' : undefined}
           value={str}
           onChange={(e) => onChange(e.target.value)}
         />
@@ -71,7 +71,7 @@ export function SchemaControlInput({ fieldKey, control, value, onChange, onPickM
         <input value={str} placeholder="https://..." onChange={(e) => onChange(e.target.value)} style={{ flex: 1 }} />
         <DynamicDataPicker onInsert={(token) => onChange(token)} />
         {onPickMedia && (
-          <button type="button" className="rgm-ed-btn" onClick={onPickMedia} title="Choose from Media Library">
+          <button type="button" className="rgmx-ed-btn" onClick={onPickMedia} title="Choose from Media Library">
             Media
           </button>
         )}
@@ -84,7 +84,7 @@ export function SchemaControlInput({ fieldKey, control, value, onChange, onPickM
     return (
       <textarea
         rows={4}
-        className="rgm-ed-mono"
+        className="rgmx-ed-mono"
         placeholder='{"key": "value"}'
         value={jsonStr}
         onChange={(e) => {

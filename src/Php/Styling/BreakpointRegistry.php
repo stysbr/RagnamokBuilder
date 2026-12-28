@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class BreakpointRegistry
 {
-    public const OPTION_NAME = 'ragnamok_breakpoints';
+    public const OPTION_NAME = 'ragnamox_breakpoints';
 
     /**
      * @return list<array{key: string, label: string, width: int, isBase: bool, icon: string}>

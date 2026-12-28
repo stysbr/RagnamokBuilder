@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Personality;
+namespace Ragnamox\Personality;
 
 
 if (!defined('ABSPATH')) {
@@ -10,9 +10,9 @@ if (!defined('ABSPATH')) {
 
 final class JokeCacheService
 {
-    public const TRANSIENT_KEY = 'ragnamok_jokes_v1';
-    public const BACKOFF_KEY = 'ragnamok_jokes_backoff';
-    public const RATE_LIMIT_KEY = 'ragnamok_jokes_refresh_lock';
+    public const TRANSIENT_KEY = 'ragnamox_jokes_v1';
+    public const BACKOFF_KEY = 'ragnamox_jokes_backoff';
+    public const RATE_LIMIT_KEY = 'ragnamox_jokes_refresh_lock';
     public const CACHE_TTL = 12 * HOUR_IN_SECONDS;
     public const BACKOFF_TTL = 30 * MINUTE_IN_SECONDS;
     public const REFRESH_COOLDOWN = 60;

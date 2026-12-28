@@ -47,37 +47,37 @@ export function VariablesSection({ variables, onChange, onRenamePropagate, unuse
   };
 
   return (
-    <div className="rgm-gs-section">
+    <div className="rgmx-gs-section">
       <h2>CSS Variables / Design Tokens ({variables.length})</h2>
-      <p className="rgm-gs-sub">Tokens compiled to <code>:root</code>. Use <code>var(--token)</code> across classes, elements, and MCP prompts.</p>
+      <p className="rgmx-gs-sub">Tokens compiled to <code>:root</code>. Use <code>var(--token)</code> across classes, elements, and MCP prompts.</p>
 
-      <div className="rgm-gs-add-row">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="--space-lg" className="rgm-gs-mono" />
-        <input value={value} onChange={(e) => setValue(e.target.value)} placeholder="2rem / #3b82f6" className="rgm-gs-mono" />
+      <div className="rgmx-gs-add-row">
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="--space-lg" className="rgmx-gs-mono" />
+        <input value={value} onChange={(e) => setValue(e.target.value)} placeholder="2rem / #3b82f6" className="rgmx-gs-mono" />
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="color">color</option>
           <option value="layout">layout</option>
           <option value="spacing">spacing</option>
           <option value="typography">typography</option>
         </select>
-        <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" onClick={addVariable}>+ Add</button>
+        <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" onClick={addVariable}>+ Add</button>
       </div>
 
-      <div className="rgm-gs-list">
+      <div className="rgmx-gs-list">
         {variables.map((v, idx) => (
-          <div key={`${v.name}-${idx}`} className="rgm-gs-item-row">
+          <div key={`${v.name}-${idx}`} className="rgmx-gs-item-row">
             {renamingOld === v.name ? (
               <>
-                <input value={renamingNew} onChange={(e) => setRenamingNew(e.target.value)} className="rgm-gs-mono" placeholder="--new-name" />
-                <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" onClick={() => void commitRename()}>Propagate</button>
-                <button type="button" className="rgm-gs-btn" onClick={() => setRenamingOld(null)}>Cancel</button>
+                <input value={renamingNew} onChange={(e) => setRenamingNew(e.target.value)} className="rgmx-gs-mono" placeholder="--new-name" />
+                <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" onClick={() => void commitRename()}>Propagate</button>
+                <button type="button" className="rgmx-gs-btn" onClick={() => setRenamingOld(null)}>Cancel</button>
               </>
             ) : (
               <>
-                <code className="rgm-gs-token-name" title={unusedSet.has(v.name) ? 'Unused variable (not found in scanned pages/classes/theme styles)' : undefined}>
+                <code className="rgmx-gs-token-name" title={unusedSet.has(v.name) ? 'Unused variable (not found in scanned pages/classes/theme styles)' : undefined}>
                   {v.name}{unusedSet.has(v.name) ? ' *' : ''}
                 </code>
-                <input value={v.value} onChange={(e) => updateVar(idx, { value: e.target.value })} className="rgm-gs-mono" />
+                <input value={v.value} onChange={(e) => updateVar(idx, { value: e.target.value })} className="rgmx-gs-mono" />
                 <select value={v.category} onChange={(e) => updateVar(idx, { category: e.target.value })}>
                   <option value="color">color</option>
                   <option value="layout">layout</option>
@@ -87,7 +87,7 @@ export function VariablesSection({ variables, onChange, onRenamePropagate, unuse
                 </select>
                 <button
                   type="button"
-                  className="rgm-gs-btn"
+                  className="rgmx-gs-btn"
                   title="Rename & propagate var(--old) across site"
                   onClick={() => {
                     setRenamingOld(v.name);
@@ -96,7 +96,7 @@ export function VariablesSection({ variables, onChange, onRenamePropagate, unuse
                 >
                   Rename
                 </button>
-                <button type="button" className="rgm-gs-icon-del" onClick={() => removeVar(idx)} title="Delete variable">×</button>
+                <button type="button" className="rgmx-gs-icon-del" onClick={() => removeVar(idx)} title="Delete variable">×</button>
               </>
             )}
           </div>

@@ -8,7 +8,7 @@ interface ColorTokenInputProps {
   onChange: (value: string) => void;
 }
 
-export function ColorTokenInput({ value, placeholder = 'var(--rgm-text)', onChange }: ColorTokenInputProps) {
+export function ColorTokenInput({ value, placeholder = 'var(--rgmx-text)', onChange }: ColorTokenInputProps) {
   const listId = useId();
   const variables = useEditorStore((s) => s.globalStyles.variables);
   const colorPickerValue = value.startsWith('#') && value.length === 7 ? value : '#3b82f6';
@@ -19,17 +19,17 @@ export function ColorTokenInput({ value, placeholder = 'var(--rgm-text)', onChan
   );
 
   return (
-    <div className="rgm-ed-color-input">
+    <div className="rgmx-ed-color-input">
       <input
         type="color"
         value={colorPickerValue}
         onChange={(e) => onChange(e.target.value)}
-        className="rgm-ed-color-swatch"
+        className="rgmx-ed-color-swatch"
         title="Pick color"
       />
-      <div className="rgm-unit-input rgm-unit-input--color">
+      <div className="rgmx-unit-input rgmx-unit-input--color">
         <input
-          className="rgm-unit-input__field"
+          className="rgmx-unit-input__field"
           value={value}
           placeholder={placeholder}
           list={listId}

@@ -57,7 +57,7 @@ export function SchemaContentControls({ node, schema, onUpdateSettings }: Schema
   return (
     <>
       {entries.map(([key, ctrl]) => (
-        <div key={key} className="rgm-ed-ctrl">
+        <div key={key} className="rgmx-ed-ctrl">
           <span>{humanLabel(key)}</span>
           <SchemaControlInput
             fieldKey={key}
@@ -70,7 +70,7 @@ export function SchemaContentControls({ node, schema, onUpdateSettings }: Schema
       ))}
 
       {entries.length === 0 && (node.name === 'heading' || node.name === 'text' || node.name === 'button') && (
-        <label className="rgm-ed-ctrl">
+        <label className="rgmx-ed-ctrl">
           <span>Text</span>
           <textarea
             rows={4}
@@ -81,7 +81,7 @@ export function SchemaContentControls({ node, schema, onUpdateSettings }: Schema
       )}
 
       {node.name === 'button' && !('target' in controls) && (
-        <label className="rgm-ed-ctrl">
+        <label className="rgmx-ed-ctrl">
           <span>Link Target</span>
           <select
             value={typeof node.settings.target === 'string' ? node.settings.target : ''}
@@ -94,11 +94,11 @@ export function SchemaContentControls({ node, schema, onUpdateSettings }: Schema
       )}
 
       {node.name === 'code' && !('js' in controls) && (
-        <label className="rgm-ed-ctrl">
+        <label className="rgmx-ed-ctrl">
           <span>Scoped JS</span>
           <textarea
             rows={4}
-            className="rgm-ed-mono"
+            className="rgmx-ed-mono"
             value={typeof node.settings.js === 'string' ? node.settings.js : ''}
             onChange={(e) => onUpdateSettings({ js: e.target.value })}
           />

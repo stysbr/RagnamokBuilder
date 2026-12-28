@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog\Form;
+namespace Ragnamox\Elements\Catalog\Form;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class FormRadioElement extends AbstractElement
 {
@@ -36,7 +36,7 @@ final class FormRadioElement extends AbstractElement
         $required = !empty($node->settings['required']);
 
         $groupHtml = $label !== ''
-            ? sprintf('<div class="rgm-field-label">%s%s</div>', esc_html($label), $required ? ' <span class="rgm-field-req">*</span>' : '')
+            ? sprintf('<div class="rgmx-field-label">%s%s</div>', esc_html($label), $required ? ' <span class="rgmx-field-req">*</span>' : '')
             : '';
         $itemsHtml = '';
         $first = true;
@@ -49,7 +49,7 @@ final class FormRadioElement extends AbstractElement
             $val = trim($parts[0]);
             $text = isset($parts[1]) ? trim($parts[1]) : $val;
             $itemsHtml .= sprintf(
-                '<label class="rgm-field-check"><input type="radio" name="%s" value="%s"%s><span>%s</span></label>',
+                '<label class="rgmx-field-check"><input type="radio" name="%s" value="%s"%s><span>%s</span></label>',
                 esc_attr($name),
                 esc_attr($val),
                 ($required && $first) ? ' required' : '',
@@ -59,8 +59,8 @@ final class FormRadioElement extends AbstractElement
         }
 
         return sprintf(
-            '<div%s>%s<div class="rgm-field-radio-list">%s</div></div>',
-            $this->renderRootAttrs($node, ['rgm-field']),
+            '<div%s>%s<div class="rgmx-field-radio-list">%s</div></div>',
+            $this->renderRootAttrs($node, ['rgmx-field']),
             $groupHtml,
             $itemsHtml
         );

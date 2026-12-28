@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Ragnamok Builder — Local CLI Agent Bridge (zero dependencies).
+ * Ragnamox Builder — Local CLI Agent Bridge (zero dependencies).
  * Listens strictly on 127.0.0.1:4177 and forwards element prompts from the
  * Visual Builder UI to locally installed `agy` or `hermes` CLI.
  *
  * Authentication:
- *   Set RAGNAMOK_BRIDGE_TOKEN in your environment (required by default).
+ *   Set RAGNAMOX_BRIDGE_TOKEN in your environment (required by default).
  *   Pass --insecure-no-auth explicitly only for isolated local debugging.
  */
 import { createServer } from 'node:http';
@@ -14,12 +14,12 @@ import { timingSafeEqual } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PORT = Number(process.env.RAGNAMOK_BRIDGE_PORT ?? 4177);
+const PORT = Number(process.env.RAGNAMOX_BRIDGE_PORT ?? 4177);
 const HOST = '127.0.0.1';
-const BRIDGE_TOKEN = (process.env.RAGNAMOK_BRIDGE_TOKEN ?? '').trim();
+const BRIDGE_TOKEN = (process.env.RAGNAMOX_BRIDGE_TOKEN ?? '').trim();
 const ALLOW_NO_AUTH = process.argv.includes('--insecure-no-auth');
 const MAX_BODY_BYTES = 200_000;
-const TIMEOUT_MS = Number(process.env.RAGNAMOK_BRIDGE_TIMEOUT_MS ?? 90_000);
+const TIMEOUT_MS = Number(process.env.RAGNAMOX_BRIDGE_TIMEOUT_MS ?? 90_000);
 const PROJECT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:8088',
@@ -30,7 +30,7 @@ const ALLOWED_ORIGINS = new Set([
 
 if (!BRIDGE_TOKEN && !ALLOW_NO_AUTH) {
   process.stderr.write(
-    'Refusing to start: RAGNAMOK_BRIDGE_TOKEN is not set. Export a strong token or pass --insecure-no-auth explicitly.\n',
+    'Refusing to start: RAGNAMOX_BRIDGE_TOKEN is not set. Export a strong token or pass --insecure-no-auth explicitly.\n',
   );
   process.exit(1);
 }
@@ -203,7 +203,7 @@ const server = createServer((req, res) => {
         }
 
         const fullPrompt = [
-          'You are editing a Ragnamok Builder WordPress page via MCP or wp-cli in the current project.',
+          'You are editing a Ragnamox Builder WordPress page via MCP or wp-cli in the current project.',
           'Target element context:',
           context,
           '',
@@ -226,5 +226,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  process.stdout.write(`Ragnamok Agent Bridge listening on http://${HOST}:${PORT}\n`);
+  process.stdout.write(`Ragnamox Agent Bridge listening on http://${HOST}:${PORT}\n`);
 });

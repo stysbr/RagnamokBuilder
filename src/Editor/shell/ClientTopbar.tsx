@@ -1,7 +1,7 @@
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { useEditorStore } from '../store/useEditorStore';
 import { PageSwitcher } from './PageSwitcher';
-import { RagnamokLogo } from './RagnamokLogo';
+import { RagnamoxLogo } from './RagnamoxLogo';
 import {
   IconArrowLeft,
   IconContent,
@@ -12,7 +12,7 @@ import {
 } from './EditorIcons';
 
 interface ClientTopbarProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   adminUrl: string;
   viewUrl: string;
   pageSwitcherOpen: boolean;
@@ -56,21 +56,21 @@ export function ClientTopbar({
   };
 
   return (
-    <header className="rgm-ed-topbar rgm-client-topbar">
-      <div className="rgm-ed-topbar__group">
+    <header className="rgmx-ed-topbar rgmx-client-topbar">
+      <div className="rgmx-ed-topbar__group">
         <a
           href={adminUrl}
           onClick={handleBackClick}
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           title="Back to WordPress Dashboard"
           aria-label="Dashboard"
         >
           <IconArrowLeft size={15} />
         </a>
-        <span className="rgm-ed-tb-brand" title="Ragnamok Content Editor" style={{ background: 'transparent', padding: 0 }}>
-          <RagnamokLogo size={22} />
+        <span className="rgmx-ed-tb-brand" title="Ragnamox Content Editor" style={{ background: 'transparent', padding: 0 }}>
+          <RagnamoxLogo size={22} />
         </span>
-        <span className="rgm-ed-tb-divider" />
+        <span className="rgmx-ed-tb-divider" />
         <PageSwitcher
           open={pageSwitcherOpen}
           client={client}
@@ -78,13 +78,13 @@ export function ClientTopbar({
           onClose={onClosePageSwitcher}
           onNotify={onNotify}
         />
-        <span className="rgm-client-pill">Content Mode</span>
+        <span className="rgmx-client-pill">Content Mode</span>
       </div>
 
-      <div className="rgm-ed-topbar__group">
+      <div className="rgmx-ed-topbar__group">
         <button
           type="button"
-          className={`rgm-ed-tb-btn ${drawerOpen ? 'is-active' : ''}`}
+          className={`rgmx-ed-tb-btn ${drawerOpen ? 'is-active' : ''}`}
           onClick={onToggleDrawer}
           title="Open content list (helpful for tabs, accordions & popups)"
         >
@@ -93,7 +93,7 @@ export function ClientTopbar({
         </button>
         <button
           type="button"
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           onClick={undo}
           disabled={!canUndo}
           title="Undo (Ctrl+Z)"
@@ -103,7 +103,7 @@ export function ClientTopbar({
         </button>
         <button
           type="button"
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           onClick={redo}
           disabled={!canRedo}
           title="Redo (Ctrl+Shift+Z)"
@@ -115,7 +115,7 @@ export function ClientTopbar({
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           title="View live page"
           aria-label="View Live Page"
         >
@@ -123,7 +123,7 @@ export function ClientTopbar({
         </a>
         <button
           type="button"
-          className={`rgm-ed-tb-save ${dirty ? 'is-dirty' : ''}`}
+          className={`rgmx-ed-tb-save ${dirty ? 'is-dirty' : ''}`}
           onClick={onSave}
           disabled={saving}
           title="Save changes (Ctrl+S)"

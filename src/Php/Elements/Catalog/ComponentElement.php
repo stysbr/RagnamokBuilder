@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Components\ComponentPropertyResolver;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Rendering\ElementTreeRenderer;
+use Ragnamox\Components\ComponentPropertyResolver;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Rendering\ElementTreeRenderer;
 
 final class ComponentElement extends AbstractElement
 {
@@ -82,7 +82,7 @@ final class ComponentElement extends AbstractElement
             }
 
             $html = $container->get(ElementTreeRenderer::class)->render($resolvedElements);
-            return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-component']), $html);
+            return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-component']), $html);
         } finally {
             unset(self::$renderingStack[$componentId]);
         }

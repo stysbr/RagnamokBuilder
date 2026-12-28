@@ -28,11 +28,11 @@ const STAGE_BASE_CSS = `
     color: #0f172a;
     font-family: Inter, system-ui, -apple-system, sans-serif;
   }
-  .rgm-hs-stage-item { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; }
-  .rgm-el-form { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-  .rgm-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-  .rgm-field-control { width: 100%; padding: 9px 12px; border: 1px solid rgba(148,163,184,0.38); border-radius: 8px; }
-  .rgm-form-submit { padding: 11px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; font-weight: 600; }
+  .rgmx-hs-stage-item { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; }
+  .rgmx-el-form { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+  .rgmx-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .rgmx-field-control { width: 100%; padding: 9px 12px; border: 1px solid rgba(148,163,184,0.38); border-radius: 8px; }
+  .rgmx-form-submit { padding: 11px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; font-weight: 600; }
   a { cursor: pointer; }
 `;
 
@@ -46,12 +46,12 @@ function renderStaticSubtree(id: string, byId: Record<string, ElementNode>, visi
     ? node.settings._cssId.trim()
     : node.id;
   const cls = [
-    `rgm-el-${node.name}`,
+    `rgmx-el-${node.name}`,
     typeof node.settings._cssClasses === 'string' ? node.settings._cssClasses : '',
   ].filter(Boolean).join(' ');
 
   return (
-    <div key={node.id} id={cssId} data-rgm-id={node.id} className={cls}>
+    <div key={node.id} id={cssId} data-rgmx-id={node.id} className={cls}>
       {node.name === 'custom-html' || node.name === 'code' ? (
         <div dangerouslySetInnerHTML={{ __html: sanitizeEditorHtml(typeof node.settings.html === 'string' ? node.settings.html : '') }} />
       ) : node.children.length > 0 ? (
@@ -117,7 +117,7 @@ function StateCardFrame({
 
   return (
     <div
-      className={`rgm-hs-card ${isEditing ? 'is-editing' : ''} ${stateKey !== '' ? 'is-state' : ''}`}
+      className={`rgmx-hs-card ${isEditing ? 'is-editing' : ''} ${stateKey !== '' ? 'is-state' : ''}`}
       onClick={onSelect}
       role="button"
       tabIndex={0}
@@ -125,21 +125,21 @@ function StateCardFrame({
         if (e.key === 'Enter' || e.key === ' ') onSelect();
       }}
     >
-      <div className="rgm-hs-card__head">
-        <span className="rgm-hs-card__title">
-          {hasStyles && <span className="rgm-hs-dot" />}
+      <div className="rgmx-hs-card__head">
+        <span className="rgmx-hs-card__title">
+          {hasStyles && <span className="rgmx-hs-dot" />}
           <strong>{label}</strong>
           {stateKey && <code>{stateKey}</code>}
         </span>
-        <span className="rgm-hs-card__badge">{isEditing ? 'Editing' : 'Click to edit'}</span>
+        <span className="rgmx-hs-card__badge">{isEditing ? 'Editing' : 'Click to edit'}</span>
       </div>
-      <div className={`rgm-hs-card__stage ${surfaceBg === 'dark' ? 'is-dark' : 'is-light'}`}>
+      <div className={`rgmx-hs-card__stage ${surfaceBg === 'dark' ? 'is-dark' : 'is-light'}`}>
         <iframe
           ref={iframeRef}
           title={`State Preview — ${label}`}
           sandbox="allow-same-origin"
           srcDoc="<!doctype html><html><head><meta charset='utf-8'></head><body></body></html>"
-          className="rgm-hs-iframe"
+          className="rgmx-hs-iframe"
         />
         {iframeHead && createPortal(
           <>
@@ -150,7 +150,7 @@ function StateCardFrame({
           iframeHead,
         )}
         {iframeBody && createPortal(
-          <div className="rgm-hs-stage-item">
+          <div className="rgmx-hs-stage-item">
             {renderStaticSubtree(elementId, elementsById)}
           </div>,
           iframeBody,
@@ -251,22 +251,22 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
   ];
 
   return (
-    <section className="rgm-hs-studio" aria-label="Hover and State Studio">
-      <header className="rgm-hs-bar">
-        <div className="rgm-hs-bar__left">
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>
+    <section className="rgmx-hs-studio" aria-label="Hover and State Studio">
+      <header className="rgmx-hs-bar">
+        <div className="rgmx-hs-bar__left">
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>
             ← Back to Page
           </button>
-          <span className="rgm-hs-ident">
+          <span className="rgmx-hs-ident">
             <strong>{node.label || node.name}</strong>
             <code>{activeClass ? `.${activeClass.name}` : `#${node.id}`}</code>
           </span>
         </div>
 
-        <div className="rgm-hs-bar__right">
+        <div className="rgmx-hs-bar__right">
           <button
             type="button"
-            className={`rgm-ed-btn ${surfaceBg === 'dark' ? 'rgm-ed-btn--active' : ''}`}
+            className={`rgmx-ed-btn ${surfaceBg === 'dark' ? 'rgmx-ed-btn--active' : ''}`}
             onClick={() => setSurfaceBg((b) => (b === 'dark' ? 'light' : 'dark'))}
             title="Toggle stage background contrast"
           >
@@ -274,21 +274,21 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
           </button>
           <button
             type="button"
-            className={`rgm-ed-btn ${showFocus ? 'rgm-ed-btn--active' : ''}`}
+            className={`rgmx-ed-btn ${showFocus ? 'rgmx-ed-btn--active' : ''}`}
             onClick={() => setShowFocus((v) => !v)}
           >
             + Focus
           </button>
           <button
             type="button"
-            className={`rgm-ed-btn ${showActive ? 'rgm-ed-btn--active' : ''}`}
+            className={`rgmx-ed-btn ${showActive ? 'rgmx-ed-btn--active' : ''}`}
             onClick={() => setShowActive((v) => !v)}
           >
             + Pressed
           </button>
           <button
             type="button"
-            className={`rgm-ed-btn ${testing ? 'rgm-ed-btn--primary' : ''}`}
+            className={`rgmx-ed-btn ${testing ? 'rgmx-ed-btn--primary' : ''}`}
             onClick={() => setTesting((v) => !v)}
             title="Animate Default card between Default and Hover"
           >
@@ -297,8 +297,8 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
         </div>
       </header>
 
-      <div className="rgm-hs-canvas">
-        <div className={`rgm-hs-grid rgm-hs-grid--${Math.min(cards.length, 4)}`}>
+      <div className="rgmx-hs-canvas">
+        <div className={`rgmx-hs-grid rgmx-hs-grid--${Math.min(cards.length, 4)}`}>
           {cards.map((card) => (
             <StateCardFrame
               key={card.key || 'default'}
@@ -318,15 +318,15 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
         </div>
       </div>
 
-      <footer className="rgm-hs-dock">
-        <div className="rgm-hs-dock__group">
-          <span className="rgm-hs-dock__label">Hover Presets</span>
-          <div className="rgm-hs-presets">
+      <footer className="rgmx-hs-dock">
+        <div className="rgmx-hs-dock__group">
+          <span className="rgmx-hs-dock__label">Hover Presets</span>
+          <div className="rgmx-hs-presets">
             {HOVER_EFFECT_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
-                className="rgm-hs-preset"
+                className="rgmx-hs-preset"
                 onClick={() => applyHoverPreset(preset.patch, preset.recommendedTransition)}
                 title={preset.hint}
               >
@@ -336,16 +336,16 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
           </div>
         </div>
 
-        <div className="rgm-hs-dock__group">
-          <span className="rgm-hs-dock__label">Transition</span>
-          <div className="rgm-hs-presets">
+        <div className="rgmx-hs-dock__group">
+          <span className="rgmx-hs-dock__label">Transition</span>
+          <div className="rgmx-hs-presets">
             {TRANSITION_PRESETS.map((tp) => {
               const active = currentTransition === tp.value;
               return (
                 <button
                   key={tp.id}
                   type="button"
-                  className={`rgm-hs-preset ${active ? 'is-active' : ''}`}
+                  className={`rgmx-hs-preset ${active ? 'is-active' : ''}`}
                   onClick={() => applyTransition(tp.value)}
                 >
                   {tp.label}
@@ -354,7 +354,7 @@ export function HoverStateStudio({ elementId, onClose }: HoverStateStudioProps) 
             })}
             <button
               type="button"
-              className="rgm-hs-preset"
+              className="rgmx-hs-preset"
               onClick={() => applyTransition('')}
               title="Clear transition"
             >

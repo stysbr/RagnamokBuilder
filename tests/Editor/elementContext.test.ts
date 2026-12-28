@@ -4,9 +4,9 @@ import { buildAiElementContext, type ElementNode } from '@shared/element';
 describe('buildAiElementContext', () => {
   it('formats unique element ID and metadata for AI agent prompts', () => {
     const node: ElementNode = {
-      id: 'rgm_a1b2c3',
+      id: 'rgmx_a1b2c3',
       name: 'heading',
-      parent: 'rgm_sec001',
+      parent: 'rgmx_sec001',
       children: [],
       label: 'Hero Title',
       settings: {
@@ -17,9 +17,9 @@ describe('buildAiElementContext', () => {
 
     const output = buildAiElementContext(42, node);
     expect(output).toContain('page_id: 42');
-    expect(output).toContain('element_id: rgm_a1b2c3');
+    expect(output).toContain('element_id: rgmx_a1b2c3');
     expect(output).toContain('element_type: heading');
-    expect(output).toContain('parent_id: rgm_sec001');
+    expect(output).toContain('parent_id: rgmx_sec001');
     expect(output).toContain('label: Hero Title');
     expect(output).toContain('global_classes: cls_hero_title, text-xl');
   });

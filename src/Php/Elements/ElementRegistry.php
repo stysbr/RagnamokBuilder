@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements;
+namespace Ragnamox\Elements;
 
 
 if (!defined('ABSPATH')) {

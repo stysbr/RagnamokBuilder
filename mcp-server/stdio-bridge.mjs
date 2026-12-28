@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * Ragnamok Builder — Thin STDIO-to-HTTP MCP Bridge (zero external dependencies).
+ * Ragnamox Builder — Thin STDIO-to-HTTP MCP Bridge (zero external dependencies).
  *
  * Env vars:
- *   RAGNAMOK_MCP_URL   e.g. http://localhost:8088/wp-json/ragnamok/v1/mcp
- *   RAGNAMOK_MCP_TOKEN Internal Bearer token configured in WP Admin -> Ragnamok -> Settings
+ *   RAGNAMOX_MCP_URL   e.g. http://localhost:8088/wp-json/ragnamox/v1/mcp
+ *   RAGNAMOX_MCP_TOKEN Internal Bearer token configured in WP Admin -> Ragnamox -> Settings
  */
 import { createInterface } from 'node:readline';
 
-const endpoint = process.env.RAGNAMOK_MCP_URL ?? '';
-const token = process.env.RAGNAMOK_MCP_TOKEN ?? '';
+const endpoint = process.env.RAGNAMOX_MCP_URL ?? '';
+const token = process.env.RAGNAMOX_MCP_TOKEN ?? '';
 const REQUEST_TIMEOUT_MS = 30_000;
 
 if (!endpoint) {
-  process.stderr.write('Missing RAGNAMOK_MCP_URL environment variable.\n');
+  process.stderr.write('Missing RAGNAMOX_MCP_URL environment variable.\n');
   process.exit(1);
 }
 
@@ -24,7 +24,7 @@ try {
     process.stderr.write('Warning: Sending MCP Bearer token over unencrypted HTTP to a non-localhost host.\n');
   }
 } catch {
-  process.stderr.write(`Invalid RAGNAMOK_MCP_URL: ${endpoint}\n`);
+  process.stderr.write(`Invalid RAGNAMOX_MCP_URL: ${endpoint}\n`);
   process.exit(1);
 }
 

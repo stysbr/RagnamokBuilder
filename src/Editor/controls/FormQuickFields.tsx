@@ -5,7 +5,7 @@ interface FormQuickFieldsProps {
   formId: string;
 }
 
-const uid = () => `rgm_${Math.random().toString(16).slice(2, 8)}`;
+const uid = () => `rgmx_${Math.random().toString(16).slice(2, 8)}`;
 
 export function FormQuickFields({ formId }: FormQuickFieldsProps) {
   const addElement = useEditorStore((s) => s.addElement);
@@ -53,18 +53,18 @@ export function FormQuickFields({ formId }: FormQuickFieldsProps) {
 
   return (
     <AccordionGroup title="Atomic Form Fields" defaultOpen hasActive={false} scope="id">
-      <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={insertContactPreset} style={{ width: '100%' }}>
+      <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={insertContactPreset} style={{ width: '100%' }}>
         + Insert Contact Form Preset
       </button>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 5 }}>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-input', 'Input Field', { label: 'Text Field', field_name: 'field', input_type: 'text', placeholder: 'Enter text...' })}>+ Input</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-input', 'Email Field', { label: 'Email', field_name: 'email', input_type: 'email', placeholder: 'you@company.com', required: true })}>+ Email</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-textarea', 'Textarea', { label: 'Message', field_name: 'message', placeholder: 'Write message...', rows: 4 })}>+ Textarea</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-select', 'Select', { label: 'Topic', field_name: 'topic', placeholder: 'Choose...', options: 'general|General\nsales|Sales\nsupport|Support' })}>+ Select</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-checkbox', 'Checkbox', { label: 'I agree to the terms', field_name: 'agree', required: true })}>+ Checkbox</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-radio', 'Radio Group', { label: 'Option', field_name: 'choice', options: 'a|Option A\nb|Option B' })}>+ Radio</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-field-group', 'Field Row', {})}>+ Row Group</button>
-        <button type="button" className="rgm-ed-btn" onClick={() => insert('form-submit', 'Submit Button', { text: 'Submit', loading_text: 'Sending...' })}>+ Submit</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-input', 'Input Field', { label: 'Text Field', field_name: 'field', input_type: 'text', placeholder: 'Enter text...' })}>+ Input</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-input', 'Email Field', { label: 'Email', field_name: 'email', input_type: 'email', placeholder: 'you@company.com', required: true })}>+ Email</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-textarea', 'Textarea', { label: 'Message', field_name: 'message', placeholder: 'Write message...', rows: 4 })}>+ Textarea</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-select', 'Select', { label: 'Topic', field_name: 'topic', placeholder: 'Choose...', options: 'general|General\nsales|Sales\nsupport|Support' })}>+ Select</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-checkbox', 'Checkbox', { label: 'I agree to the terms', field_name: 'agree', required: true })}>+ Checkbox</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-radio', 'Radio Group', { label: 'Option', field_name: 'choice', options: 'a|Option A\nb|Option B' })}>+ Radio</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-field-group', 'Field Row', {})}>+ Row Group</button>
+        <button type="button" className="rgmx-ed-btn" onClick={() => insert('form-submit', 'Submit Button', { text: 'Submit', loading_text: 'Sending...' })}>+ Submit</button>
       </div>
     </AccordionGroup>
   );

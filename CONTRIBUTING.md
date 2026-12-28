@@ -1,6 +1,6 @@
-# Contributing to Ragnamok Builder
+# Contributing to Ragnamox Builder
 
-Thanks for contributing to **Ragnamok Builder**! Please follow these guidelines to keep the codebase modular, fast, and secure.
+Thanks for contributing to **Ragnamox Builder**! Please follow these guidelines to keep the codebase modular, fast, and secure.
 
 ## Core Principles
 

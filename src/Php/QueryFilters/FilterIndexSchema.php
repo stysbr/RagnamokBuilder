@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\QueryFilters;
+namespace Ragnamox\QueryFilters;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class FilterIndexSchema
 {
-    public const TABLE_SUFFIX = 'ragnamok_filter_index';
+    public const TABLE_SUFFIX = 'ragnamox_filter_index';
 
     public static function tableName(): string
     {

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -39,7 +39,7 @@ final class ResponsiveCssCompiler
 
         $css = CssRuleBuilder::stripStyleCloseTags($css);
 
-        return $useCascadeLayers ? "@layer ragnamok-base, ragnamok;\n@layer ragnamok {\n" . $css . "\n}" : $css;
+        return $useCascadeLayers ? "@layer ragnamox-base, ragnamox;\n@layer ragnamox {\n" . $css . "\n}" : $css;
     }
 
     public function compileGlobalClasses(): string
@@ -79,7 +79,7 @@ final class ResponsiveCssCompiler
             $settings = isset($el['settings']) && is_array($el['settings']) ? $el['settings'] : [];
             $cssId = isset($settings['_cssId']) && is_string($settings['_cssId']) ? trim($settings['_cssId']) : '';
             $useDataId = $cssId !== '' || !empty($settings['_useDataIdSelector']) || !empty($settings['_hasLoop']);
-            $selector = $useDataId ? '[data-rgm-id="' . $safeId . '"]' : '#' . $safeId;
+            $selector = $useDataId ? '[data-rgmx-id="' . $safeId . '"]' : '#' . $safeId;
             $rule = $this->compileResponsiveRule($selector, $settings);
             if ($rule !== '') {
                 $chunks[] = $rule;

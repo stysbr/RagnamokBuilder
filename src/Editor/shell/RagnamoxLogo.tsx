@@ -1,4 +1,4 @@
-export function RagnamokLogo({ size = 22 }: { size?: number }) {
+export function RagnamoxLogo({ size = 22 }: { size?: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -7,7 +7,7 @@ export function RagnamokLogo({ size = 22 }: { size?: number }) {
       height={size}
       fill="none"
       role="img"
-      aria-label="Ragnamok Builder"
+      aria-label="Ragnamox Builder"
       style={{ display: 'block', flexShrink: 0 }}
     >
       <rect x="2" y="2" width="60" height="60" rx="14" fill="#0A0C0E" stroke="#2B313C" strokeWidth="2.5" />

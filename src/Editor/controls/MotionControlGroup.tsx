@@ -122,7 +122,7 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
         scrollTrigger:
           preset.trigger === 'scroll'
             ? {
-                trigger: `[data-rgm-id="${elementId}"]`,
+                trigger: `[data-rgmx-id="${elementId}"]`,
                 start: preset.scrollTrigger?.start ?? 'top 80%',
                 end: preset.scrollTrigger?.end ?? 'bottom 20%',
                 scrub: preset.scrollTrigger?.scrub ?? false,
@@ -174,21 +174,21 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
   };
 
   return (
-    <div className="rgm-mp">
-      <div className="rgm-mp__bar">
-        <span className="rgm-mp__title">GSAP Presets ({filteredPresets.length})</span>
+    <div className="rgmx-mp">
+      <div className="rgmx-mp__bar">
+        <span className="rgmx-mp__title">GSAP Presets ({filteredPresets.length})</span>
         {timelines.length > 0 && (
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
             <button
               type="button"
-              className="rgm-ed-btn rgm-ed-btn--primary"
+              className="rgmx-ed-btn rgmx-ed-btn--primary"
               onClick={() => timelines[0] && motionPreviewBus.dispatch({ type: 'restart', timelineId: timelines[0].id })}
               title="Play Main Timeline on Canvas"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
             >
               <PlayIcon width={11} height={11} aria-hidden /> Play
             </button>
-            <button type="button" className="rgm-ed-btn" onClick={() => motionPreviewBus.dispatch({ type: 'stop' })} title="Stop & reset Canvas preview" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <button type="button" className="rgmx-ed-btn" onClick={() => motionPreviewBus.dispatch({ type: 'stop' })} title="Stop & reset Canvas preview" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               <StopIcon width={11} height={11} aria-hidden /> Reset
             </button>
           </div>
@@ -201,12 +201,12 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
         placeholder="Search presets (fade, split, scrub, clip)..."
       />
 
-      <div className="rgm-mp__cats" role="tablist" aria-label="Preset categories">
+      <div className="rgmx-mp__cats" role="tablist" aria-label="Preset categories">
         {PRESET_CATEGORIES.map((c) => (
           <button
             key={c.id}
             type="button"
-            className={`rgm-mp__cat ${category === c.id ? 'is-active' : ''}`}
+            className={`rgmx-mp__cat ${category === c.id ? 'is-active' : ''}`}
             onClick={() => setCategory(c.id)}
           >
             {c.label}
@@ -214,34 +214,34 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
         ))}
       </div>
 
-      <div className="rgm-mp__grid">
+      <div className="rgmx-mp__grid">
         {filteredPresets.map((p) => {
           const isSelected = pendingPreset?.id === p.id;
           return (
             <button
               key={p.id}
               type="button"
-              className={`rgm-mp__card ${isSelected ? 'is-selected' : ''}`}
+              className={`rgmx-mp__card ${isSelected ? 'is-selected' : ''}`}
               onClick={() => previewPreset(p)}
               aria-pressed={isSelected}
               title={`Preview ${p.label} on Canvas (not applied yet)`}
             >
-              <span className="rgm-mp__card-name">{p.label}</span>
-              <span className="rgm-mp__card-badge">{p.badge}</span>
+              <span className="rgmx-mp__card-name">{p.label}</span>
+              <span className="rgmx-mp__card-badge">{p.badge}</span>
             </button>
           );
         })}
       </div>
 
       {pendingPreset && (
-        <div className="rgm-mp__pending" role="region" aria-label="Preset preview actions">
-          <div className="rgm-mp__pending-meta">
+        <div className="rgmx-mp__pending" role="region" aria-label="Preset preview actions">
+          <div className="rgmx-mp__pending-meta">
             <strong>{pendingPreset.label}</strong>
           </div>
-          <div className="rgm-mp__pending-actions">
+          <div className="rgmx-mp__pending-actions">
             <button
               type="button"
-              className="rgm-ed-btn"
+              className="rgmx-ed-btn"
               onClick={() => previewPreset(pendingPreset)}
               title="Replay preview on Canvas"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
@@ -250,7 +250,7 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
             </button>
             <button
               type="button"
-              className="rgm-ed-btn rgm-ed-btn--primary"
+              className="rgmx-ed-btn rgmx-ed-btn--primary"
               onClick={() => applyPreset(pendingPreset)}
               title="Apply this motion to the selected element"
             >
@@ -258,7 +258,7 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
             </button>
             <button
               type="button"
-              className="rgm-ed-btn"
+              className="rgmx-ed-btn"
               onClick={cancelPreview}
               title="Cancel preview"
             >
@@ -268,48 +268,48 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
         </div>
       )}
 
-      <div className="rgm-mp__divider" />
+      <div className="rgmx-mp__divider" />
 
-      <div className="rgm-mp__bar">
-        <span className="rgm-mp__title">Attached on #{elementId} ({attached.length})</span>
+      <div className="rgmx-mp__bar">
+        <span className="rgmx-mp__title">Attached on #{elementId} ({attached.length})</span>
       </div>
 
       {attached.length === 0 ? (
-        <p className="rgm-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>
+        <p className="rgmx-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>
           Click any preset above to attach &amp; auto-preview live on Canvas.
         </p>
       ) : (
-        <div className="rgm-mp__list">
+        <div className="rgmx-mp__list">
           {attached.map(({ tl, tw }) => {
             const isOpen = expandedTweenId === tw.id || attached.length === 1;
             const easeMeta = GSAP_EASINGS.find((e) => e.value === tw.ease) ?? GSAP_EASINGS[2];
             return (
-              <div key={tw.id} className="rgm-mp__item">
-                <div className="rgm-mp__item-head" onClick={() => setExpandedTweenId(isOpen ? null : tw.id)} role="button" tabIndex={0}>
-                  <div className="rgm-mp__item-info">
-                    <span className="rgm-mp__item-method">{tw.method}</span>
+              <div key={tw.id} className="rgmx-mp__item">
+                <div className="rgmx-mp__item-head" onClick={() => setExpandedTweenId(isOpen ? null : tw.id)} role="button" tabIndex={0}>
+                  <div className="rgmx-mp__item-info">
+                    <span className="rgmx-mp__item-method">{tw.method}</span>
                     <strong>{tl.name}</strong>
                     <small>{tw.duration}s{tw.splitText && tw.splitText !== 'none' ? ` · ${tw.splitText}` : ''}</small>
                   </div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
                     <button
                       type="button"
-                      className="rgm-mt-play-mini"
+                      className="rgmx-mt-play-mini"
                       onClick={() => motionPreviewBus.dispatch({ type: 'previewTween', timelineId: tl.id, tweenId: tw.id })}
                       title="Preview step on Canvas"
                       aria-label="Preview step"
                     >
                       <PlayIcon width={10} height={10} aria-hidden />
                     </button>
-                    <button type="button" className="rgm-ed-reset-btn" onClick={() => duplicateTween(tl.id, tw)} title="Duplicate" aria-label="Duplicate"><CopyIcon width={11} height={11} aria-hidden /></button>
-                    <button type="button" className="rgm-ed-reset-btn" onClick={() => removeTween(tl.id, tw.id)} title="Remove">×</button>
+                    <button type="button" className="rgmx-ed-reset-btn" onClick={() => duplicateTween(tl.id, tw)} title="Duplicate" aria-label="Duplicate"><CopyIcon width={11} height={11} aria-hidden /></button>
+                    <button type="button" className="rgmx-ed-reset-btn" onClick={() => removeTween(tl.id, tw.id)} title="Remove">×</button>
                   </div>
                 </div>
 
                 {isOpen && (
-                  <div className="rgm-mp__item-body">
-                    <div className="rgm-mp__row2">
-                      <label className="rgm-ed-ctrl">
+                  <div className="rgmx-mp__item-body">
+                    <div className="rgmx-mp__row2">
+                      <label className="rgmx-ed-ctrl">
                         <span>Method</span>
                         <select value={tw.method} onChange={(e) => updateTween(tl.id, tw.id, { method: e.target.value as GsapTweenConfig['method'] })}>
                           <option value="from">from</option>
@@ -318,7 +318,7 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
                           <option value="set">set</option>
                         </select>
                       </label>
-                      <label className="rgm-ed-ctrl">
+                      <label className="rgmx-ed-ctrl">
                         <span>SplitText</span>
                         <select value={tw.splitText ?? 'none'} onChange={(e) => updateTween(tl.id, tw.id, { splitText: e.target.value as GsapTweenConfig['splitText'] })}>
                           <option value="none">None</option>
@@ -328,24 +328,24 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
                         </select>
                       </label>
                     </div>
-                    <div className="rgm-mp__row3">
-                      <label className="rgm-ed-ctrl">
+                    <div className="rgmx-mp__row3">
+                      <label className="rgmx-ed-ctrl">
                         <span>Dur (s)</span>
                         <input type="number" step={0.1} min={0} value={tw.duration} onChange={(e) => updateTween(tl.id, tw.id, { duration: Math.max(0, Number(e.target.value)) })} />
                       </label>
-                      <label className="rgm-ed-ctrl">
+                      <label className="rgmx-ed-ctrl">
                         <span>Delay</span>
                         <input type="number" step={0.1} min={0} value={tw.delay} onChange={(e) => updateTween(tl.id, tw.id, { delay: Math.max(0, Number(e.target.value)) })} />
                       </label>
-                      <label className="rgm-ed-ctrl">
+                      <label className="rgmx-ed-ctrl">
                         <span>Stagger</span>
                         <input type="number" step={0.02} min={0} value={tw.stagger} onChange={(e) => updateTween(tl.id, tw.id, { stagger: Math.max(0, Number(e.target.value)) })} />
                       </label>
                     </div>
-                    <label className="rgm-ed-ctrl">
+                    <label className="rgmx-ed-ctrl">
                       <span>Easing</span>
-                      <div className="rgm-mt-ease-row">
-                        <svg width="26" height="26" viewBox="0 0 24 24" className="rgm-mt-ease-svg" aria-hidden="true">
+                      <div className="rgmx-mt-ease-row">
+                        <svg width="26" height="26" viewBox="0 0 24 24" className="rgmx-mt-ease-svg" aria-hidden="true">
                           <path d={easeMeta?.path ?? 'M2 22 L22 2'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
                         <select value={tw.ease} onChange={(e) => updateTween(tl.id, tw.id, { ease: e.target.value })} style={{ flex: 1 }}>
@@ -353,15 +353,15 @@ export function MotionControlGroup({ elementId }: { elementId: string }) {
                         </select>
                       </div>
                     </label>
-                    <div className="rgm-mp__row3">
-                      <label className="rgm-ed-ctrl"><span>X</span><input type="number" placeholder="—" value={tw.x ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { x: numOrUndef(e.target.value) })} /></label>
-                      <label className="rgm-ed-ctrl"><span>Y</span><input type="number" placeholder="—" value={tw.y ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { y: numOrUndef(e.target.value) })} /></label>
-                      <label className="rgm-ed-ctrl"><span>Scale</span><input type="number" step={0.05} placeholder="—" value={tw.scale ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { scale: numOrUndef(e.target.value) })} /></label>
+                    <div className="rgmx-mp__row3">
+                      <label className="rgmx-ed-ctrl"><span>X</span><input type="number" placeholder="—" value={tw.x ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { x: numOrUndef(e.target.value) })} /></label>
+                      <label className="rgmx-ed-ctrl"><span>Y</span><input type="number" placeholder="—" value={tw.y ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { y: numOrUndef(e.target.value) })} /></label>
+                      <label className="rgmx-ed-ctrl"><span>Scale</span><input type="number" step={0.05} placeholder="—" value={tw.scale ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { scale: numOrUndef(e.target.value) })} /></label>
                     </div>
-                    <div className="rgm-mp__row3">
-                      <label className="rgm-ed-ctrl"><span>Rotate</span><input type="number" placeholder="—" value={tw.rotation ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { rotation: numOrUndef(e.target.value) })} /></label>
-                      <label className="rgm-ed-ctrl"><span>Opacity</span><input type="number" step={0.1} min={0} max={1} placeholder="—" value={tw.opacity ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { opacity: numOrUndef(e.target.value) })} /></label>
-                      <label className="rgm-ed-ctrl"><span>Blur</span><input type="number" min={0} placeholder="—" value={tw.blur ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { blur: numOrUndef(e.target.value) })} /></label>
+                    <div className="rgmx-mp__row3">
+                      <label className="rgmx-ed-ctrl"><span>Rotate</span><input type="number" placeholder="—" value={tw.rotation ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { rotation: numOrUndef(e.target.value) })} /></label>
+                      <label className="rgmx-ed-ctrl"><span>Opacity</span><input type="number" step={0.1} min={0} max={1} placeholder="—" value={tw.opacity ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { opacity: numOrUndef(e.target.value) })} /></label>
+                      <label className="rgmx-ed-ctrl"><span>Blur</span><input type="number" min={0} placeholder="—" value={tw.blur ?? ''} onChange={(e) => updateTween(tl.id, tw.id, { blur: numOrUndef(e.target.value) })} /></label>
                     </div>
                   </div>
                 )}

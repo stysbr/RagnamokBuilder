@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class PostExcerptElement extends AbstractElement
 {
@@ -18,6 +18,6 @@ final class PostExcerptElement extends AbstractElement
 
     public function render(ElementNode $node, string $childrenHtml = ''): string
     {
-        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-post-excerpt']), wp_kses_post(get_the_excerpt()));
+        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-post-excerpt']), wp_kses_post(get_the_excerpt()));
     }
 }

@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\WooCommerce\Elements;
+namespace Ragnamox\WooCommerce\Elements;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 abstract class AbstractWooElement extends AbstractElement
 {
@@ -33,7 +33,7 @@ abstract class AbstractWooElement extends AbstractElement
         if ($html === '') {
             return '';
         }
-        $classes = ['rgm-woo'];
+        $classes = ['rgmx-woo'];
         if ($extraClass !== '') {
             $classes[] = $extraClass;
         }

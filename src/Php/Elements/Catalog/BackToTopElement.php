@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class BackToTopElement extends AbstractElement
 {
@@ -29,8 +29,8 @@ final class BackToTopElement extends AbstractElement
             ? $node->settings['text']
             : '↑ Top';
         return sprintf(
-            '<button%s type="button" data-rgm-back-to-top="true" aria-label="Back to top">%s</button>',
-            $this->renderRootAttrs($node, ['rgm-back-to-top']),
+            '<button%s type="button" data-rgmx-back-to-top="true" aria-label="Back to top">%s</button>',
+            $this->renderRootAttrs($node, ['rgmx-back-to-top']),
             esc_html($text)
         );
     }

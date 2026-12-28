@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Components;
+namespace Ragnamox\Components;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class ComponentRepository
 {
-    public const OPTION_NAME = 'ragnamok_components';
+    public const OPTION_NAME = 'ragnamox_components';
 
     /**
      * @return list<array<string, mixed>>

@@ -68,20 +68,20 @@ export function ConditionsControl({ value, onChange }: ConditionsControlProps) {
       scope="id"
       onResetGroup={cfg.rules.length > 0 ? () => onChange(undefined) : undefined}
     >
-      <div className="rgm-ed-row" style={{ justifyContent: 'space-between' }}>
+      <div className="rgmx-ed-row" style={{ justifyContent: 'space-between' }}>
         <select value={cfg.logic} onChange={(e) => onChange({ ...cfg, logic: e.target.value === 'or' ? 'or' : 'and' })} style={{ width: 96 }}>
           <option value="and">Match ALL (AND)</option>
           <option value="or">Match ANY (OR)</option>
         </select>
-        <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={addRule}>+ Rule</button>
+        <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={addRule}>+ Rule</button>
       </div>
 
       {cfg.rules.length === 0 ? (
-        <p className="rgm-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>Always visible. Add a rule to conditionally show/hide this element.</p>
+        <p className="rgmx-ed-muted" style={{ padding: '4px 0 0', margin: 0 }}>Always visible. Add a rule to conditionally show/hide this element.</p>
       ) : (
         cfg.rules.map((rule) => (
-          <div key={rule.id} className="rgm-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <div className="rgm-ed-row">
+          <div key={rule.id} className="rgmx-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <div className="rgmx-ed-row">
               <select
                 value={rule.type}
                 onChange={(e) => {
@@ -109,12 +109,12 @@ export function ConditionsControl({ value, onChange }: ConditionsControlProps) {
                 <option value="is">is</option>
                 <option value="is_not">is not</option>
               </select>
-              <button type="button" className="rgm-ed-reset-btn" onClick={() => removeRule(rule.id)} title="Remove rule">×</button>
+              <button type="button" className="rgmx-ed-reset-btn" onClick={() => removeRule(rule.id)} title="Remove rule">×</button>
             </div>
             {rule.type === 'custom_field' && (
               <>
                 <input
-                  className="rgm-ed-mono"
+                  className="rgmx-ed-mono"
                   list={cptSchema.customFields.length > 0 ? metaListId : undefined}
                   placeholder="Meta key (non-underscore)"
                   value={rule.key ?? ''}
@@ -147,7 +147,7 @@ export function ConditionsControl({ value, onChange }: ConditionsControlProps) {
             ) : (
               NEED_VALUE.has(rule.type) && (
                 <input
-                  className="rgm-ed-mono"
+                  className="rgmx-ed-mono"
                   placeholder={rule.type === 'user_role' ? 'administrator / customer' : rule.type === 'post_type' ? 'page / product' : 'Expected value (optional)'}
                   value={rule.value ?? ''}
                   onChange={(e) => patchRule(rule.id, { value: e.target.value })}

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Storage;
+namespace Ragnamox\Storage;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class PageSettingsRepository
 {
-    public const META_KEY = '_ragnamok_page_settings';
+    public const META_KEY = '_ragnamox_page_settings';
 
     /**
      * @return array<string, mixed>

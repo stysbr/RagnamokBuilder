@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class DividerElement extends AbstractElement
 {
@@ -28,11 +28,11 @@ final class DividerElement extends AbstractElement
         $label = isset($node->settings['label']) && is_string($node->settings['label']) ? trim($node->settings['label']) : '';
         if ($label !== '') {
             return sprintf(
-                '<div%s><span class="rgm-divider-line"></span><span class="rgm-divider-label">%s</span><span class="rgm-divider-line"></span></div>',
-                $this->renderRootAttrs($node, ['rgm-divider', 'rgm-divider--text']),
+                '<div%s><span class="rgmx-divider-line"></span><span class="rgmx-divider-label">%s</span><span class="rgmx-divider-line"></span></div>',
+                $this->renderRootAttrs($node, ['rgmx-divider', 'rgmx-divider--text']),
                 esc_html($label)
             );
         }
-        return sprintf('<hr%s>', $this->renderRootAttrs($node, ['rgm-divider']));
+        return sprintf('<hr%s>', $this->renderRootAttrs($node, ['rgmx-divider']));
     }
 }

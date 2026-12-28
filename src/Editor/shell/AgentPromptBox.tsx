@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { buildAiElementContext, type ElementNode } from '@shared/element';
 
 const BRIDGE_URL = 'http://127.0.0.1:4177';
-const TOKEN_STORAGE_KEY = 'ragnamok_bridge_token';
+const TOKEN_STORAGE_KEY = 'ragnamox_bridge_token';
 
 interface AgentPromptBoxProps {
   pageId: number;
@@ -84,14 +84,14 @@ export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBo
   };
 
   return (
-    <div className="rgm-ed-section-box rgm-ed-agent-box">
-      <div className="rgm-ed-panel-header">
+    <div className="rgmx-ed-section-box rgmx-ed-agent-box">
+      <div className="rgmx-ed-panel-header">
         <span>Ask Local Agent (#{node.id})</span>
-        <span className={`rgm-ed-dot ${online ? 'is-on' : ''}`} title={online ? 'Bridge online' : 'Bridge offline'}>
+        <span className={`rgmx-ed-dot ${online ? 'is-on' : ''}`} title={online ? 'Bridge online' : 'Bridge offline'}>
           {online ? 'Online' : 'Offline'}
         </span>
       </div>
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <select value={agent} onChange={(e) => setAgent(e.target.value === 'hermes' ? 'hermes' : 'agy')}>
           <option value="agy">agy CLI</option>
           <option value="hermes">hermes CLI</option>
@@ -100,7 +100,7 @@ export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBo
           type="password"
           value={bridgeToken}
           placeholder="Bridge token (opt.)"
-          title="Optional Bearer token matching RAGNAMOK_BRIDGE_TOKEN"
+          title="Optional Bearer token matching RAGNAMOX_BRIDGE_TOKEN"
           onChange={(e) => {
             const v = e.target.value;
             setBridgeToken(v);
@@ -119,20 +119,20 @@ export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBo
         onChange={(e) => setPrompt(e.target.value)}
         placeholder={`e.g. Make #${node.id} background dark blue with larger padding`}
       />
-      <div className="rgm-ed-id-actions">
-        <button type="button" className="rgm-ed-btn" onClick={handleCopyPrompt}>
+      <div className="rgmx-ed-id-actions">
+        <button type="button" className="rgmx-ed-btn" onClick={handleCopyPrompt}>
           Copy Prompt
         </button>
         <button
           type="button"
-          className="rgm-ed-btn rgm-ed-btn--primary"
+          className="rgmx-ed-btn rgmx-ed-btn--primary"
           onClick={handleSend}
           disabled={status === 'sending' || !prompt.trim()}
         >
           {status === 'sending' ? 'Running...' : 'Send to Agent'}
         </button>
       </div>
-      {message && <p className={`rgm-ed-agent-msg ${status === 'error' ? 'is-err' : ''}`}>{message}</p>}
+      {message && <p className={`rgmx-ed-agent-msg ${status === 'error' ? 'is-err' : ''}`}>{message}</p>}
     </div>
   );
 }

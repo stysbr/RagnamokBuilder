@@ -41,24 +41,24 @@ export function CssGridVisualBuilder({
   };
 
   return (
-    <div className="rgm-ed-grid-builder">
-      <div className="rgm-ed-panel-header" style={{ marginBottom: '4px' }}>
-        <span className="rgm-ed-muted">Grid Presets</span>
+    <div className="rgmx-ed-grid-builder">
+      <div className="rgmx-ed-panel-header" style={{ marginBottom: '4px' }}>
+        <span className="rgmx-ed-muted">Grid Presets</span>
         <button
           type="button"
-          className={`rgm-ed-btn ${showOverlay ? 'rgm-ed-btn--active' : ''}`}
+          className={`rgmx-ed-btn ${showOverlay ? 'rgmx-ed-btn--active' : ''}`}
           onClick={() => onToggleOverlay(!showOverlay)}
           title="Show Grid Overlay lines on canvas"
         >
           Overlay
         </button>
       </div>
-      <div className="rgm-ed-preset-row">
+      <div className="rgmx-ed-preset-row">
         {PRESETS.map((p) => (
           <button
             key={p.label}
             type="button"
-            className={`rgm-ed-btn ${columns === p.cols ? 'rgm-ed-btn--active' : ''}`}
+            className={`rgmx-ed-btn ${columns === p.cols ? 'rgmx-ed-btn--active' : ''}`}
             onClick={() => onPatch({ _gridTemplateColumns: p.cols })}
           >
             {p.label}
@@ -67,14 +67,14 @@ export function CssGridVisualBuilder({
       </div>
 
       {isSimpleTracks && (
-        <div className="rgm-ed-chips" style={{ marginTop: '4px' }}>
+        <div className="rgmx-ed-chips" style={{ marginTop: '4px' }}>
           {tracks.map((tr, i) => (
-            <span key={`${tr}-${i}`} className="rgm-ed-chip">
-              <span className="rgm-ed-chip__lbl">{tr}</span>
-              <button type="button" className="rgm-ed-chip__x" onClick={() => removeTrack(i)}>×</button>
+            <span key={`${tr}-${i}`} className="rgmx-ed-chip">
+              <span className="rgmx-ed-chip__lbl">{tr}</span>
+              <button type="button" className="rgmx-ed-chip__x" onClick={() => removeTrack(i)}>×</button>
             </span>
           ))}
-          <button type="button" className="rgm-ed-btn" onClick={addTrack}>+ Col</button>
+          <button type="button" className="rgmx-ed-btn" onClick={addTrack}>+ Col</button>
         </div>
       )}
 

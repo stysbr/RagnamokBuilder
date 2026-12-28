@@ -25,7 +25,7 @@ export function LightModePrankButton({ onNotify }: LightModePrankButtonProps) {
     if (result.flash && !reducedMotion) {
       onNotify?.('ok', result.message);
       const flash = document.createElement('div');
-      flash.className = 'rgm-prank-flash';
+      flash.className = 'rgmx-prank-flash';
       flash.setAttribute('aria-hidden', 'true');
       document.body.appendChild(flash);
       window.setTimeout(() => {
@@ -41,7 +41,7 @@ export function LightModePrankButton({ onNotify }: LightModePrankButtonProps) {
   return (
     <button
       type="button"
-      className={`rgm-ed-icon-tool ${shaking ? 'rgm-prank-shake' : ''}`}
+      className={`rgmx-ed-icon-tool ${shaking ? 'rgmx-prank-shake' : ''}`}
       onClick={triggerPrank}
       title={label}
       aria-label={label}

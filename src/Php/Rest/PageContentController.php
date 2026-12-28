@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Storage\SaveCoordinator;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;

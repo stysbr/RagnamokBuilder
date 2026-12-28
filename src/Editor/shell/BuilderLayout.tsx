@@ -8,7 +8,7 @@ import type { MotionTimeline } from '@shared/motion';
 import type { ReusableComponent } from '@shared/component';
 import type { CptSchemaState } from '@shared/cpt';
 import type { PageSeoSettings } from '@shared/pageSettings';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { Topbar } from './Topbar';
 import { ClientTopbar } from './ClientTopbar';
 import { ClientPopover } from './ClientPopover';
@@ -44,7 +44,7 @@ import {
 } from '@shared/personality/roasts';
 
 interface BuilderLayoutProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   schemas: ElementSchema[];
   adminUrl: string;
   viewUrl: string;
@@ -128,7 +128,7 @@ export function BuilderLayout({
   }, []);
 
   useEffect(() => {
-    const preloader = document.getElementById('rgm-builder-preloader');
+    const preloader = document.getElementById('rgmx-builder-preloader');
     if (!preloader) return;
     let removeTimer = 0;
     const raf1 = window.requestAnimationFrame(() => {
@@ -137,7 +137,7 @@ export function BuilderLayout({
         preloader.setAttribute('aria-busy', 'false');
         removeTimer = window.setTimeout(() => {
           preloader.remove();
-          document.getElementById('rgm-preloader-css')?.remove();
+          document.getElementById('rgmx-preloader-css')?.remove();
         }, 320);
       });
     });
@@ -379,7 +379,7 @@ export function BuilderLayout({
     };
     const onPopState = () => {
       if (allowExitRef.current || !useEditorStore.getState().dirty) return;
-      window.history.pushState({ rgmGuard: true }, '', window.location.href);
+      window.history.pushState({ rgmxGuard: true }, '', window.location.href);
       guardPushedRef.current = true;
       exitTargetRef.current = 'back';
       setExitConfirmOpen(true);
@@ -394,7 +394,7 @@ export function BuilderLayout({
 
   useEffect(() => {
     if (dirty && !guardPushedRef.current && !allowExitRef.current) {
-      window.history.pushState({ rgmGuard: true }, '', window.location.href);
+      window.history.pushState({ rgmxGuard: true }, '', window.location.href);
       guardPushedRef.current = true;
     } else if (!dirty && guardPushedRef.current) {
       guardPushedRef.current = false;
@@ -404,7 +404,7 @@ export function BuilderLayout({
   const navigateAway = useCallback(() => {
     allowExitRef.current = true;
     setExitConfirmOpen(false);
-    const onSentinel = Boolean((window.history.state as { rgmGuard?: boolean } | null)?.rgmGuard);
+    const onSentinel = Boolean((window.history.state as { rgmxGuard?: boolean } | null)?.rgmxGuard);
     if (exitTargetRef.current === 'back' && onSentinel && window.history.length > 2) {
       window.history.go(-2);
     } else {
@@ -432,7 +432,7 @@ export function BuilderLayout({
   }, [handleSave, navigateAway]);
 
   return (
-    <div className={`rgm-ed-shell ${previewMode ? 'is-preview' : ''} ${clientMode ? 'is-client-mode' : ''}`}>
+    <div className={`rgmx-ed-shell ${previewMode ? 'is-preview' : ''} ${clientMode ? 'is-client-mode' : ''}`}>
       {clientMode ? (
         <ClientTopbar
           client={client}
@@ -493,7 +493,7 @@ export function BuilderLayout({
                 Focus View: <strong style={{ color: '#fff' }}>{focusedOverlayNode.label || focusedOverlayNode.name}</strong>
                 <span style={{ opacity: 0.78, fontWeight: 400 }}>(#{focusedOverlayNode.id} · isolated preview)</span>
               </span>
-              <button type="button" className="rgm-ed-btn" onClick={() => setFocusOverlayId(null)}>
+              <button type="button" className="rgmx-ed-btn" onClick={() => setFocusOverlayId(null)}>
                 ← Back to Page
               </button>
             </div>
@@ -506,8 +506,8 @@ export function BuilderLayout({
                 justifyContent: 'space-between',
                 padding: '6px 14px',
                 background: 'rgba(57, 255, 102, 0.12)',
-                borderBottom: '1px solid var(--rgm-ui-accent-border)',
-                color: 'var(--rgm-ui-accent-text)',
+                borderBottom: '1px solid var(--rgmx-ui-accent-border)',
+                color: 'var(--rgmx-ui-accent-text)',
                 fontSize: 11.5,
                 flexShrink: 0,
               }}
@@ -517,21 +517,21 @@ export function BuilderLayout({
                 Editing Master Component: <strong style={{ color: '#fff' }}>{editingComponent.name}</strong>
                 <span style={{ opacity: 0.75, fontWeight: 400 }}>(changes update all instances)</span>
               </span>
-              <div className="rgm-ed-row">
-                <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={() => void handleSave()}>
+              <div className="rgmx-ed-row">
+                <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={() => void handleSave()}>
                   Save Component
                 </button>
-                <button type="button" className="rgm-ed-btn" onClick={exitComponentEdit}>
+                <button type="button" className="rgmx-ed-btn" onClick={exitComponentEdit}>
                   ← Back to Page
                 </button>
               </div>
             </div>
           )}
-          <div className={`rgm-ed-workspace ${previewMode ? 'is-preview' : ''} ${!leftVisible ? 'is-left-hidden' : ''} ${!rightVisible ? 'is-right-hidden' : ''}`}>
+          <div className={`rgmx-ed-workspace ${previewMode ? 'is-preview' : ''} ${!leftVisible ? 'is-left-hidden' : ''} ${!rightVisible ? 'is-right-hidden' : ''}`}>
             {!clientMode && (
-              <div className={`rgm-panel-slot rgm-panel-slot--left ${leftVisible ? 'is-open' : 'is-closed'}`} aria-hidden={!leftVisible}>
-                <aside className="rgm-ed-sidebar">
-                  <div className="rgm-ed-tabs" role="tablist">
+              <div className={`rgmx-panel-slot rgmx-panel-slot--left ${leftVisible ? 'is-open' : 'is-closed'}`} aria-hidden={!leftVisible}>
+                <aside className="rgmx-ed-sidebar">
+                  <div className="rgmx-ed-tabs" role="tablist">
                     <button type="button" role="tab" aria-selected={activeTab === 'structure'} className={activeTab === 'structure' ? 'active' : ''} onClick={() => setActiveTab('structure')} title="Structure">
                       <IconLayers size={12} />
                       <span>Structure</span>
@@ -581,7 +581,7 @@ export function BuilderLayout({
               />
             )}
             {!clientMode && (
-              <div className={`rgm-panel-slot rgm-panel-slot--right ${rightVisible ? 'is-open' : 'is-closed'}`} aria-hidden={!rightVisible}>
+              <div className={`rgmx-panel-slot rgmx-panel-slot--right ${rightVisible ? 'is-open' : 'is-closed'}`} aria-hidden={!rightVisible}>
                 <PanelErrorBoundary name="Inspector">
                   <Inspector client={client} schemas={schemas} onSyncFromServer={handleReload} onNotify={showToast} />
                 </PanelErrorBoundary>
@@ -591,7 +591,7 @@ export function BuilderLayout({
               <>
                 <button
                   type="button"
-                  className={`rgm-panel-edge rgm-panel-edge--left ${leftVisible ? 'is-open' : 'is-closed'}`}
+                  className={`rgmx-panel-edge rgmx-panel-edge--left ${leftVisible ? 'is-open' : 'is-closed'}`}
                   onClick={toggleLeftPanel}
                   title={leftVisible ? 'Hide left panel (Ctrl+\\)' : 'Show left panel (Ctrl+\\)'}
                   aria-label={leftVisible ? 'Hide left panel' : 'Show left panel'}
@@ -601,7 +601,7 @@ export function BuilderLayout({
                 </button>
                 <button
                   type="button"
-                  className={`rgm-panel-edge rgm-panel-edge--right ${rightVisible ? 'is-open' : 'is-closed'}`}
+                  className={`rgmx-panel-edge rgmx-panel-edge--right ${rightVisible ? 'is-open' : 'is-closed'}`}
                   onClick={toggleRightPanel}
                   title={rightVisible ? 'Hide right panel (Ctrl+Shift+\\)' : 'Show right panel (Ctrl+Shift+\\)'}
                   aria-label={rightVisible ? 'Hide right panel' : 'Show right panel'}
@@ -651,33 +651,33 @@ export function BuilderLayout({
         />
       )}
       {exitConfirmOpen && (
-        <div className="rgm-client-popover-backdrop" onClick={() => setExitConfirmOpen(false)} role="presentation">
+        <div className="rgmx-client-popover-backdrop" onClick={() => setExitConfirmOpen(false)} role="presentation">
           <div
-            className="rgm-client-popover"
+            className="rgmx-client-popover"
             role="alertdialog"
             aria-modal="true"
-            aria-labelledby="rgm-exit-title"
+            aria-labelledby="rgmx-exit-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rgm-client-popover__head">
-              <strong id="rgm-exit-title">{getCopy('unsavedTitle', clientMode)}</strong>
-              <button type="button" className="rgm-client-close" onClick={() => setExitConfirmOpen(false)} aria-label="Close">
+            <div className="rgmx-client-popover__head">
+              <strong id="rgmx-exit-title">{getCopy('unsavedTitle', clientMode)}</strong>
+              <button type="button" className="rgmx-client-close" onClick={() => setExitConfirmOpen(false)} aria-label="Close">
                 ×
               </button>
             </div>
-            <div className="rgm-client-popover__body">
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--rgm-ui-muted, #cbd5e1)' }}>
+            <div className="rgmx-client-popover__body">
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--rgmx-ui-muted, #cbd5e1)' }}>
                 {getCopy('unsavedBody', clientMode)}
               </p>
             </div>
-            <div className="rgm-client-popover__foot" style={{ gap: 8 }}>
-              <button type="button" className="rgm-ed-btn" onClick={() => setExitConfirmOpen(false)}>
+            <div className="rgmx-client-popover__foot" style={{ gap: 8 }}>
+              <button type="button" className="rgmx-ed-btn" onClick={() => setExitConfirmOpen(false)}>
                 Cancel
               </button>
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--danger" onClick={handleDiscardAndExit}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--danger" onClick={handleDiscardAndExit}>
                 Discard &amp; Leave
               </button>
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={() => void handleSaveAndExit()}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={() => void handleSaveAndExit()}>
                 Save &amp; Leave
               </button>
             </div>
@@ -686,7 +686,7 @@ export function BuilderLayout({
       )}
       <HoverTooltip />
       {toast && (
-        <div role="status" aria-live="polite" className={`rgm-ed-toast rgm-ed-toast--${toast.kind}`}>
+        <div role="status" aria-live="polite" className={`rgmx-ed-toast rgmx-ed-toast--${toast.kind}`}>
           {toast.text}
         </div>
       )}

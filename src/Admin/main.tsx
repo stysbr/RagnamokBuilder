@@ -4,7 +4,7 @@ import { AdminApp } from './AdminApp';
 import type { AdminBootData } from './types';
 import './admin.css';
 
-const rootEl = document.getElementById('ragnamok-admin-root');
+const rootEl = document.getElementById('ragnamox-admin-root');
 
 if (rootEl) {
   const raw = rootEl.getAttribute('data-boot');

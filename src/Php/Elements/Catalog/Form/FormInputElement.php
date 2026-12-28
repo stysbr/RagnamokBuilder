@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog\Form;
+namespace Ragnamox\Elements\Catalog\Form;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class FormInputElement extends AbstractElement
 {
@@ -41,15 +41,15 @@ final class FormInputElement extends AbstractElement
         $placeholder = isset($node->settings['placeholder']) && is_string($node->settings['placeholder']) ? $node->settings['placeholder'] : '';
         $defaultVal = isset($node->settings['default_value']) && is_scalar($node->settings['default_value']) ? (string) $node->settings['default_value'] : '';
         $required = !empty($node->settings['required']);
-        $inputId = 'rgm_f_' . esc_attr($node->id);
+        $inputId = 'rgmx_f_' . esc_attr($node->id);
 
         $labelHtml = $label !== ''
-            ? sprintf('<label class="rgm-field-label" for="%s">%s%s</label>', $inputId, esc_html($label), $required ? ' <span class="rgm-field-req">*</span>' : '')
+            ? sprintf('<label class="rgmx-field-label" for="%s">%s%s</label>', $inputId, esc_html($label), $required ? ' <span class="rgmx-field-req">*</span>' : '')
             : '';
 
         return sprintf(
-            '<div%s>%s<input class="rgm-field-control" id="%s" type="%s" name="%s" placeholder="%s" value="%s"%s></div>',
-            $this->renderRootAttrs($node, ['rgm-field']),
+            '<div%s>%s<input class="rgmx-field-control" id="%s" type="%s" name="%s" placeholder="%s" value="%s"%s></div>',
+            $this->renderRootAttrs($node, ['rgmx-field']),
             $labelHtml,
             $inputId,
             esc_attr($type),

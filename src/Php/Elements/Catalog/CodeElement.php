@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Elements\CodeSignatureGuard;
-use Ragnamok\Styling\CssRuleBuilder;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Elements\CodeSignatureGuard;
+use Ragnamox\Styling\CssRuleBuilder;
 
 final class CodeElement extends AbstractElement
 {
@@ -45,7 +45,7 @@ final class CodeElement extends AbstractElement
         $output = '';
         if ($css !== '') {
             $safeCss = CssRuleBuilder::stripStyleCloseTags($css);
-            $output .= '<style data-rgm-css="' . esc_attr($node->id) . '">' . $safeCss . '</style>';
+            $output .= '<style data-rgmx-css="' . esc_attr($node->id) . '">' . $safeCss . '</style>';
         }
         $output .= $html;
 
@@ -60,10 +60,10 @@ final class CodeElement extends AbstractElement
                 $prevJs = $safeJs;
                 $safeJs = preg_replace('#<\s*/\s*script\b[^>]*>?#i', '<\\/script>', $safeJs) ?? '';
             }
-            $output .= '<script data-rgm-js="' . esc_attr($node->id) . '">' . $safeJs . '</script>';
+            $output .= '<script data-rgmx-js="' . esc_attr($node->id) . '">' . $safeJs . '</script>';
         }
 
-        $attrs = $this->renderRootAttrs($node, ['rgm-code']);
+        $attrs = $this->renderRootAttrs($node, ['rgmx-code']);
         return sprintf('<div%s>%s</div>', $attrs, $output);
     }
 

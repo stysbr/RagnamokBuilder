@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class SlotElement extends AbstractElement
 {
@@ -25,6 +25,6 @@ final class SlotElement extends AbstractElement
             ? $node->settings['_slotHtml']
             : $childrenHtml;
 
-        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-slot']), $slotHtml);
+        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-slot']), $slotHtml);
     }
 }

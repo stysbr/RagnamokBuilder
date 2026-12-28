@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Exporter;
+namespace Ragnamox\Exporter;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Styling\BreakpointRegistry;
-use Ragnamok\Styling\ColorPaletteRepository;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\CustomFontStore;
-use Ragnamok\Styling\GlobalClassRepository;
-use Ragnamok\Styling\ThemeStyleEngine;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Styling\BreakpointRegistry;
+use Ragnamox\Styling\ColorPaletteRepository;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\CustomFontStore;
+use Ragnamox\Styling\GlobalClassRepository;
+use Ragnamox\Styling\ThemeStyleEngine;
+use Ragnamox\Templates\TemplatePostType;
 
 final class PackageExporter
 {
@@ -34,7 +34,7 @@ final class PackageExporter
     }
 
     /**
-     * Export full Ragnamok site design system, components, and selected pages as a portable JSON package.
+     * Export full Ragnamox site design system, components, and selected pages as a portable JSON package.
      *
      * @param list<int> $pageIds
      * @return array<string, mixed>
@@ -52,7 +52,7 @@ final class PackageExporter
                 'no_found_rows' => true,
                 'update_post_term_cache' => false,
                 'fields' => 'ids',
-                'meta_key' => '_ragnamok_page_content',
+                'meta_key' => '_ragnamox_page_content',
             ]);
             $pageIds = array_map('intval', is_array($found) ? $found : []);
         }
@@ -80,7 +80,7 @@ final class PackageExporter
         }
 
         return [
-            'format' => 'ragnamok-package',
+            'format' => 'ragnamox-package',
             'schema_version' => 1,
             'exported_at' => gmdate('c'),
             'styles' => [

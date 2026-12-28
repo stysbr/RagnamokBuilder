@@ -53,7 +53,7 @@ function ComponentInstanceView({
     const nextVisited = new Set(visited);
     nextVisited.add(raw.id);
     const resolved = resolvePropValueInSettings(raw.settings, propValues, defaults);
-    const cls = [`rgm-el-${raw.name}`, typeof resolved._cssClasses === 'string' ? resolved._cssClasses : ''].filter(Boolean).join(' ');
+    const cls = [`rgmx-el-${raw.name}`, typeof resolved._cssClasses === 'string' ? resolved._cssClasses : ''].filter(Boolean).join(' ');
     const elId = typeof resolved._cssId === 'string' && resolved._cssId.trim() !== ''
       ? resolved._cssId.trim()
       : `${raw.id}-${instanceId}`;
@@ -61,7 +61,7 @@ function ComponentInstanceView({
 
     if (raw.name === 'slot') {
       return (
-        <div key={raw.id} id={elId} data-rgm-id={raw.id} className={cls} style={{ pointerEvents: 'auto' }}>
+        <div key={raw.id} id={elId} data-rgmx-id={raw.id} className={cls} style={{ pointerEvents: 'auto' }}>
           {slotChildren ?? (raw.children.length > 0 ? raw.children.map((cid) => {
             const child = byId.get(cid);
             return child ? renderSub(child, nextVisited) : null;
@@ -71,7 +71,7 @@ function ComponentInstanceView({
     }
 
     return (
-      <div key={raw.id} id={elId} data-rgm-id={raw.id} className={cls} style={{ pointerEvents: 'none' }}>
+      <div key={raw.id} id={elId} data-rgmx-id={raw.id} className={cls} style={{ pointerEvents: 'none' }}>
         {raw.name === 'component' ? (
           <ComponentInstanceView
             instanceId={`${instanceId}-${raw.id}`}
@@ -156,7 +156,7 @@ export function PreviewNode({
 
   const onDragStart = (e: DragEvent) => {
     e.stopPropagation();
-    e.dataTransfer.setData('application/x-rgm-node', node.id);
+    e.dataTransfer.setData('application/x-rgmx-node', node.id);
     e.dataTransfer.effectAllowed = 'move';
   };
 
@@ -174,13 +174,13 @@ export function PreviewNode({
     const pos = computeDropPosition(e.clientY, rect.top, rect.height, isNestable);
     setDropPos(null);
 
-    const movedId = e.dataTransfer.getData('application/x-rgm-node');
+    const movedId = e.dataTransfer.getData('application/x-rgmx-node');
     if (movedId) {
       moveElementTo(movedId, node.id, pos);
       return;
     }
 
-    const newType = e.dataTransfer.getData('application/x-rgm-new-element');
+    const newType = e.dataTransfer.getData('application/x-rgmx-new-element');
     if (newType) {
       const parentId = pos === 'inside' ? node.id : node.parent;
       const rootId = insertDefaultElementTree(newType, newType, parentId, addElement);
@@ -209,12 +209,12 @@ export function PreviewNode({
   };
 
   const className = [
-    `rgm-el-${node.name}`,
+    `rgmx-el-${node.name}`,
     typeof node.settings._cssClasses === 'string' ? node.settings._cssClasses : '',
-    isSelected ? 'rgm-ed-selected' : '',
-    clientEditable ? 'rgm-client-editable' : '',
-    isGrid ? 'rgm-ed-grid-overlay' : '',
-    dropPos ? `rgm-ed-drop-${dropPos}` : '',
+    isSelected ? 'rgmx-ed-selected' : '',
+    clientEditable ? 'rgmx-client-editable' : '',
+    isGrid ? 'rgmx-ed-grid-overlay' : '',
+    dropPos ? `rgmx-ed-drop-${dropPos}` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -222,7 +222,7 @@ export function PreviewNode({
   return (
     <div
       id={typeof node.settings._cssId === 'string' && node.settings._cssId.trim() !== '' ? node.settings._cssId.trim() : node.id}
-      data-rgm-id={node.id}
+      data-rgmx-id={node.id}
       title={clientEditable ? getClientEditHint(node) : undefined}
       draggable={!clientMode && !editingText}
       onDragStart={clientMode ? undefined : onDragStart}
@@ -246,11 +246,11 @@ export function PreviewNode({
       }}
     >
       {isSelected && (
-        <span className="rgm-ed-floating-id">
+        <span className="rgmx-ed-floating-id">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><DragHandleDots2Icon width={11} height={11} aria-hidden /> #{node.id} · {node.name}</span>
           <button
             type="button"
-            className="rgm-ed-floating-del"
+            className="rgmx-ed-floating-del"
             title={`Delete ${node.label || node.name}`}
             aria-label={`Delete ${node.label || node.name}`}
             onClick={(e) => {
@@ -318,7 +318,7 @@ export function PreviewNode({
             setFocusOverlayId(targetId);
           },
           onAddStarter: (targetId) => {
-            const uid = () => `rgm_${Math.random().toString(16).slice(2, 8)}`;
+            const uid = () => `rgmx_${Math.random().toString(16).slice(2, 8)}`;
             if (node.name === 'offcanvas') {
               addElement({ id: uid(), name: 'heading', parent: targetId, children: [], label: 'Heading', settings: { tag: 'h3', text: 'Menu' } }, targetId);
               addElement({ id: uid(), name: 'nav-menu', parent: targetId, children: [], label: 'Nav Menu', settings: { direction: 'column' } }, targetId);

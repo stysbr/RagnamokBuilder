@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -48,12 +48,12 @@ final class VariableRenamePropagator
         $themes = $this->replaceRecursive($themes, $oldVar, $newVar, $count);
         $this->themeStyles->save($themes);
 
-        $components = get_option('ragnamok_components', []);
+        $components = get_option('ragnamox_components', []);
         if (is_array($components) && $components !== []) {
             $compBefore = $count;
             $updatedComponents = $this->replaceRecursive($components, $oldVar, $newVar, $count);
             if ($count > $compBefore) {
-                update_option('ragnamok_components', $updatedComponents);
+                update_option('ragnamox_components', $updatedComponents);
             }
         }
 
@@ -62,20 +62,20 @@ final class VariableRenamePropagator
             'post_status' => ['publish', 'draft', 'private', 'pending'],
             'posts_per_page' => -1,
             'fields' => 'ids',
-            'meta_key' => '_ragnamok_page_content',
+            'meta_key' => '_ragnamox_page_content',
         ]);
         foreach ($postIds as $pid) {
-            $raw = get_post_meta((int) $pid, '_ragnamok_page_content', true);
+            $raw = get_post_meta((int) $pid, '_ragnamox_page_content', true);
             if (!is_string($raw) || !str_contains($raw, $oldVar)) {
                 continue;
             }
             $replaced = $this->replaceVarRef($raw, $oldVar, $newVar, $count);
             if ($replaced !== $raw) {
-                update_post_meta((int) $pid, '_ragnamok_page_content', wp_slash($replaced));
+                update_post_meta((int) $pid, '_ragnamox_page_content', wp_slash($replaced));
             }
         }
 
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
 
         return ['renamed' => true, 'old' => $oldVar, 'new' => $newVar, 'replacements' => $count];
     }

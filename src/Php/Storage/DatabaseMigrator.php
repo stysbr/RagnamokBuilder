@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Storage;
+namespace Ragnamox\Storage;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Forms\SubmissionTableSchema;
-use Ragnamok\QueryFilters\FilterIndexSchema;
+use Ragnamox\Forms\SubmissionTableSchema;
+use Ragnamox\QueryFilters\FilterIndexSchema;
 
 final class DatabaseMigrator
 {
-    public const DB_VERSION_OPTION = 'ragnamok_db_version';
+    public const DB_VERSION_OPTION = 'ragnamox_db_version';
     public const CURRENT_VERSION = '1.0.0';
 
     public function register(): void

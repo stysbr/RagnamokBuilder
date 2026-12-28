@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Core\SystemInfoService;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Core\SystemInfoService;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -51,7 +51,7 @@ final class SettingsController extends BaseController
     public function updateSettings(WP_REST_Request $request): WP_REST_Response
     {
         $this->settingsRepository->update($this->jsonBody($request));
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
 
         return $this->ok([
             'saved' => true,

@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Storage\SaveCoordinator;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -85,7 +85,7 @@ final class ComponentsController extends BaseController
         ];
 
         $result = $this->components->upsert($component);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok($result);
     }
 
@@ -97,7 +97,7 @@ final class ComponentsController extends BaseController
         $id = sanitize_key((string) $request->get_param('id'));
         $deleted = $id !== '' && $this->components->delete($id);
         if ($deleted) {
-            do_action('ragnamok_global_styles_updated');
+            do_action('ragnamox_global_styles_updated');
         }
         return $this->ok(['deleted' => $deleted, 'id' => $id]);
     }

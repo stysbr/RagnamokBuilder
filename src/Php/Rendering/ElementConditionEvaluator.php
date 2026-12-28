@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rendering;
+namespace Ragnamox\Rendering;
 
 
 if (!defined('ABSPATH')) {

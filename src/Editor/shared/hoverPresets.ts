@@ -96,7 +96,7 @@ export function buildForcedStateCss(
   isBaseBp: boolean,
 ): string {
   if (!forcedPseudo) return '';
-  const selector = `[data-rgm-id="${element.id}"]`;
+  const selector = `[data-rgmx-id="${element.id}"]`;
   const parts: string[] = [];
 
   const extractStateSettings = (settings: Record<string, unknown>): Record<string, unknown> | null => {

@@ -3,7 +3,7 @@ export interface ApiClientConfig {
   nonce: string;
 }
 
-export class RagnamokApiClient {
+export class RagnamoxApiClient {
   private readonly restUrl: string;
   private readonly nonce: string;
 

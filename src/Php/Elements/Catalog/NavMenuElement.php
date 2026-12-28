@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class NavMenuElement extends AbstractElement
 {
@@ -34,7 +34,7 @@ final class NavMenuElement extends AbstractElement
             $args = [
                 'echo' => false,
                 'container' => false,
-                'menu_class' => 'rgm-nav-menu__list rgm-nav-menu--' . $dir,
+                'menu_class' => 'rgmx-nav-menu__list rgmx-nav-menu--' . $dir,
                 'fallback_cb' => false,
             ];
             if ($menu !== '') {
@@ -46,6 +46,6 @@ final class NavMenuElement extends AbstractElement
             $menuHtml = is_string($rendered) ? $rendered : '';
         }
 
-        return sprintf('<nav%s aria-label="Menu">%s</nav>', $this->renderRootAttrs($node, ['rgm-nav-menu']), $menuHtml);
+        return sprintf('<nav%s aria-label="Menu">%s</nav>', $this->renderRootAttrs($node, ['rgmx-nav-menu']), $menuHtml);
     }
 }

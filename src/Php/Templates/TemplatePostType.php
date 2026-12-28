@@ -1,20 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Templates;
+namespace Ragnamox\Templates;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Builder\BuilderBootstrap;
+use Ragnamox\Builder\BuilderBootstrap;
 
 final class TemplatePostType
 {
-    public const POST_TYPE = 'ragnamok_template';
-    public const META_TYPE = '_ragnamok_template_type';
-    public const META_CONDITIONS = '_ragnamok_template_conditions';
+    public const POST_TYPE = 'ragnamox_template';
+    public const META_TYPE = '_ragnamox_template_type';
+    public const META_CONDITIONS = '_ragnamox_template_conditions';
 
     public function register(): void
     {
@@ -27,14 +27,14 @@ final class TemplatePostType
     {
         register_post_type(self::POST_TYPE, [
             'labels' => [
-                'name' => __('Templates', 'ragnamok'),
-                'singular_name' => __('Template', 'ragnamok'),
-                'add_new_item' => __('Add New Template', 'ragnamok'),
-                'edit_item' => __('Edit Template', 'ragnamok'),
+                'name' => __('Templates', 'ragnamox'),
+                'singular_name' => __('Template', 'ragnamox'),
+                'add_new_item' => __('Add New Template', 'ragnamox'),
+                'edit_item' => __('Edit Template', 'ragnamox'),
             ],
             'public' => false,
             'show_ui' => true,
-            'show_in_menu' => 'ragnamok-builder',
+            'show_in_menu' => 'ragnamox-builder',
             'supports' => ['title', 'revisions'],
             'capability_type' => 'post',
             'map_meta_cap' => true,
@@ -52,9 +52,9 @@ final class TemplatePostType
         foreach ($columns as $key => $label) {
             $new[$key] = $label;
             if ($key === 'title') {
-                $new['rgm_tpl_type'] = __('Type', 'ragnamok');
-                $new['rgm_tpl_conditions'] = __('Conditions / Trigger', 'ragnamok');
-                $new['rgm_tpl_builder'] = __('Builder', 'ragnamok');
+                $new['rgmx_tpl_type'] = __('Type', 'ragnamox');
+                $new['rgmx_tpl_conditions'] = __('Conditions / Trigger', 'ragnamox');
+                $new['rgmx_tpl_builder'] = __('Builder', 'ragnamox');
             }
         }
         return $new;
@@ -62,14 +62,14 @@ final class TemplatePostType
 
     public function renderColumn(string $column, int $postId): void
     {
-        if ($column === 'rgm_tpl_type') {
+        if ($column === 'rgmx_tpl_type') {
             $type = (string) get_post_meta($postId, self::META_TYPE, true);
             $label = $type !== '' ? ucfirst($type) : 'Section';
             echo '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#e4e4e7;color:#18181b;font-weight:600;font-size:11px;">' . esc_html($label) . '</span>';
             return;
         }
 
-        if ($column === 'rgm_tpl_conditions') {
+        if ($column === 'rgmx_tpl_conditions') {
             $raw = get_post_meta($postId, self::META_CONDITIONS, true);
             $decoded = is_string($raw) ? json_decode($raw, true) : (is_array($raw) ? $raw : []);
             if (!is_array($decoded) || $decoded === []) {
@@ -98,12 +98,12 @@ final class TemplatePostType
             return;
         }
 
-        if ($column === 'rgm_tpl_builder') {
+        if ($column === 'rgmx_tpl_builder') {
             $url = add_query_arg(
                 [BuilderBootstrap::QUERY_VAR => 'run', 'post_id' => $postId],
                 home_url('/')
             );
-            echo '<a class="button button-small" href="' . esc_url($url) . '">' . esc_html__('Edit with Ragnamok', 'ragnamok') . '</a>';
+            echo '<a class="button button-small" href="' . esc_url($url) . '">' . esc_html__('Edit with Ragnamox', 'ragnamox') . '</a>';
         }
     }
 }

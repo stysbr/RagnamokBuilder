@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Rendering\PageRenderer;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Rendering\PageRenderer;
 
 final class TemplateElement extends AbstractElement
 {
@@ -36,7 +36,7 @@ final class TemplateElement extends AbstractElement
         self::$renderingStack[$templateId] = true;
         try {
             $html = ThemeKernel::boot()->container()->get(PageRenderer::class)->renderPost($templateId);
-            return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-template']), $html);
+            return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-template']), $html);
         } finally {
             unset(self::$renderingStack[$templateId]);
         }

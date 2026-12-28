@@ -50,26 +50,26 @@ export function ClientContentDrawer({
     : items;
 
   return (
-    <aside className="rgm-client-drawer" aria-label="Content List">
-      <div className="rgm-client-drawer__head">
+    <aside className="rgmx-client-drawer" aria-label="Content List">
+      <div className="rgmx-client-drawer__head">
         <div>
           <strong>Content List</strong>
           <small>{filtered.length} item</small>
         </div>
-        <button type="button" className="rgm-client-close" onClick={onClose} aria-label="Close">
+        <button type="button" className="rgmx-client-close" onClick={onClose} aria-label="Close">
           ×
         </button>
       </div>
-      <div className="rgm-client-drawer__search">
+      <div className="rgmx-client-drawer__search">
         <SearchInput
           value={query}
           onValueChange={setQuery}
           placeholder="Search text or images..."
         />
       </div>
-      <div className="rgm-client-drawer__list">
+      <div className="rgmx-client-drawer__list">
         {filtered.length === 0 ? (
-          <p className="rgm-client-empty">No matching content found.</p>
+          <p className="rgmx-client-empty">No matching content found.</p>
         ) : (
           filtered.map((id) => {
             const node = elementsById[id];
@@ -78,11 +78,11 @@ export function ClientContentDrawer({
               <button
                 key={id}
                 type="button"
-                className="rgm-client-drawer__item"
+                className="rgmx-client-drawer__item"
                 onClick={() => onPickNode(id)}
               >
-                <span className="rgm-client-type-tag">{getClientFriendlyType(node)}</span>
-                <span className="rgm-client-item-text">{getClientContentPreview(node)}</span>
+                <span className="rgmx-client-type-tag">{getClientFriendlyType(node)}</span>
+                <span className="rgmx-client-item-text">{getClientContentPreview(node)}</span>
               </button>
             );
           })

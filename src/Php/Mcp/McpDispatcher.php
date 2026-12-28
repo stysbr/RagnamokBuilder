@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp;
+namespace Ragnamox\Mcp;
 
 
 if (!defined('ABSPATH')) {
@@ -39,8 +39,8 @@ final class McpDispatcher
                 'protocolVersion' => self::PROTOCOL_VERSION,
                 'capabilities' => ['tools' => (object) []],
                 'serverInfo' => [
-                    'name' => 'ragnamok-builder',
-                    'version' => defined('RAGNAMOK_VERSION') ? RAGNAMOK_VERSION : '0.1.0',
+                    'name' => 'ragnamox-builder',
+                    'version' => defined('RAGNAMOX_VERSION') ? RAGNAMOX_VERSION : '0.1.0',
                 ],
             ]),
             'ping' => $this->result($id, (object) []),
@@ -67,7 +67,7 @@ final class McpDispatcher
             $output = $this->toolRegistry->call($name, $arguments);
         } catch (\Throwable $e) {
             if (defined('WP_DEBUG') && WP_DEBUG) {
-                error_log(sprintf('[Ragnamok MCP] Tool "%s" failed: %s', $name, $e->getMessage()));
+                error_log(sprintf('[Ragnamox MCP] Tool "%s" failed: %s', $name, $e->getMessage()));
             }
             return $this->error($id, -32603, sprintf('Tool "%s" failed due to an internal error.', $name));
         }

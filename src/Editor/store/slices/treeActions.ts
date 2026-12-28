@@ -97,7 +97,7 @@ export function createTreeActions(set: StoreSet, get: StoreGet) {
         pushHistory(state, true);
         const cloneSubtree = (nodeId: string, newParent: string): string => {
           const orig = state.elementsById[nodeId]!;
-          const newId = `rgm_${Math.random().toString(16).slice(2, 8)}`;
+          const newId = `rgmx_${Math.random().toString(16).slice(2, 8)}`;
           const newSettings = JSON.parse(JSON.stringify(orig.settings)) as Record<string, unknown>;
           delete newSettings._cssId;
           const childIds = orig.children.map((cid) => cloneSubtree(cid, newId));
@@ -126,7 +126,7 @@ export function createTreeActions(set: StoreSet, get: StoreGet) {
         const target = state.elementsById[id];
         if (!target) return;
         pushHistory(state, true);
-        const wrapId = `rgm_${Math.random().toString(16).slice(2, 8)}`;
+        const wrapId = `rgmx_${Math.random().toString(16).slice(2, 8)}`;
         const parentId = target.parent !== '0' && state.elementsById[target.parent] ? target.parent : '0';
         state.elementsById[wrapId] = {
           id: wrapId,

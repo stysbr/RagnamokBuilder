@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp\Tools;
+namespace Ragnamox\Mcp\Tools;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Abilities\StyleAbilities;
-use Ragnamok\Styling\ColorPaletteRepository;
+use Ragnamox\Abilities\StyleAbilities;
+use Ragnamox\Styling\ColorPaletteRepository;
 
 final class StyleTools
 {
@@ -74,12 +74,12 @@ final class StyleTools
                 'handler' => function (array $a): mixed {
                     $palettes = isset($a['palettes']) && is_array($a['palettes']) ? array_values($a['palettes']) : [];
                     $saved = $this->palettes->save($palettes);
-                    do_action('ragnamok_global_styles_updated');
+                    do_action('ragnamox_global_styles_updated');
                     return ['saved' => $saved, 'palettes' => $this->palettes->getAll()];
                 },
             ],
             'compile_preview_css' => [
-                'description' => 'Compile full CSS (@layer ragnamok) for a given element array.',
+                'description' => 'Compile full CSS (@layer ragnamox) for a given element array.',
                 'inputSchema' => ['type' => 'object', 'properties' => ['elements' => ['type' => 'array', 'items' => ['type' => 'object']]]],
                 'handler' => fn(array $a): mixed => ['css' => $this->styleAbilities->compilePreviewCss(
                     isset($a['elements']) && is_array($a['elements']) ? array_values($a['elements']) : [],

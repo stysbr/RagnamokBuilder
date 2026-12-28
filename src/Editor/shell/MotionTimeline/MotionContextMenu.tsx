@@ -82,12 +82,12 @@ export function MotionContextMenu({
 
   return (
     <div
-      className="rgm-ctx-menu"
+      className="rgmx-ctx-menu"
       style={{ top, left }}
       onClick={(e) => e.stopPropagation()}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div className="rgm-ctx-menu__head">
+      <div className="rgmx-ctx-menu__head">
         <span>{targetLabel}</span>
         <code>{tween.method} · {tween.duration}s</code>
       </div>
@@ -99,7 +99,7 @@ export function MotionContextMenu({
         <span>Select Element on Canvas</span><small>#{tween.targetId}</small>
       </button>
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" onClick={() => act(onDuplicate)}>
         <span>Duplicate Step</span><small><CopyIcon width={11} height={11} aria-hidden /></small>
       </button>
@@ -110,7 +110,7 @@ export function MotionContextMenu({
         <span>Move Down</span><small>↓</small>
       </button>
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" onClick={() => act(onCopySettings)}>
         <span>Copy Step Settings</span><small>ease/vars</small>
       </button>
@@ -127,7 +127,7 @@ export function MotionContextMenu({
         <span>Reset to Factory Default</span><small>default</small>
       </button>
 
-      <div className="rgm-ctx-menu__sep" />
+      <div className="rgmx-ctx-menu__sep" />
       <button type="button" className="is-danger" onClick={() => act(onDelete)}>
         <span>× Delete Step</span><small>del</small>
       </button>

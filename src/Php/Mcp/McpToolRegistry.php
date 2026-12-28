@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp;
+namespace Ragnamox\Mcp;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Mcp\Tools\PageTools;
-use Ragnamok\Mcp\Tools\StyleTools;
-use Ragnamok\Mcp\Tools\WorkflowTools;
+use Ragnamox\Mcp\Tools\PageTools;
+use Ragnamox\Mcp\Tools\StyleTools;
+use Ragnamox\Mcp\Tools\WorkflowTools;
 
 final class McpToolRegistry
 {

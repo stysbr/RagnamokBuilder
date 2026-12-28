@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { PageSeoSettings } from '@shared/pageSettings';
 import { useEditorStore } from '../store/useEditorStore';
 import { DynamicDataPicker } from '../controls/DynamicDataPicker';
 
 interface PageSettingsModalProps {
   open: boolean;
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onClose: () => void;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
 }
@@ -118,14 +118,14 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
   const previewDesc = pageSettings.og_description || pageSettings.meta_description || 'Page summary shown on search results and social media previews.';
 
   return (
-    <div className="rgm-modal-backdrop" onClick={onClose}>
-      <div className="rgm-modal-panel" style={{ maxWidth: 620 }} onClick={(e) => e.stopPropagation()}>
-        <div className="rgm-modal-head">
+    <div className="rgmx-modal-backdrop" onClick={onClose}>
+      <div className="rgmx-modal-panel" style={{ maxWidth: 620 }} onClick={(e) => e.stopPropagation()}>
+        <div className="rgmx-modal-head">
           <strong>Page SEO &amp; Optimization — #{pageId}</strong>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>Close</button>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>Close</button>
         </div>
 
-        <div className="rgm-ed-row" style={{ gap: 6, marginBottom: 12 }}>
+        <div className="rgmx-ed-row" style={{ gap: 6, marginBottom: 12 }}>
           {([
             ['seo', 'SEO'],
             ['social', 'Social / OG'],
@@ -135,7 +135,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
             <button
               key={id}
               type="button"
-              className={`rgm-ed-btn ${tab === id ? 'rgm-ed-btn--active' : ''}`}
+              className={`rgmx-ed-btn ${tab === id ? 'rgmx-ed-btn--active' : ''}`}
               onClick={() => setTab(id)}
             >
               {label}
@@ -145,7 +145,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
 
         {tab === 'seo' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Document Title ({pageSettings.document_title.length}/60)</span>
               <div style={{ display: 'flex', gap: 5 }}>
                 <input
@@ -158,7 +158,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
               </div>
             </div>
 
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Meta Description ({pageSettings.meta_description.length}/160)</span>
               <textarea
                 rows={3}
@@ -171,7 +171,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
               </div>
             </div>
 
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Meta Keywords</span>
               <input
                 value={pageSettings.meta_keywords}
@@ -180,17 +180,17 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
               />
             </div>
 
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Canonical URL (optional override)</span>
               <input
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={pageSettings.canonical_url}
                 placeholder="https://example.com/canonical-page/"
                 onChange={(e) => patch({ canonical_url: e.target.value })}
               />
             </div>
 
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Meta Robots Directives</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {ROBOTS_OPTIONS.map((opt) => (
@@ -211,7 +211,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
 
         {tab === 'social' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Open Graph Title</span>
               <input
                 value={pageSettings.og_title}
@@ -219,7 +219,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
                 onChange={(e) => patch({ og_title: e.target.value })}
               />
             </div>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Open Graph Description</span>
               <textarea
                 rows={2}
@@ -228,7 +228,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
                 onChange={(e) => patch({ og_description: e.target.value })}
               />
             </div>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Open Graph Image URL</span>
               <div style={{ display: 'flex', gap: 5 }}>
                 <input
@@ -238,12 +238,12 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
                   style={{ flex: 1 }}
                 />
                 {window.wp?.media && (
-                  <button type="button" className="rgm-ed-btn" onClick={pickOgMedia}>Media</button>
+                  <button type="button" className="rgmx-ed-btn" onClick={pickOgMedia}>Media</button>
                 )}
               </div>
             </div>
 
-            <div className="rgm-ed-section-box" style={{ margin: '4px 0 0', overflow: 'hidden', padding: 0 }}>
+            <div className="rgmx-ed-section-box" style={{ margin: '4px 0 0', overflow: 'hidden', padding: 0 }}>
               {pageSettings.og_image && (
                 <img src={pageSettings.og_image} alt="" style={{ width: '100%', maxHeight: 150, objectFit: 'cover', display: 'block' }} />
               )}
@@ -257,34 +257,34 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
 
         {tab === 'schema' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>
                 JSON-LD Schema{' '}
                 {jsonInvalid ? (
                   <code style={{ color: '#f87171' }}>Invalid JSON</code>
                 ) : pageSettings.schema_json_ld.trim() ? (
-                  <code style={{ color: 'var(--rgm-ui-accent-text)' }}>Valid JSON</code>
+                  <code style={{ color: 'var(--rgmx-ui-accent-text)' }}>Valid JSON</code>
                 ) : null}
               </span>
               <textarea
                 rows={7}
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={pageSettings.schema_json_ld}
                 placeholder={'{\n  "@context": "https://schema.org",\n  "@type": "WebPage",\n  "name": "Example"\n}'}
                 onChange={(e) => patch({ schema_json_ld: e.target.value })}
               />
             </div>
 
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Custom Head Code (this page only)</span>
               <textarea
                 rows={4}
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={pageSettings.page_head_code}
                 placeholder={canUnfilteredHtml ? '<!-- per-page meta/script -->' : 'Requires unfiltered_html permission'}
                 readOnly={!canUnfilteredHtml}
                 aria-readonly={!canUnfilteredHtml}
-                aria-describedby={!canUnfilteredHtml ? 'rgm-head-code-perm-note' : undefined}
+                aria-describedby={!canUnfilteredHtml ? 'rgmx-head-code-perm-note' : undefined}
                 style={!canUnfilteredHtml ? { opacity: 0.65, cursor: 'not-allowed' } : undefined}
                 onChange={(e) => {
                   if (!canUnfilteredHtml) return;
@@ -292,7 +292,7 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
                 }}
               />
               {!canUnfilteredHtml && (
-                <small id="rgm-head-code-perm-note" style={{ fontSize: 11, opacity: 0.85, color: '#fbbf24' }}>
+                <small id="rgmx-head-code-perm-note" style={{ fontSize: 11, opacity: 0.85, color: '#fbbf24' }}>
                   Read-only: your account lacks the <code>unfiltered_html</code> capability. Existing head code is preserved on save.
                 </small>
               )}
@@ -302,10 +302,10 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
 
         {tab === 'perf' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="rgm-ed-ctrl">
+            <div className="rgmx-ed-ctrl">
               <span>Body CSS Classes</span>
               <input
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={pageSettings.body_classes}
                 placeholder="landing-dark hero-flush"
                 onChange={(e) => patch({ body_classes: e.target.value })}
@@ -324,9 +324,9 @@ export function PageSettingsModal({ open, client, onClose, onNotify }: PageSetti
           </div>
         )}
 
-        <div className="rgm-ed-row" style={{ marginTop: 14, justifyContent: 'flex-end', gap: 8 }}>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>Close</button>
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" disabled={busy || jsonInvalid} onClick={() => void handleSave()}>
+        <div className="rgmx-ed-row" style={{ marginTop: 14, justifyContent: 'flex-end', gap: 8 }}>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>Close</button>
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" disabled={busy || jsonInvalid} onClick={() => void handleSave()}>
             {busy ? 'Saving...' : 'Save Page Settings'}
           </button>
         </div>

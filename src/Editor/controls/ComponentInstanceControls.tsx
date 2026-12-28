@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { ElementNode } from '@shared/element';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { useEditorStore } from '../store/useEditorStore';
 import { AccordionGroup } from './AccordionGroup';
 import { IconComponent } from '../shell/EditorIcons';
 
 interface ComponentInstanceControlsProps {
   node: ElementNode;
-  client?: RagnamokApiClient;
+  client?: RagnamoxApiClient;
   onUpdateSettings: (patch: Record<string, unknown>) => void;
   onNotify?: (kind: 'ok' | 'error', text: string) => void;
 }
@@ -61,7 +61,7 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
 
   return (
     <AccordionGroup title="Component Instance" hasActive={Boolean(master)} scope="id">
-      <div className="rgm-ed-ctrl">
+      <div className="rgmx-ed-ctrl">
         <span>Master Component</span>
         <select
           value={componentId}
@@ -75,10 +75,10 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
       </div>
 
       {master && (
-        <div className="rgm-ed-row" style={{ gap: 6 }}>
+        <div className="rgmx-ed-row" style={{ gap: 6 }}>
           <button
             type="button"
-            className="rgm-ed-btn rgm-ed-btn--primary"
+            className="rgmx-ed-btn rgmx-ed-btn--primary"
             style={{ flex: 1 }}
             onClick={() => enterComponentEdit(master.id)}
             title="Edit master component (changes sync to all instances)"
@@ -88,7 +88,7 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
           </button>
           <button
             type="button"
-            className="rgm-ed-btn"
+            className="rgmx-ed-btn"
             onClick={() => unlinkComponentInstance(node.id)}
             title="Detach component back into normal editable elements"
           >
@@ -98,14 +98,14 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 4 }}>
-        <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--rgm-ui-muted)' }}>
+        <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--rgmx-ui-muted)' }}>
           Instance Props (<code>{'{{prop:key}}'}</code>)
         </span>
         {allKeys.map((k) => {
           const defVal = defaultByKey.get(k) ?? '';
           return (
-            <label key={k} className="rgm-ed-ctrl">
-              <code style={{ color: 'var(--rgm-ui-accent-text)', fontSize: 10 }}>{k}</code>
+            <label key={k} className="rgmx-ed-ctrl">
+              <code style={{ color: 'var(--rgmx-ui-accent-text)', fontSize: 10 }}>{k}</code>
               <input
                 value={typeof propValues[k] === 'string' ? propValues[k] : ''}
                 placeholder={defVal || `Value for {{prop:${k}}}`}
@@ -114,9 +114,9 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
             </label>
           );
         })}
-        <div className="rgm-ed-row">
+        <div className="rgmx-ed-row">
           <input
-            className="rgm-ed-mono"
+            className="rgmx-ed-mono"
             value={newPropKey}
             onChange={(e) => setNewPropKey(e.target.value)}
             onKeyDown={(e) => {
@@ -127,7 +127,7 @@ export function ComponentInstanceControls({ node, client, onUpdateSettings, onNo
             }}
             placeholder="New prop key (e.g. title)"
           />
-          <button type="button" className="rgm-ed-btn" onClick={() => void addPropKey()}>+ Prop</button>
+          <button type="button" className="rgmx-ed-btn" onClick={() => void addPropKey()}>+ Prop</button>
         </div>
       </div>
     </AccordionGroup>

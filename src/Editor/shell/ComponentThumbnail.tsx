@@ -17,7 +17,7 @@ const THUMB_BASE_CSS = `
     font-family: Inter, system-ui, -apple-system, sans-serif;
     overflow: hidden;
   }
-  .rgm-cmp-thumb-root { width: 100%; }
+  .rgmx-cmp-thumb-root { width: 100%; }
 `;
 
 function renderThumbNode(id: string, byId: Record<string, ElementNode>, visited: Set<string> = new Set()) {
@@ -27,12 +27,12 @@ function renderThumbNode(id: string, byId: Record<string, ElementNode>, visited:
   const nextVisited = new Set(visited);
   nextVisited.add(id);
   const cls = [
-    `rgm-el-${node.name}`,
+    `rgmx-el-${node.name}`,
     typeof node.settings._cssClasses === 'string' ? node.settings._cssClasses : '',
   ].filter(Boolean).join(' ');
 
   return (
-    <div key={node.id} data-rgm-id={node.id} className={cls}>
+    <div key={node.id} data-rgmx-id={node.id} className={cls}>
       {node.name === 'custom-html' || node.name === 'code' ? (
         <div dangerouslySetInnerHTML={{ __html: sanitizeEditorHtml(typeof node.settings.html === 'string' ? node.settings.html : '') }} />
       ) : node.children.length > 0 ? (
@@ -84,13 +84,13 @@ export function ComponentThumbnail({ component }: { component: ReusableComponent
   }, []);
 
   return (
-    <div className="rgm-cmp-thumb" aria-hidden="true">
+    <div className="rgmx-cmp-thumb" aria-hidden="true">
       <iframe
         ref={iframeRef}
         title={`Preview ${component.name}`}
         sandbox="allow-same-origin"
         srcDoc="<!doctype html><html><head><meta charset='utf-8'></head><body></body></html>"
-        className="rgm-cmp-thumb__frame"
+        className="rgmx-cmp-thumb__frame"
         tabIndex={-1}
       />
       {iframeHead && createPortal(
@@ -101,7 +101,7 @@ export function ComponentThumbnail({ component }: { component: ReusableComponent
         iframeHead,
       )}
       {iframeBody && createPortal(
-        <div className="rgm-cmp-thumb-root">
+        <div className="rgmx-cmp-thumb-root">
           {rootIds.map((id) => renderThumbNode(id, byId))}
         </div>,
         iframeBody,

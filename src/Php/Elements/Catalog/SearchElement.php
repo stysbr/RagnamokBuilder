@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class SearchElement extends AbstractElement
 {
@@ -31,8 +31,8 @@ final class SearchElement extends AbstractElement
         $value = function_exists('get_search_query') ? get_search_query() : '';
 
         return sprintf(
-            '<form%s role="search" method="get" action="%s"><input type="search" class="rgm-search__input" name="s" value="%s" placeholder="%s" aria-label="Search"><button type="submit" class="rgm-search__btn">%s</button></form>',
-            $this->renderRootAttrs($node, ['rgm-search']),
+            '<form%s role="search" method="get" action="%s"><input type="search" class="rgmx-search__input" name="s" value="%s" placeholder="%s" aria-label="Search"><button type="submit" class="rgmx-search__btn">%s</button></form>',
+            $this->renderRootAttrs($node, ['rgmx-search']),
             esc_url(home_url('/')),
             esc_attr($value),
             esc_attr($placeholder),

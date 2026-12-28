@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class ToggleElement extends AbstractElement
 {
@@ -27,6 +27,6 @@ final class ToggleElement extends AbstractElement
     {
         $rawText = isset($node->settings['text']) && is_string($node->settings['text']) ? trim($node->settings['text']) : '';
         $inner = $childrenHtml !== '' ? $childrenHtml : esc_html($rawText !== '' ? $rawText : 'Toggle');
-        return sprintf('<button%s type="button" data-rgm-toggle="true" aria-expanded="false">%s</button>', $this->renderRootAttrs($node, ['rgm-toggle']), $inner);
+        return sprintf('<button%s type="button" data-rgmx-toggle="true" aria-expanded="false">%s</button>', $this->renderRootAttrs($node, ['rgmx-toggle']), $inner);
     }
 }

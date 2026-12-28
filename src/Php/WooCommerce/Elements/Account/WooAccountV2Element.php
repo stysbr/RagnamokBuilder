@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\WooCommerce\Elements\Account;
+namespace Ragnamox\WooCommerce\Elements\Account;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\WooCommerce\Elements\AbstractWooElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\WooCommerce\Elements\AbstractWooElement;
 
 final class WooAccountV2Element extends AbstractWooElement
 {
@@ -19,6 +19,6 @@ final class WooAccountV2Element extends AbstractWooElement
     public function render(ElementNode $node, string $childrenHtml = ''): string
     {
         $html = $childrenHtml !== '' ? $childrenHtml : do_shortcode('[woocommerce_my_account]');
-        return $this->wrapWoo($node, $html, 'rgm-woo-account');
+        return $this->wrapWoo($node, $html, 'rgmx-woo-account');
     }
 }

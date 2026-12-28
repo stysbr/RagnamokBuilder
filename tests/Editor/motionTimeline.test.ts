@@ -9,8 +9,8 @@ describe('computeTimelineDuration', () => {
       trigger: 'scroll',
       scrollTrigger: null,
       tweens: [
-        { id: 't1', targetId: 'rgm_a', method: 'from', duration: 0.6, delay: 0, ease: 'power2.out', stagger: 0 },
-        { id: 't2', targetId: 'rgm_b', method: 'from', duration: 0.8, delay: 0.4, ease: 'power3.out', stagger: 0 },
+        { id: 't1', targetId: 'rgmx_a', method: 'from', duration: 0.6, delay: 0, ease: 'power2.out', stagger: 0 },
+        { id: 't2', targetId: 'rgmx_b', method: 'from', duration: 0.8, delay: 0.4, ease: 'power3.out', stagger: 0 },
       ],
     };
 

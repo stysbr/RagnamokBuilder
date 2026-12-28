@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class IconBoxElement extends AbstractElement
 {
@@ -34,15 +34,15 @@ final class IconBoxElement extends AbstractElement
         $href = isset($node->settings['href']) && is_string($node->settings['href']) ? trim($node->settings['href']) : '';
 
         $inner = sprintf(
-            '<span class="rgm-icon-box__icon" aria-hidden="true">%s</span><div class="rgm-icon-box__body"><h3 class="rgm-icon-box__title">%s</h3>%s</div>',
+            '<span class="rgmx-icon-box__icon" aria-hidden="true">%s</span><div class="rgmx-icon-box__body"><h3 class="rgmx-icon-box__title">%s</h3>%s</div>',
             esc_html($icon),
             wp_kses_post($title),
-            $text !== '' ? '<p class="rgm-icon-box__text">' . wp_kses_post($text) . '</p>' : ''
+            $text !== '' ? '<p class="rgmx-icon-box__text">' . wp_kses_post($text) . '</p>' : ''
         );
 
         if ($href !== '') {
-            return sprintf('<a%s href="%s">%s</a>', $this->renderRootAttrs($node, ['rgm-icon-box']), esc_url($href), $inner);
+            return sprintf('<a%s href="%s">%s</a>', $this->renderRootAttrs($node, ['rgmx-icon-box']), esc_url($href), $inner);
         }
-        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-icon-box']), $inner);
+        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-icon-box']), $inner);
     }
 }

@@ -33,4 +33,4 @@ Dilarang membuat satu file store raksasa. Pecah store menjadi slice independen d
 - Setiap jenis kontrol Inspector (Spacing, Typography, Color, Border, Flex, Grid, Select, Media, Repeater, Code) adalah 1 folder/file mandiri di `src/Editor/controls/`.
 - Gunakan selector granular di Zustand (`useEditorStore((s) => s.elementsById[id])`) agar edit satu elemen tidak memicu re-render seluruh Structure Tree.
 - Structure Tree wajib siap virtualisasi untuk halaman dengan 500+ node.
-- Semua aset styling editor pakai prefix `rgm-ed-` agar tidak pernah bocor ke CSS canvas halaman.
+- Semua aset styling editor pakai prefix `rgmx-ed-` agar tidak pernah bocor ke CSS canvas halaman.

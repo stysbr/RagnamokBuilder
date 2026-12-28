@@ -42,7 +42,7 @@ export function BackgroundControlGroup({ read, scope, forceOpen = false, onPatch
   return (
     <AccordionGroup title="Background" forceOpen={forceOpen} hasActive={hasAny} scope={scope} onResetGroup={() => onReset(BG_KEYS)}>
       <PropertyField label="Background Color" modified={hasValue(read('_backgroundColor'))} scope={scope} onReset={() => onReset(['_backgroundColor'])}>
-        <ColorTokenInput value={str(read('_backgroundColor'))} placeholder="var(--rgm-surface)" onChange={(v) => onPatch({ _backgroundColor: v })} />
+        <ColorTokenInput value={str(read('_backgroundColor'))} placeholder="var(--rgmx-surface)" onChange={(v) => onPatch({ _backgroundColor: v })} />
       </PropertyField>
 
       <PropertyField label="Overlay Color" modified={hasValue(read('_backgroundOverlay'))} scope={scope} onReset={() => onReset(['_backgroundOverlay'])}>
@@ -50,11 +50,11 @@ export function BackgroundControlGroup({ read, scope, forceOpen = false, onPatch
       </PropertyField>
 
       <PropertyField label="Image / Gradient" modified={hasValue(read('_backgroundImage'))} scope={scope} onReset={() => onReset(['_backgroundImage'])}>
-        <div className="rgm-ed-row">
+        <div className="rgmx-ed-row">
           <input value={str(read('_backgroundImage'))} placeholder="linear-gradient(...) or url(...)" onChange={(e) => onPatch({ _backgroundImage: e.target.value })} />
           <button
             type="button"
-            className={`rgm-ed-btn ${gradOpen ? 'rgm-ed-btn--active' : ''}`}
+            className={`rgmx-ed-btn ${gradOpen ? 'rgmx-ed-btn--active' : ''}`}
             onClick={() => setGradOpen((v) => !v)}
             title="Toggle Gradient Builder"
             style={{ flexShrink: 0 }}
@@ -65,8 +65,8 @@ export function BackgroundControlGroup({ read, scope, forceOpen = false, onPatch
       </PropertyField>
 
       {gradOpen && (
-        <div className="rgm-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div className="rgm-ed-row">
+        <div className="rgmx-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div className="rgmx-ed-row">
             <select value={gradType} onChange={(e) => setGradType(e.target.value === 'radial' ? 'radial' : 'linear')}>
               <option value="linear">Linear</option>
               <option value="radial">Radial</option>
@@ -75,30 +75,30 @@ export function BackgroundControlGroup({ read, scope, forceOpen = false, onPatch
               <input type="number" value={gradAngle} onChange={(e) => setGradAngle(e.target.value)} placeholder="135" title="Angle (deg)" />
             )}
           </div>
-          <div className="rgm-ed-row">
-            <input type="color" value={/^#[0-9a-f]{6}$/i.test(gradFrom) ? gradFrom : '#39ff66'} onChange={(e) => setGradFrom(e.target.value)} className="rgm-ed-color-swatch" />
-            <input value={gradFrom} onChange={(e) => setGradFrom(e.target.value)} className="rgm-ed-mono" />
-            <input type="color" value={/^#[0-9a-f]{6}$/i.test(gradTo) ? gradTo : '#0f172a'} onChange={(e) => setGradTo(e.target.value)} className="rgm-ed-color-swatch" />
-            <input value={gradTo} onChange={(e) => setGradTo(e.target.value)} className="rgm-ed-mono" />
+          <div className="rgmx-ed-row">
+            <input type="color" value={/^#[0-9a-f]{6}$/i.test(gradFrom) ? gradFrom : '#39ff66'} onChange={(e) => setGradFrom(e.target.value)} className="rgmx-ed-color-swatch" />
+            <input value={gradFrom} onChange={(e) => setGradFrom(e.target.value)} className="rgmx-ed-mono" />
+            <input type="color" value={/^#[0-9a-f]{6}$/i.test(gradTo) ? gradTo : '#0f172a'} onChange={(e) => setGradTo(e.target.value)} className="rgmx-ed-color-swatch" />
+            <input value={gradTo} onChange={(e) => setGradTo(e.target.value)} className="rgmx-ed-mono" />
           </div>
           <div
             style={{
               height: 18,
               borderRadius: 4,
-              border: '1px solid var(--rgm-ui-border)',
+              border: '1px solid var(--rgmx-ui-border)',
               background:
                 gradType === 'linear'
                   ? `linear-gradient(${gradAngle}deg, ${gradFrom}, ${gradTo})`
                   : `radial-gradient(circle at center, ${gradFrom}, ${gradTo})`,
             }}
           />
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={applyGradient}>
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={applyGradient}>
             Apply Gradient
           </button>
         </div>
       )}
 
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Size" modified={hasValue(read('_backgroundSize'))} scope={scope} onReset={() => onReset(['_backgroundSize'])}>
           <select value={str(read('_backgroundSize'))} onChange={(e) => onPatch({ _backgroundSize: e.target.value })}>
             <option value="">Default</option>

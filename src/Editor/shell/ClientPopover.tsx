@@ -43,7 +43,7 @@ export function ClientPopover({
   const renderFields = () => {
     if (node.name === 'heading' || node.name === 'text') {
       return (
-        <label className="rgm-client-field">
+        <label className="rgmx-client-field">
           <span>Text</span>
           <textarea rows={node.name === 'heading' ? 2 : 5} value={str('text')} onChange={(e) => set({ text: e.target.value })} />
         </label>
@@ -54,15 +54,15 @@ export function ClientPopover({
       const linkKey = 'href' in node.settings || !('url' in node.settings) ? 'href' : 'url';
       return (
         <>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Label Text</span>
             <input type="text" value={str('text')} onChange={(e) => set({ text: e.target.value })} />
           </label>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Link URL</span>
             <input type="url" placeholder="https://... or /page/" value={str(linkKey)} onChange={(e) => set({ [linkKey]: e.target.value })} />
           </label>
-          <label className="rgm-client-toggle">
+          <label className="rgmx-client-toggle">
             <input
               type="checkbox"
               checked={str('target') === '_blank'}
@@ -76,7 +76,7 @@ export function ClientPopover({
 
     if (node.name === 'rich-text') {
       return (
-        <label className="rgm-client-field">
+        <label className="rgmx-client-field">
           <span>Content</span>
           <textarea rows={7} value={str('content')} onChange={(e) => set({ content: e.target.value })} />
         </label>
@@ -88,28 +88,28 @@ export function ClientPopover({
       return (
         <>
           {previewUrl && (
-            <div className="rgm-client-img-preview">
+            <div className="rgmx-client-img-preview">
               <img src={previewUrl} alt={str('alt')} />
             </div>
           )}
-          <div className="rgm-client-media-row">
+          <div className="rgmx-client-media-row">
             {canPickMedia && (
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={() => pickImage('src', node.name === 'image')}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={() => pickImage('src', node.name === 'image')}>
                 Choose from Media Library
               </button>
             )}
           </div>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Image URL</span>
             <input type="url" value={previewUrl} placeholder="https://..." onChange={(e) => set({ src: e.target.value })} />
           </label>
           {node.name === 'image' ? (
-            <label className="rgm-client-field">
+            <label className="rgmx-client-field">
               <span>Alt Text (for SEO &amp; Accessibility)</span>
               <input type="text" value={str('alt')} placeholder="Describe this image..." onChange={(e) => set({ alt: e.target.value })} />
             </label>
           ) : (
-            <label className="rgm-client-field">
+            <label className="rgmx-client-field">
               <span>Fallback Brand Text</span>
               <input type="text" value={str('text')} onChange={(e) => set({ text: e.target.value })} />
             </label>
@@ -121,14 +121,14 @@ export function ClientPopover({
     if (node.name === 'image-gallery') {
       return (
         <>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Gallery Images (one per line: <code>url|alt text</code>)</span>
             <textarea rows={6} value={str('images')} onChange={(e) => set({ images: e.target.value })} />
           </label>
           {canPickMedia && (
             <button
               type="button"
-              className="rgm-ed-btn"
+              className="rgmx-ed-btn"
               onClick={() =>
                 openWpMediaPicker((selected) => {
                   const line = selected.alt ? `${selected.url}|${selected.alt}` : selected.url;
@@ -147,12 +147,12 @@ export function ClientPopover({
     if (node.name === 'video') {
       return (
         <>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Video URL</span>
             <input type="url" value={str('src')} placeholder="https://..." onChange={(e) => set({ src: e.target.value })} />
           </label>
           {canPickMedia && (
-            <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={() => pickImage('src')}>
+            <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={() => pickImage('src')}>
               Choose Video from Media Library
             </button>
           )}
@@ -163,11 +163,11 @@ export function ClientPopover({
     if (node.name === 'icon-box') {
       return (
         <>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Title</span>
             <input type="text" value={str('title')} onChange={(e) => set({ title: e.target.value })} />
           </label>
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Description</span>
             <textarea rows={4} value={str('text')} onChange={(e) => set({ text: e.target.value })} />
           </label>
@@ -177,7 +177,7 @@ export function ClientPopover({
 
     if (node.name === 'list') {
       return (
-        <label className="rgm-client-field">
+        <label className="rgmx-client-field">
           <span>List Items (one item per line)</span>
           <textarea rows={6} value={str('items')} onChange={(e) => set({ items: e.target.value })} />
         </label>
@@ -199,7 +199,7 @@ export function ClientPopover({
             const isImg = /image|img|src|photo/i.test(prop.key);
             const isLong = /desc|body|content|text/i.test(prop.key) && val.length > 60;
             return (
-              <div key={prop.key} className="rgm-client-field">
+              <div key={prop.key} className="rgmx-client-field">
                 <span>{prop.label || prop.key}</span>
                 {isLong ? (
                   <textarea
@@ -218,7 +218,7 @@ export function ClientPopover({
                     {isImg && canPickMedia && (
                       <button
                         type="button"
-                        className="rgm-ed-btn"
+                        className="rgmx-ed-btn"
                         onClick={() =>
                           openWpMediaPicker((sel) => set({ props: { ...props, [prop.key]: sel.url } }), `Select ${prop.label}`)
                         }
@@ -240,16 +240,16 @@ export function ClientPopover({
       return (
         <>
           {bg && (
-            <div className="rgm-client-img-preview">
+            <div className="rgmx-client-img-preview">
               <img src={bg} alt="Background" />
             </div>
           )}
           {canPickMedia && (
-            <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={() => pickImage('_backgroundImage')}>
+            <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={() => pickImage('_backgroundImage')}>
               Change Background Image
             </button>
           )}
-          <label className="rgm-client-field">
+          <label className="rgmx-client-field">
             <span>Background Image URL</span>
             <input type="url" value={bg} placeholder="https://..." onChange={(e) => set({ _backgroundImage: e.target.value })} />
           </label>
@@ -261,23 +261,23 @@ export function ClientPopover({
   };
 
   return (
-    <div className="rgm-client-popover-backdrop" onClick={onClose} role="presentation">
+    <div className="rgmx-client-popover-backdrop" onClick={onClose} role="presentation">
       <div
-        className="rgm-client-popover"
+        className="rgmx-client-popover"
         role="dialog"
         aria-modal="true"
         aria-label={`Edit ${getClientFriendlyType(node)}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="rgm-client-popover__head">
+        <div className="rgmx-client-popover__head">
           <strong>Edit {getClientFriendlyType(node)}</strong>
-          <button type="button" className="rgm-client-close" onClick={onClose} aria-label="Close">
+          <button type="button" className="rgmx-client-close" onClick={onClose} aria-label="Close">
             ×
           </button>
         </div>
-        <div className="rgm-client-popover__body">{renderFields()}</div>
-        <div className="rgm-client-popover__foot">
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={onClose}>
+        <div className="rgmx-client-popover__body">{renderFields()}</div>
+        <div className="rgmx-client-popover__foot">
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={onClose}>
             Done
           </button>
         </div>

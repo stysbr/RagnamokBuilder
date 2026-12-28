@@ -32,7 +32,7 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
 
   const onDragStart = (e: DragEvent) => {
     e.stopPropagation();
-    e.dataTransfer.setData('application/x-rgm-node', node.id);
+    e.dataTransfer.setData('application/x-rgmx-node', node.id);
     e.dataTransfer.effectAllowed = 'move';
   };
 
@@ -50,13 +50,13 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
     const pos = computeDropPosition(e.clientY, rect.top, rect.height, isNestable);
     setDropPos(null);
 
-    const movedId = e.dataTransfer.getData('application/x-rgm-node');
+    const movedId = e.dataTransfer.getData('application/x-rgmx-node');
     if (movedId) {
       moveElementTo(movedId, node.id, pos);
       return;
     }
 
-    const newType = e.dataTransfer.getData('application/x-rgm-new-element');
+    const newType = e.dataTransfer.getData('application/x-rgmx-new-element');
     if (newType) {
       const parentId = pos === 'inside' ? node.id : node.parent;
       const rootId = insertDefaultElementTree(newType, newType, parentId, addElement);
@@ -64,7 +64,7 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
     }
   };
 
-  const dropClass = dropPos ? `rgm-ed-drop-${dropPos}` : '';
+  const dropClass = dropPos ? `rgmx-ed-drop-${dropPos}` : '';
 
   return (
     <div>
@@ -74,7 +74,7 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
         onDragOver={onDragOver}
         onDragLeave={() => setDropPos(null)}
         onDrop={onDrop}
-        className={`rgm-ed-tree-row ${isSelected ? 'rgm-ed-tree-row--active' : ''} ${node.settings._hidden ? 'is-hidden' : ''} ${dropClass}`}
+        className={`rgmx-ed-tree-row ${isSelected ? 'rgmx-ed-tree-row--active' : ''} ${node.settings._hidden ? 'is-hidden' : ''} ${dropClass}`}
         style={{ paddingLeft: `${6 + depth * 14}px`, opacity: matchesSelf ? (node.settings._hidden ? 0.5 : 1) : 0.35 }}
         title={`${node.label || node.name} (${node.name}) · #${node.id} — right-click for actions`}
         onClick={() => selectElement(node.id)}
@@ -90,11 +90,11 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
           if (e.key === 'Enter' || e.key === ' ') selectElement(node.id);
         }}
       >
-        <span className="rgm-ed-tree-label">
+        <span className="rgmx-ed-tree-label">
           {node.children.length > 0 ? (
             <button
               type="button"
-              className="rgm-ed-tree-twisty"
+              className="rgmx-ed-tree-twisty"
               onClick={(e) => {
                 e.stopPropagation();
                 setCollapsed((v) => !v);
@@ -104,19 +104,19 @@ function TreeRow({ id, depth, query, onContextMenu }: TreeRowProps) {
               {collapsed ? <ChevronRightIcon width={11} height={11} aria-hidden /> : <ChevronDownIcon width={11} height={11} aria-hidden />}
             </button>
           ) : (
-            <span className="rgm-ed-tree-twisty rgm-ed-tree-twisty--empty" />
+            <span className="rgmx-ed-tree-twisty rgmx-ed-tree-twisty--empty" />
           )}
-          <span className="rgm-ed-tree-icon" aria-hidden="true">
+          <span className="rgmx-ed-tree-icon" aria-hidden="true">
             <ElementIcon name={node.name} size={13} />
           </span>
-          <span className="rgm-ed-tree-text">{node.label || node.name}</span>
+          <span className="rgmx-ed-tree-text">{node.label || node.name}</span>
         </span>
         {Boolean(node.settings._hidden) && (
-          <span className="rgm-ed-tree-hidden-tag" title="Hidden element">hidden</span>
+          <span className="rgmx-ed-tree-hidden-tag" title="Hidden element">hidden</span>
         )}
         <button
           type="button"
-          className="rgm-ed-tree-del"
+          className="rgmx-ed-tree-del"
           title={`Delete ${node.label || node.name}`}
           aria-label={`Delete ${node.label || node.name}`}
           onClick={(e) => {
@@ -153,7 +153,7 @@ export function StructureTree({
   };
 
   const addQuickSection = () => {
-    const id = `rgm_${Math.random().toString(16).slice(2, 8)}`;
+    const id = `rgmx_${Math.random().toString(16).slice(2, 8)}`;
     addElement({
       id,
       name: 'section',
@@ -165,20 +165,20 @@ export function StructureTree({
   };
 
   return (
-    <div className="rgm-ed-panel-body">
-      <div className="rgm-ed-panel-header">
+    <div className="rgmx-ed-panel-body">
+      <div className="rgmx-ed-panel-header">
         <span>Structure</span>
-        <button type="button" className="rgm-ed-btn" onClick={addQuickSection}>+ Section</button>
+        <button type="button" className="rgmx-ed-btn" onClick={addQuickSection}>+ Section</button>
       </div>
       <SearchInput
-        className="rgm-ed-picker-search"
+        className="rgmx-ed-picker-search"
         value={query}
         onValueChange={setQuery}
         placeholder="Search structure..."
         style={{ marginBottom: 8 }}
       />
       {rootIds.length === 0 ? (
-        <p className="rgm-ed-muted">Empty page. Add a section or generate via MCP agent.</p>
+        <p className="rgmx-ed-muted">Empty page. Add a section or generate via MCP agent.</p>
       ) : (
         rootIds.map((id) => <TreeRow key={id} id={id} depth={0} query={query} onContextMenu={handleOpenMenu} />)
       )}

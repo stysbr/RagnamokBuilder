@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Rendering\HtmlAttributeBuilder;
-use Ragnamok\Storage\PageSettingsRepository;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Rendering\HtmlAttributeBuilder;
+use Ragnamox\Storage\PageSettingsRepository;
 
 final class ImageElement extends AbstractElement
 {
@@ -51,7 +51,7 @@ final class ImageElement extends AbstractElement
             }
         }
 
-        $attrs = $this->rootAttributes($node, ['rgm-image']);
+        $attrs = $this->rootAttributes($node, ['rgmx-image']);
         $attrs['src'] = $src;
         $attrs['alt'] = isset($node->settings['alt']) && is_string($node->settings['alt']) ? $node->settings['alt'] : '';
         $loading = ($node->settings['loading'] ?? 'lazy') === 'eager' ? 'eager' : 'lazy';

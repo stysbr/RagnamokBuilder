@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class HeadingElement extends AbstractElement
 {
@@ -28,7 +28,7 @@ final class HeadingElement extends AbstractElement
     {
         $tag = $this->resolveTag($node, 'h2');
         $text = isset($node->settings['text']) && is_string($node->settings['text']) ? $node->settings['text'] : '';
-        $attrs = $this->renderRootAttrs($node, ['rgm-heading']);
+        $attrs = $this->renderRootAttrs($node, ['rgmx-heading']);
 
         return sprintf('<%1$s%2$s>%3$s</%1$s>', $tag, $attrs, wp_kses_post($text));
     }

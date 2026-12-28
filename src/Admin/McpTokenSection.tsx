@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
-import type { RagnamokSettings } from './types';
+import type { RagnamoxApiClient } from '@shared/apiClient';
+import type { RagnamoxSettings } from './types';
 
 interface McpTokenSectionProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   restUrl: string;
-  settings: RagnamokSettings;
+  settings: RagnamoxSettings;
   mcpToken: string;
   onChangeEnabled: (enabled: boolean) => void;
   onChangeToken: (token: string) => void;
@@ -23,7 +23,7 @@ interface TestMcpResponse {
 function generateSecureToken(): string {
   const bytes = new Uint8Array(24);
   crypto.getRandomValues(bytes);
-  return 'rgm_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return 'rgmx_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export function McpTokenSection({
@@ -43,12 +43,12 @@ export function McpTokenSection({
   const mcpEndpoint = `${restUrl.replace(/\/$/, '')}/mcp`;
   const snippetObj = {
     mcpServers: {
-      ragnamok: {
+      ragnamox: {
         command: 'node',
         args: ['mcp-server/stdio-bridge.mjs'],
         env: {
-          RAGNAMOK_MCP_URL: mcpEndpoint,
-          RAGNAMOK_MCP_TOKEN: mcpToken || '<PASTE_YOUR_GENERATED_TOKEN>',
+          RAGNAMOX_MCP_URL: mcpEndpoint,
+          RAGNAMOX_MCP_TOKEN: mcpToken || '<PASTE_YOUR_GENERATED_TOKEN>',
         },
       },
     },
@@ -95,8 +95,8 @@ export function McpTokenSection({
   };
 
   return (
-    <section className="rgm-ed-card">
-      <div className="rgm-ed-row rgm-ed-row--between">
+    <section className="rgmx-ed-card">
+      <div className="rgmx-ed-row rgmx-ed-row--between">
         <h2>Native MCP Server (AI Agent Access)</h2>
         <button type="button" className="button" disabled={testing} onClick={() => void handleTest()}>
           {testing ? 'Testing...' : 'Test MCP Connection'}
@@ -104,13 +104,13 @@ export function McpTokenSection({
       </div>
 
       {testResult && (
-        <p className={`rgm-ed-status ${testResult.ok ? 'rgm-ed-status--ok' : 'rgm-ed-status--err'}`} style={{ margin: 0 }}>
+        <p className={`rgmx-ed-status ${testResult.ok ? 'rgmx-ed-status--ok' : 'rgmx-ed-status--err'}`} style={{ margin: 0 }}>
           {testResult.ok ? '✓ ' : '⚠ '}
           {testResult.message}
         </p>
       )}
 
-      <label className="rgm-ed-toggle">
+      <label className="rgmx-ed-toggle">
         <input
           type="checkbox"
           checked={settings.enable_mcp_server}
@@ -119,12 +119,12 @@ export function McpTokenSection({
         Enable MCP endpoint (<code>{mcpEndpoint}</code>)
       </label>
 
-      <label className="rgm-ed-field">
+      <label className="rgmx-ed-field">
         <span>
           Internal Bearer Token{' '}
           {settings.mcp_token_configured ? '(configured — leave blank to keep)' : '(not set)'}
         </span>
-        <div className="rgm-ed-row">
+        <div className="rgmx-ed-row">
           <input
             type="text"
             value={mcpToken}
@@ -163,14 +163,14 @@ export function McpTokenSection({
         )}
       </label>
 
-      <div className="rgm-ed-field" style={{ marginTop: 12 }}>
-        <div className="rgm-ed-row rgm-ed-row--between">
+      <div className="rgmx-ed-field" style={{ marginTop: 12 }}>
+        <div className="rgmx-ed-row rgmx-ed-row--between">
           <span>MCP Client Config (<code>stdio-bridge.mjs</code>)</span>
           <button type="button" className="button" onClick={() => void copyText(snippetJson, 'snippet')}>
             {copied === 'snippet' ? 'Copied JSON' : 'Copy JSON'}
           </button>
         </div>
-        <pre className="rgm-ed-pre">{snippetJson}</pre>
+        <pre className="rgmx-ed-pre">{snippetJson}</pre>
       </div>
     </section>
   );

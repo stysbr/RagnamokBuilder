@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp\Tools;
+namespace Ragnamox\Mcp\Tools;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Abilities\PageAbilities;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Rendering\PageRenderer;
+use Ragnamox\Abilities\PageAbilities;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Rendering\PageRenderer;
 
 final class PageTools
 {
@@ -27,7 +27,7 @@ final class PageTools
     {
         return [
             'list_pages' => [
-                'description' => 'List WordPress pages/posts with Ragnamok element counts.',
+                'description' => 'List WordPress pages/posts with Ragnamox element counts.',
                 'inputSchema' => ['type' => 'object', 'properties' => ['post_type' => ['type' => 'string'], 'limit' => ['type' => 'integer']]],
                 'handler' => fn(array $a): mixed => $this->pageAbilities->listPages(
                     isset($a['post_type']) && is_string($a['post_type']) ? $a['post_type'] : 'page',
@@ -35,7 +35,7 @@ final class PageTools
                 ),
             ],
             'create_page' => [
-                'description' => 'Create a new WordPress page/post and optionally insert initial Ragnamok elements.',
+                'description' => 'Create a new WordPress page/post and optionally insert initial Ragnamox elements.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['title'],
@@ -70,7 +70,7 @@ final class PageTools
                 },
             ],
             'get_page_tree' => [
-                'description' => 'Fetch the normalized Ragnamok element tree for a page/post ID. Set compact=true to omit heavy HTML/CSS and save ~75% tokens.',
+                'description' => 'Fetch the normalized Ragnamox element tree for a page/post ID. Set compact=true to omit heavy HTML/CSS and save ~75% tokens.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['post_id'],
@@ -109,7 +109,7 @@ final class PageTools
                 ),
             ],
             'get_rendered_html' => [
-                'description' => 'Render and return the final HTML output of a Ragnamok page for verification.',
+                'description' => 'Render and return the final HTML output of a Ragnamox page for verification.',
                 'inputSchema' => ['type' => 'object', 'required' => ['post_id'], 'properties' => ['post_id' => ['type' => 'integer']]],
                 'handler' => fn(array $a): mixed => ['post_id' => (int) ($a['post_id'] ?? 0), 'html' => $this->pageRenderer->renderPost((int) ($a['post_id'] ?? 0))],
             ],
@@ -119,7 +119,7 @@ final class PageTools
                 'handler' => fn(): mixed => ['elements' => $this->elementRegistry->schemas()],
             ],
             'insert_elements' => [
-                'description' => 'Insert one or more Ragnamok elements (including custom-html, code, component) into a page.',
+                'description' => 'Insert one or more Ragnamox elements (including custom-html, code, component) into a page.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['post_id', 'elements'],
@@ -136,7 +136,7 @@ final class PageTools
                 ),
             ],
             'update_element' => [
-                'description' => 'Update label or settings of an existing element by its unique ID (e.g. rgm_a1b2c3).',
+                'description' => 'Update label or settings of an existing element by its unique ID (e.g. rgmx_a1b2c3).',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['post_id', 'element_id', 'patch'],
@@ -168,7 +168,7 @@ final class PageTools
                 ),
             ],
             'validate_page_tree' => [
-                'description' => 'Validate a Ragnamok element array against schema & parent-link rules without saving.',
+                'description' => 'Validate a Ragnamox element array against schema & parent-link rules without saving.',
                 'inputSchema' => ['type' => 'object', 'required' => ['elements'], 'properties' => ['elements' => ['type' => 'array', 'items' => ['type' => 'object']]]],
                 'handler' => fn(array $a): mixed => $this->pageAbilities->validateTree(isset($a['elements']) && is_array($a['elements']) ? array_values($a['elements']) : []),
             ],

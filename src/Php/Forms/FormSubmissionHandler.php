@@ -1,37 +1,37 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Forms;
+namespace Ragnamox\Forms;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Storage\PageContentRepository;
+use Ragnamox\Storage\PageContentRepository;
 
 final class FormSubmissionHandler
 {
     public function register(): void
     {
-        add_action('wp_ajax_ragnamok_form_submit', [$this, 'handleAjax']);
-        add_action('wp_ajax_nopriv_ragnamok_form_submit', [$this, 'handleAjax']);
+        add_action('wp_ajax_ragnamox_form_submit', [$this, 'handleAjax']);
+        add_action('wp_ajax_nopriv_ragnamox_form_submit', [$this, 'handleAjax']);
     }
 
     public function handleAjax(): void
     {
-        $nonce = isset($_POST['_rgm_nonce']) && is_string($_POST['_rgm_nonce'])
-            ? (string) wp_unslash($_POST['_rgm_nonce'])
+        $nonce = isset($_POST['_rgmx_nonce']) && is_string($_POST['_rgmx_nonce'])
+            ? (string) wp_unslash($_POST['_rgmx_nonce'])
             : '';
-        if ($nonce === '' || !wp_verify_nonce($nonce, 'ragnamok_form_submit')) {
+        if ($nonce === '' || !wp_verify_nonce($nonce, 'ragnamox_form_submit')) {
             wp_send_json_error(['message' => 'Invalid security token.'], 403);
         }
 
-        if (!empty($_POST['_rgm_hp'])) {
+        if (!empty($_POST['_rgmx_hp'])) {
             wp_send_json_success(['message' => 'Submitted.']);
         }
 
         $ipHash = hash('sha256', isset($_SERVER['REMOTE_ADDR']) && is_string($_SERVER['REMOTE_ADDR']) ? (string) wp_unslash($_SERVER['REMOTE_ADDR']) : '');
-        $rateKey = 'rgm_form_rl_' . substr($ipHash, 0, 20);
+        $rateKey = 'rgmx_form_rl_' . substr($ipHash, 0, 20);
         $hits = (int) get_transient($rateKey);
         if ($hits >= 15) {
             wp_send_json_error(['message' => 'Too many submissions. Please wait a minute and try again.'], 429);
@@ -60,7 +60,7 @@ final class FormSubmissionHandler
         $maxFields = 50;
         $maxFieldBytes = 10000;
         foreach ($_POST as $key => $value) {
-            if (str_starts_with((string) $key, '_rgm_') || $key === 'action' || $key === 'form_id' || $key === 'post_id') {
+            if (str_starts_with((string) $key, '_rgmx_') || $key === 'action' || $key === 'form_id' || $key === 'post_id') {
                 continue;
             }
             if (count($fields) >= $maxFields) {
@@ -128,7 +128,7 @@ final class FormSubmissionHandler
 
         $successMessage = isset($formSettings['success_message']) && is_string($formSettings['success_message']) && trim($formSettings['success_message']) !== ''
             ? sanitize_text_field($formSettings['success_message'])
-            : __('Form submitted successfully.', 'ragnamok');
+            : __('Form submitted successfully.', 'ragnamox');
 
         $response = ['message' => $successMessage];
         if (!empty($formSettings['redirect_url']) && is_string($formSettings['redirect_url'])) {
@@ -138,7 +138,7 @@ final class FormSubmissionHandler
             }
         }
 
-        do_action('ragnamok_form_submitted', $formId, $fields, $postId);
+        do_action('ragnamox_form_submitted', $formId, $fields, $postId);
         wp_send_json_success($response);
     }
 

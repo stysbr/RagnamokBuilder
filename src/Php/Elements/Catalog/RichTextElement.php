@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class RichTextElement extends AbstractElement
 {
@@ -30,7 +30,7 @@ final class RichTextElement extends AbstractElement
             : (isset($node->settings['text']) && is_string($node->settings['text']) ? $node->settings['text'] : '');
         return sprintf(
             '<div%s>%s</div>',
-            $this->renderRootAttrs($node, ['rgm-rich-text']),
+            $this->renderRootAttrs($node, ['rgmx-rich-text']),
             wp_kses_post($content)
         );
     }

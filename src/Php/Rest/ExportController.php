@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Exporter\PackageExporter;
-use Ragnamok\Exporter\PackageImporter;
-use Ragnamok\Exporter\StandaloneThemeCompiler;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Exporter\PackageExporter;
+use Ragnamox\Exporter\PackageImporter;
+use Ragnamox\Exporter\StandaloneThemeCompiler;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -62,8 +62,8 @@ final class ExportController extends BaseController
         $body = $this->jsonBody($request);
         $ids = array_map('intval', isset($body['pageIds']) && is_array($body['pageIds']) ? $body['pageIds'] : []);
         $res = $this->themeCompiler->buildZip([
-            'name' => isset($body['name']) && is_string($body['name']) ? $body['name'] : 'Ragnamok Export',
-            'slug' => isset($body['slug']) && is_string($body['slug']) ? $body['slug'] : 'ragnamok-export',
+            'name' => isset($body['name']) && is_string($body['name']) ? $body['name'] : 'Ragnamox Export',
+            'slug' => isset($body['slug']) && is_string($body['slug']) ? $body['slug'] : 'ragnamox-export',
         ], $ids);
 
         return $this->ok($res, !empty($res['ok']) ? 200 : 422);
@@ -78,7 +78,7 @@ final class ExportController extends BaseController
         }
 
         $upload = wp_upload_dir();
-        $baseDir = realpath(trailingslashit($upload['basedir']) . 'ragnamok/exports');
+        $baseDir = realpath(trailingslashit($upload['basedir']) . 'ragnamox/exports');
         $target = $baseDir !== false ? realpath(trailingslashit($baseDir) . $file) : false;
         if ($baseDir === false || $target === false || !str_starts_with($target, trailingslashit($baseDir)) || !is_file($target)) {
             return $this->ok(['ok' => false, 'error' => 'Archive not found.'], 404);

@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Abilities\StyleAbilities;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Styling\BreakpointRegistry;
-use Ragnamok\Styling\ColorPaletteRepository;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\GlobalClassRepository;
+use Ragnamox\Abilities\StyleAbilities;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Styling\BreakpointRegistry;
+use Ragnamox\Styling\ColorPaletteRepository;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\GlobalClassRepository;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -68,7 +68,7 @@ final class StylesController extends BaseController
         $body = $this->jsonBody($request);
         $vars = isset($body['variables']) && is_array($body['variables']) ? array_values($body['variables']) : [];
         $saved = $this->variables->save($vars);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok(['saved' => $saved, 'variables' => $this->variables->getAll()]);
     }
 
@@ -78,7 +78,7 @@ final class StylesController extends BaseController
         $body = $this->jsonBody($request);
         $palettes = isset($body['palettes']) && is_array($body['palettes']) ? array_values($body['palettes']) : [];
         $saved = $this->palettes->save($palettes);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok(['saved' => $saved, 'palettes' => $this->palettes->getAll()]);
     }
 
@@ -88,7 +88,7 @@ final class StylesController extends BaseController
         $body = $this->jsonBody($request);
         $classes = isset($body['classes']) && is_array($body['classes']) ? array_values($body['classes']) : [];
         $saved = $this->globalClasses->save($classes);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok(['saved' => $saved, 'classes' => $this->globalClasses->getAll()]);
     }
 
@@ -107,7 +107,7 @@ final class StylesController extends BaseController
         $body = $this->jsonBody($request);
         $bps = isset($body['breakpoints']) && is_array($body['breakpoints']) ? array_values($body['breakpoints']) : [];
         $saved = $this->breakpoints->save($bps);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok(['saved' => $saved, 'breakpoints' => $this->breakpoints->getAll()]);
     }
 

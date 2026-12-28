@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { ReusableComponent } from '@shared/component';
 import { useEditorStore } from '../store/useEditorStore';
 import { SearchInput } from '../controls/SearchInput';
@@ -7,7 +7,7 @@ import { IconComponent } from './EditorIcons';
 import { ComponentThumbnail } from './ComponentThumbnail';
 
 interface ComponentsPanelProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
 }
 
@@ -70,17 +70,17 @@ export function ComponentsPanel({ client, onNotify }: ComponentsPanelProps) {
   };
 
   return (
-    <div className="rgm-ed-panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
-      <div className="rgm-ed-panel-header" style={{ marginBottom: 0 }}>
+    <div className="rgmx-ed-panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+      <div className="rgmx-ed-panel-header" style={{ marginBottom: 0 }}>
         <span>Components ({components.length})</span>
       </div>
 
       {!editingComponentId && (
-        <div className="rgm-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={{ fontSize: 10.5, color: 'var(--rgm-ui-muted)' }}>
+        <div className="rgmx-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={{ fontSize: 10.5, color: 'var(--rgmx-ui-muted)' }}>
             Save selected {selectedId ? `(#${selectedId})` : 'element'} as Component:
           </span>
-          <div className="rgm-cmp-create-row">
+          <div className="rgmx-cmp-create-row">
             <input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
@@ -94,7 +94,7 @@ export function ComponentsPanel({ client, onNotify }: ComponentsPanelProps) {
             />
             <button
               type="button"
-              className="rgm-ed-btn rgm-ed-btn--primary"
+              className="rgmx-ed-btn rgmx-ed-btn--primary"
               disabled={busy || !newName.trim() || !canCreateFromSelected}
               onClick={() => void handleCreateFromSelected()}
             >
@@ -111,32 +111,32 @@ export function ComponentsPanel({ client, onNotify }: ComponentsPanelProps) {
       />
 
       {filtered.length === 0 ? (
-        <p className="rgm-ed-muted" style={{ padding: '6px 0', margin: 0 }}>
+        <p className="rgmx-ed-muted" style={{ padding: '6px 0', margin: 0 }}>
           No reusable components yet. Select any section/card and save it above.
         </p>
       ) : (
-        <div className="rgm-cmp-list">
+        <div className="rgmx-cmp-list">
           {filtered.map((cmp) => {
             const isEditing = editingComponentId === cmp.id;
             return (
               <div
                 key={cmp.id}
-                className={`rgm-cmp-card ${isEditing ? 'is-editing' : ''}`}
+                className={`rgmx-cmp-card ${isEditing ? 'is-editing' : ''}`}
               >
                 <ComponentThumbnail component={cmp} />
-                <div className="rgm-cmp-card__meta">
-                  <span className="rgm-cmp-card__icon">
+                <div className="rgmx-cmp-card__meta">
+                  <span className="rgmx-cmp-card__icon">
                     <IconComponent size={13} />
                   </span>
-                  <div className="rgm-cmp-card__text">
-                    <div className="rgm-cmp-card__name" title={cmp.name}>{cmp.name}</div>
-                    <code className="rgm-cmp-card__id">{cmp.elements.length} nodes</code>
+                  <div className="rgmx-cmp-card__text">
+                    <div className="rgmx-cmp-card__name" title={cmp.name}>{cmp.name}</div>
+                    <code className="rgmx-cmp-card__id">{cmp.elements.length} nodes</code>
                   </div>
                 </div>
-                <div className="rgm-cmp-card__actions">
+                <div className="rgmx-cmp-card__actions">
                   <button
                     type="button"
-                    className="rgm-ed-btn rgm-ed-btn--primary"
+                    className="rgmx-ed-btn rgmx-ed-btn--primary"
                     style={{ flex: 1, height: 25 }}
                     disabled={Boolean(editingComponentId)}
                     onClick={() => insertComponentInstance(cmp.id, selectedId ?? '0')}
@@ -146,7 +146,7 @@ export function ComponentsPanel({ client, onNotify }: ComponentsPanelProps) {
                   </button>
                   <button
                     type="button"
-                    className={`rgm-ed-btn ${isEditing ? 'rgm-ed-btn--active' : ''}`}
+                    className={`rgmx-ed-btn ${isEditing ? 'rgmx-ed-btn--active' : ''}`}
                     style={{ height: 25 }}
                     onClick={() => enterComponentEdit(cmp.id)}
                     title="Edit master component"
@@ -155,7 +155,7 @@ export function ComponentsPanel({ client, onNotify }: ComponentsPanelProps) {
                   </button>
                   <button
                     type="button"
-                    className="rgm-ed-btn rgm-ed-btn--danger"
+                    className="rgmx-ed-btn rgmx-ed-btn--danger"
                     style={{ height: 25, padding: '0 7px' }}
                     disabled={busy}
                     onClick={() => void handleDelete(cmp)}

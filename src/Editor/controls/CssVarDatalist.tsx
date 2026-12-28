@@ -1,6 +1,6 @@
 import { useEditorStore } from '../store/useEditorStore';
 
-export const CSS_VARS_DATALIST_ID = 'rgm-css-vars-list';
+export const CSS_VARS_DATALIST_ID = 'rgmx-css-vars-list';
 
 export function CssVarDatalist() {
   const variables = useEditorStore((s) => s.globalStyles.variables);

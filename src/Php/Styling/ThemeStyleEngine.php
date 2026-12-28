@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class ThemeStyleEngine
 {
-    public const OPTION_NAME = 'ragnamok_theme_styles';
+    public const OPTION_NAME = 'ragnamox_theme_styles';
 
     public function __construct(
         private readonly CssRuleBuilder $ruleBuilder,
@@ -40,9 +40,9 @@ final class ThemeStyleEngine
             'body' => 'body',
             'headings' => 'h1, h2, h3, h4, h5, h6',
             'links' => 'a',
-            'container' => '.rgm-container',
-            'section' => '.rgm-section',
-            'button' => '.rgm-button',
+            'container' => '.rgmx-container',
+            'section' => '.rgmx-section',
+            'button' => '.rgmx-button',
         ];
 
         $chunks = [];

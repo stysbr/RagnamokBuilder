@@ -6,18 +6,18 @@ import type { MotionTimeline } from '@shared/motion';
 
 describe('snippet helper', () => {
   const byId: Record<string, ElementNode> = {
-    rgm_sec1: {
-      id: 'rgm_sec1',
+    rgmx_sec1: {
+      id: 'rgmx_sec1',
       name: 'section',
       parent: '0',
-      children: ['rgm_h1'],
+      children: ['rgmx_h1'],
       label: 'Hero',
-      settings: { _cssClasses: 'hero-box', _background: 'var(--rgm-bg)' },
+      settings: { _cssClasses: 'hero-box', _background: 'var(--rgmx-bg)' },
     },
-    rgm_h1: {
-      id: 'rgm_h1',
+    rgmx_h1: {
+      id: 'rgmx_h1',
       name: 'heading',
-      parent: 'rgm_sec1',
+      parent: 'rgmx_sec1',
       children: [],
       label: 'Title',
       settings: { text: 'Hello', _cssId: 'custom-hero-title' },
@@ -27,8 +27,8 @@ describe('snippet helper', () => {
   const styles: GlobalStylesState = {
     breakpoints: [],
     variables: [
-      { id: 'v_bg', name: '--rgm-bg', value: '#0f172a', category: 'color' },
-      { id: 'v_unused', name: '--rgm-unused', value: '#fff', category: 'color' },
+      { id: 'v_bg', name: '--rgmx-bg', value: '#0f172a', category: 'color' },
+      { id: 'v_unused', name: '--rgmx-unused', value: '#fff', category: 'color' },
     ],
     palettes: [],
     globalClasses: [
@@ -44,13 +44,13 @@ describe('snippet helper', () => {
       id: 'tl_1',
       name: 'Hero Reveal',
       trigger: 'load',
-      triggerSelector: '#rgm_sec1',
+      triggerSelector: '#rgmx_sec1',
       scrollTrigger: null,
       tweens: [
         {
           id: 'tw_1',
-          targetId: 'rgm_h1',
-          selector: '#rgm_h1',
+          targetId: 'rgmx_h1',
+          selector: '#rgmx_h1',
           method: 'from',
           duration: 0.6,
           delay: 0,
@@ -62,17 +62,17 @@ describe('snippet helper', () => {
   ];
 
   it('exports only used classes, variables, and related timelines', () => {
-    const snippet = exportElementSnippet(byId, 'rgm_sec1', styles, timelines);
+    const snippet = exportElementSnippet(byId, 'rgmx_sec1', styles, timelines);
     expect(snippet).not.toBeNull();
     expect(snippet!.format).toBe(SNIPPET_FORMAT);
     expect(snippet!.elements).toHaveLength(2);
     expect(snippet!.globalClasses.map((c) => c.name)).toEqual(['hero-box']);
-    expect(snippet!.variables.map((v) => v.name)).toEqual(['--rgm-bg']);
+    expect(snippet!.variables.map((v) => v.name)).toEqual(['--rgmx-bg']);
     expect(snippet!.timelines).toHaveLength(1);
   });
 
   it('parses valid snippet JSON and rejects invalid payloads', () => {
-    const snippet = exportElementSnippet(byId, 'rgm_sec1', styles, timelines)!;
+    const snippet = exportElementSnippet(byId, 'rgmx_sec1', styles, timelines)!;
     const parsed = parseSnippetJson(JSON.stringify(snippet));
     expect(parsed).not.toBeNull();
     expect(parsed!.elements).toHaveLength(2);
@@ -81,12 +81,12 @@ describe('snippet helper', () => {
   });
 
   it('remaps element IDs, removes _cssId, and updates timeline targets', () => {
-    const snippet = exportElementSnippet(byId, 'rgm_sec1', styles, timelines)!;
+    const snippet = exportElementSnippet(byId, 'rgmx_sec1', styles, timelines)!;
     const remapped = remapSnippetForInsert(snippet);
     expect(remapped.elements).toHaveLength(2);
     const [newSec, newH1] = remapped.elements;
-    expect(newSec!.id).not.toBe('rgm_sec1');
-    expect(newH1!.id).not.toBe('rgm_h1');
+    expect(newSec!.id).not.toBe('rgmx_sec1');
+    expect(newH1!.id).not.toBe('rgmx_h1');
     expect(newH1!.parent).toBe(newSec!.id);
     expect(newSec!.children).toEqual([newH1!.id]);
     expect(newH1!.settings._cssId).toBeUndefined();

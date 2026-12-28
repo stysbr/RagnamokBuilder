@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { ExportImportSection } from './ExportImportSection';
 import type { AdminStats } from './types';
 
@@ -20,7 +20,7 @@ export function ToolsPage({
   client,
   initialStats,
 }: {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   initialStats?: AdminStats;
 }) {
   const [stats, setStats] = useState<AdminStats | undefined>(initialStats);
@@ -45,18 +45,18 @@ export function ToolsPage({
   };
 
   return (
-    <div className="rgm-ed-stack">
-      <section className="rgm-ed-card">
+    <div className="rgmx-ed-stack">
+      <section className="rgmx-ed-card">
         <h2>Derived CSS Cache</h2>
-        <p className="rgm-ed-muted" style={{ margin: 0 }}>
-          Clear cached <code>post-*.css</code> files in <code>wp-content/uploads/ragnamok/css/</code>.
+        <p className="rgmx-ed-muted" style={{ margin: 0 }}>
+          Clear cached <code>post-*.css</code> files in <code>wp-content/uploads/ragnamox/css/</code>.
           Stylesheets recompile automatically on the next page visit.
         </p>
-        <div className="rgm-ed-row" style={{ marginTop: 6 }}>
-          <span className="rgm-ed-pill">
+        <div className="rgmx-ed-row" style={{ marginTop: 6 }}>
+          <span className="rgmx-ed-pill">
             {stats?.css_cache_files ?? 0} cached file(s)
           </span>
-          <span className="rgm-ed-pill">
+          <span className="rgmx-ed-pill">
             {formatBytes(stats?.css_cache_bytes ?? 0)}
           </span>
           <button
@@ -69,7 +69,7 @@ export function ToolsPage({
           </button>
         </div>
         {message && (
-          <p className={`rgm-ed-status ${isError ? 'rgm-ed-status--err' : 'rgm-ed-status--ok'}`} style={{ margin: 0 }}>
+          <p className={`rgmx-ed-status ${isError ? 'rgmx-ed-status--err' : 'rgmx-ed-status--ok'}`} style={{ margin: 0 }}>
             {message}
           </p>
         )}

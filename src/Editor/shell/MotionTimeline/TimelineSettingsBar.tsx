@@ -35,13 +35,13 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
   const scrubVal = st.scrub === false ? 'false' : st.scrub === true ? 'true' : String(st.scrub);
 
   return (
-    <div className="rgm-mt-settings">
-      <div className="rgm-mt-settings__row">
-        <label className="rgm-mt-field">
+    <div className="rgmx-mt-settings">
+      <div className="rgmx-mt-settings__row">
+        <label className="rgmx-mt-field">
           <span>Name</span>
           <input value={timeline.name} onChange={(e) => onChange({ ...timeline, name: e.target.value })} />
         </label>
-        <label className="rgm-mt-field">
+        <label className="rgmx-mt-field">
           <span>Trigger</span>
           <select value={timeline.trigger} onChange={(e) => setTrigger(e.target.value as MotionTriggerType)}>
             <option value="load">Page Load</option>
@@ -51,17 +51,17 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
           </select>
         </label>
         {(timeline.trigger === 'click' || timeline.trigger === 'hover') && (
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Event Target Selector</span>
             <input
-              className="rgm-ed-mono"
-              placeholder="#rgm_id or .btn"
+              className="rgmx-ed-mono"
+              placeholder="#rgmx_id or .btn"
               value={timeline.triggerSelector ?? ''}
               onChange={(e) => onChange({ ...timeline, triggerSelector: e.target.value })}
             />
           </label>
         )}
-        <label className="rgm-mt-field">
+        <label className="rgmx-mt-field">
           <span>MatchMedia</span>
           <select
             value={timeline.matchMedia ?? 'all'}
@@ -73,7 +73,7 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
             <option value="mobile">Mobile Only</option>
           </select>
         </label>
-        <label className="rgm-mt-field rgm-mt-field--sm">
+        <label className="rgmx-mt-field rgmx-mt-field--sm">
           <span>Repeat</span>
           <input
             type="number"
@@ -83,11 +83,11 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
             onChange={(e) => onChange({ ...timeline, repeat: Number(e.target.value) })}
           />
         </label>
-        <label className="rgm-mt-check">
+        <label className="rgmx-mt-check">
           <input type="checkbox" checked={Boolean(timeline.yoyo)} onChange={(e) => onChange({ ...timeline, yoyo: e.target.checked })} />
           <span>Yoyo</span>
         </label>
-        <label className="rgm-mt-check">
+        <label className="rgmx-mt-check">
           <input
             type="checkbox"
             checked={timeline.respectReducedMotion !== false}
@@ -98,20 +98,20 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
       </div>
 
       {timeline.trigger === 'scroll' && (
-        <div className="rgm-mt-settings__row rgm-mt-settings__st">
-          <label className="rgm-mt-field">
+        <div className="rgmx-mt-settings__row rgmx-mt-settings__st">
+          <label className="rgmx-mt-field">
             <span>ST Trigger</span>
-            <input className="rgm-ed-mono" placeholder="#rgm_id" value={st.trigger} onChange={(e) => patchSt({ trigger: e.target.value })} />
+            <input className="rgmx-ed-mono" placeholder="#rgmx_id" value={st.trigger} onChange={(e) => patchSt({ trigger: e.target.value })} />
           </label>
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Start</span>
-            <input className="rgm-ed-mono" placeholder="top 80%" value={st.start} onChange={(e) => patchSt({ start: e.target.value })} />
+            <input className="rgmx-ed-mono" placeholder="top 80%" value={st.start} onChange={(e) => patchSt({ start: e.target.value })} />
           </label>
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>End</span>
-            <input className="rgm-ed-mono" placeholder="bottom 20%" value={st.end} onChange={(e) => patchSt({ end: e.target.value })} />
+            <input className="rgmx-ed-mono" placeholder="bottom 20%" value={st.end} onChange={(e) => patchSt({ end: e.target.value })} />
           </label>
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Scrub</span>
             <select
               value={scrubVal}
@@ -127,24 +127,24 @@ export function TimelineSettingsBar({ timeline, onChange }: TimelineSettingsBarP
               <option value="2">Smooth 2s</option>
             </select>
           </label>
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Toggle Actions</span>
             <input
-              className="rgm-ed-mono"
+              className="rgmx-ed-mono"
               placeholder="play none none reverse"
               value={st.toggleActions ?? 'play none none reverse'}
               onChange={(e) => patchSt({ toggleActions: e.target.value })}
             />
           </label>
-          <label className="rgm-mt-check">
+          <label className="rgmx-mt-check">
             <input type="checkbox" checked={st.pin} onChange={(e) => patchSt({ pin: e.target.checked })} />
             <span>Pin</span>
           </label>
-          <label className="rgm-mt-check">
+          <label className="rgmx-mt-check">
             <input type="checkbox" checked={Boolean(st.once)} onChange={(e) => patchSt({ once: e.target.checked })} />
             <span>Once</span>
           </label>
-          <label className="rgm-mt-check">
+          <label className="rgmx-mt-check">
             <input type="checkbox" checked={st.markers} onChange={(e) => patchSt({ markers: e.target.checked })} />
             <span>Markers</span>
           </label>

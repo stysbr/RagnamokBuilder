@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Exporter;
+namespace Ragnamox\Exporter;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Rendering\ElementTreeRenderer;
-use Ragnamok\Rendering\HtmlAttributeBuilder;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Rendering\ElementTreeRenderer;
+use Ragnamox\Rendering\HtmlAttributeBuilder;
 
 /**
- * Compiles Ragnamok element trees for dynamic CPT templates (single/archive) into
+ * Compiles Ragnamox element trees for dynamic CPT templates (single/archive) into
  * WordPress PHP templates using nonce-protected tokens so user input is neutralized
  * before compiler-generated PHP tags are inserted.
  */
@@ -50,8 +50,8 @@ final class DynamicTemplatePhpCompiler
         $registerToken = static function (string $phpSnippet, bool $urlSafe = false) use (&$tokenMap, &$counter, $nonce): string {
             $idx = $counter++;
             $token = $urlSafe
-                ? 'https://rgmdyn.invalid/' . $nonce . 'x' . $idx . 'end'
-                : 'rgmdyn' . $nonce . 'x' . $idx . 'end';
+                ? 'https://rgmxdyn.invalid/' . $nonce . 'x' . $idx . 'end'
+                : 'rgmxdyn' . $nonce . 'x' . $idx . 'end';
             $tokenMap[$token] = $phpSnippet;
             return $token;
         };
@@ -415,7 +415,7 @@ final class DynamicTemplatePhpCompiler
         }
 
         if ($tag === 'woo_stock') {
-            $expr = "(function_exists('wc_get_product') && (\$p = wc_get_product(get_the_ID())) && method_exists(\$p, 'is_in_stock')) ? (\$p->is_in_stock() ? __('In stock', 'ragnamok') : __('Out of stock', 'ragnamok')) : ''";
+            $expr = "(function_exists('wc_get_product') && (\$p = wc_get_product(get_the_ID())) && method_exists(\$p, 'is_in_stock')) ? (\$p->is_in_stock() ? __('In stock', 'ragnamox') : __('Out of stock', 'ragnamox')) : ''";
             return [$wrapScalar($expr), false];
         }
 
@@ -433,17 +433,17 @@ final class DynamicTemplatePhpCompiler
             'post-title' => sprintf(
                 '<%1$s%2$s>%3$s</%1$s>',
                 $this->resolveSafeTag($node, 'h1'),
-                $this->renderRootAttrs($node, ['rgm-post-title']),
+                $this->renderRootAttrs($node, ['rgmx-post-title']),
                 $registerToken('<?php echo esc_html(get_the_title()); ?>')
             ),
             'post-excerpt' => sprintf(
                 '<div%s>%s</div>',
-                $this->renderRootAttrs($node, ['rgm-post-excerpt']),
+                $this->renderRootAttrs($node, ['rgmx-post-excerpt']),
                 $registerToken('<?php echo wp_kses_post(get_the_excerpt()); ?>')
             ),
             'post-content' => sprintf(
                 '<div%s>%s</div>',
-                $this->renderRootAttrs($node, ['rgm-post-content']),
+                $this->renderRootAttrs($node, ['rgmx-post-content']),
                 $registerToken('<?php the_content(); ?>')
             ),
             'post-meta' => $this->compilePostMetaElement($node, $registerToken),
@@ -464,37 +464,37 @@ final class DynamicTemplatePhpCompiler
         }
 
         $sep = isset($node->settings['separator']) && is_string($node->settings['separator']) ? trim($node->settings['separator']) : '·';
-        $sepHtml = ' <span class="rgm-meta-sep" aria-hidden="true">' . esc_html($sep) . '</span> ';
+        $sepHtml = ' <span class="rgmx-meta-sep" aria-hidden="true">' . esc_html($sep) . '</span> ';
         $sepLiteral = var_export($sepHtml, true);
-        $openTagLiteral = var_export('<div' . $this->renderRootAttrs($node, ['rgm-post-meta']) . '>', true);
+        $openTagLiteral = var_export('<div' . $this->renderRootAttrs($node, ['rgmx-post-meta']) . '>', true);
 
         $blocks = [];
         if ($showAuthor) {
             $blocks[] = "  if (function_exists('get_the_author')) {\n"
                 . "    \$author = get_the_author();\n"
-                . "    if (\$author !== '') \$parts[] = '<span class=\"rgm-meta-author\">' . esc_html(\$author) . '</span>';\n"
+                . "    if (\$author !== '') \$parts[] = '<span class=\"rgmx-meta-author\">' . esc_html(\$author) . '</span>';\n"
                 . "  }\n";
         }
         if ($showDate) {
             $blocks[] = "  if (function_exists('get_the_date')) {\n"
                 . "    \$date = get_the_date();\n"
-                . "    if (is_string(\$date) && \$date !== '') \$parts[] = sprintf('<time class=\"rgm-meta-date\" datetime=\"%s\">%s</time>', esc_attr((string) get_the_date('c')), esc_html(\$date));\n"
+                . "    if (is_string(\$date) && \$date !== '') \$parts[] = sprintf('<time class=\"rgmx-meta-date\" datetime=\"%s\">%s</time>', esc_attr((string) get_the_date('c')), esc_html(\$date));\n"
                 . "  }\n";
         }
         if ($showCats) {
             $blocks[] = "  if (function_exists('get_the_category_list')) {\n"
                 . "    \$cats = get_the_category_list(', ');\n"
-                . "    if (is_string(\$cats) && \$cats !== '') \$parts[] = '<span class=\"rgm-meta-cats\">' . wp_kses_post(\$cats) . '</span>';\n"
+                . "    if (is_string(\$cats) && \$cats !== '') \$parts[] = '<span class=\"rgmx-meta-cats\">' . wp_kses_post(\$cats) . '</span>';\n"
                 . "  }\n";
         }
 
         $php = "<?php\n"
-            . "\$rgm_meta = (static function (): string {\n"
+            . "\$rgmx_meta = (static function (): string {\n"
             . "  \$parts = [];\n"
             . implode('', $blocks)
             . "  return \$parts === [] ? '' : implode({$sepLiteral}, \$parts);\n"
             . "})();\n"
-            . "if (\$rgm_meta !== '') echo {$openTagLiteral} . \$rgm_meta . '</div>';\n"
+            . "if (\$rgmx_meta !== '') echo {$openTagLiteral} . \$rgmx_meta . '</div>';\n"
             . "?>";
 
         return $registerToken($php);
@@ -552,9 +552,9 @@ final class DynamicTemplatePhpCompiler
             }
         }
 
-        $qVar = '$rgm_q_' . $loopIdx;
-        $prevVar = '$rgm_prev_post_' . $loopIdx;
-        $pagedVar = '$rgm_paged_' . $loopIdx;
+        $qVar = '$rgmx_q_' . $loopIdx;
+        $prevVar = '$rgmx_prev_post_' . $loopIdx;
+        $pagedVar = '$rgmx_paged_' . $loopIdx;
         $argsCode = var_export($args, true);
 
         $pagedInit = '';
@@ -562,18 +562,18 @@ final class DynamicTemplatePhpCompiler
         if ($hasExplicitPaged) {
             $pagedVal = max(1, (int) $config['paged']);
             $pagedInit = "{$pagedVar} = {$pagedVal};\n";
-            $pagedAssign = "\$rgm_args_{$loopIdx}['paged'] = {$pagedVar};\n";
+            $pagedAssign = "\$rgmx_args_{$loopIdx}['paged'] = {$pagedVar};\n";
         } elseif ($paginate) {
             $pagedInit = "{$pagedVar} = function_exists('get_query_var') ? max(1, (int) get_query_var('paged'), (int) get_query_var('page')) : 1;\n";
-            $pagedAssign = "\$rgm_args_{$loopIdx}['paged'] = {$pagedVar};\n";
+            $pagedAssign = "\$rgmx_args_{$loopIdx}['paged'] = {$pagedVar};\n";
         }
 
         $openPhp = "<?php\n"
             . "{$prevVar} = \$GLOBALS['post'] ?? null;\n"
             . $pagedInit
-            . "\$rgm_args_{$loopIdx} = {$argsCode};\n"
+            . "\$rgmx_args_{$loopIdx} = {$argsCode};\n"
             . $pagedAssign
-            . "{$qVar} = new WP_Query(\$rgm_args_{$loopIdx});\n"
+            . "{$qVar} = new WP_Query(\$rgmx_args_{$loopIdx});\n"
             . "if ({$qVar}->have_posts()) :\n"
             . "  while ({$qVar}->have_posts()) : {$qVar}->the_post();\n"
             . "?>\n";
@@ -581,8 +581,8 @@ final class DynamicTemplatePhpCompiler
         $paginationPhp = '';
         if ($paginate) {
             $paginationPhp = "  if ({$qVar}->max_num_pages > 1 && function_exists('paginate_links')) {\n"
-                . "    \$rgm_links_{$loopIdx} = paginate_links(['total' => max(1, (int) {$qVar}->max_num_pages), 'current' => {$pagedVar}, 'type' => 'plain']);\n"
-                . "    if (is_string(\$rgm_links_{$loopIdx}) && \$rgm_links_{$loopIdx} !== '') echo '<nav class=\"rgm-query-pagination\" aria-label=\"Pagination\">' . \$rgm_links_{$loopIdx} . '</nav>';\n"
+                . "    \$rgmx_links_{$loopIdx} = paginate_links(['total' => max(1, (int) {$qVar}->max_num_pages), 'current' => {$pagedVar}, 'type' => 'plain']);\n"
+                . "    if (is_string(\$rgmx_links_{$loopIdx}) && \$rgmx_links_{$loopIdx} !== '') echo '<nav class=\"rgmx-query-pagination\" aria-label=\"Pagination\">' . \$rgmx_links_{$loopIdx} . '</nav>';\n"
                 . "  }\n";
         }
 
@@ -595,7 +595,7 @@ final class DynamicTemplatePhpCompiler
         if ($emptyText !== '') {
             $emptyMid = $registerToken($postLoopCleanup . "else :\n?>\n");
             $emptyEnd = $registerToken("\n<?php\nendif;\n?>");
-            return $registerToken($openPhp) . $itemHtml . $emptyMid . '<p class="rgm-query-empty">' . esc_html($emptyText) . '</p>' . $emptyEnd;
+            return $registerToken($openPhp) . $itemHtml . $emptyMid . '<p class="rgmx-query-empty">' . esc_html($emptyText) . '</p>' . $emptyEnd;
         }
 
         return $registerToken($openPhp) . $itemHtml . $registerToken($postLoopCleanup . "endif;\n?>");
@@ -619,7 +619,7 @@ final class DynamicTemplatePhpCompiler
     private function renderRootAttrs(ElementNode $node, array $baseClasses): string
     {
         $classes = $baseClasses;
-        $classes[] = 'rgm-el-' . $node->name;
+        $classes[] = 'rgmx-el-' . $node->name;
 
         if (isset($node->settings['_cssClasses']) && is_string($node->settings['_cssClasses'])) {
             foreach (preg_split('/\s+/', trim($node->settings['_cssClasses'])) ?: [] as $cls) {
@@ -637,7 +637,7 @@ final class DynamicTemplatePhpCompiler
 
         $attrs = array_merge([
             'id' => $htmlId,
-            'data-rgm-id' => $node->id,
+            'data-rgmx-id' => $node->id,
             'class' => implode(' ', array_unique(array_filter($classes))),
         ], HtmlAttributeBuilder::extractCustomAttributes($node->settings));
 

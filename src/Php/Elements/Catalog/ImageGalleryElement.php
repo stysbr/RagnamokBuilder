@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class ImageGalleryElement extends AbstractElement
 {
@@ -43,12 +43,12 @@ final class ImageGalleryElement extends AbstractElement
                 continue;
             }
             $alt = isset($parts[1]) ? esc_attr(trim($parts[1])) : '';
-            $itemsHtml .= sprintf('<figure class="rgm-gallery-item"><img src="%s" alt="%s" loading="lazy"></figure>', $url, $alt);
+            $itemsHtml .= sprintf('<figure class="rgmx-gallery-item"><img src="%s" alt="%s" loading="lazy"></figure>', $url, $alt);
         }
 
         return sprintf(
             '<div%s style="display:grid;grid-template-columns:repeat(%d,minmax(0,1fr));gap:%s;">%s</div>',
-            $this->renderRootAttrs($node, ['rgm-gallery']),
+            $this->renderRootAttrs($node, ['rgmx-gallery']),
             $cols,
             esc_attr($gap),
             $itemsHtml

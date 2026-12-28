@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug or unexpected behavior in Ragnamok Builder
+description: Report a bug or unexpected behavior in Ragnamox Builder
 labels: [bug]
 body:
   - type: textarea
@@ -27,6 +27,6 @@ body:
         - WordPress version:
         - PHP version:
         - Browser / OS:
-        - Ragnamok version: 0.1.0
+        - Ragnamox version: 0.1.0
     validations:
       required: false

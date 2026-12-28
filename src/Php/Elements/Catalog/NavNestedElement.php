@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class NavNestedElement extends AbstractElement
 {
@@ -19,6 +19,6 @@ final class NavNestedElement extends AbstractElement
 
     public function render(ElementNode $node, string $childrenHtml = ''): string
     {
-        return sprintf('<nav%s aria-label="Primary">%s</nav>', $this->renderRootAttrs($node, ['rgm-nav']), $childrenHtml);
+        return sprintf('<nav%s aria-label="Primary">%s</nav>', $this->renderRootAttrs($node, ['rgmx-nav']), $childrenHtml);
     }
 }

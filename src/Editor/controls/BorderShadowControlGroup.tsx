@@ -44,10 +44,10 @@ export function BorderShadowControlGroup({ read, scope, forceOpen = false, onPat
         </select>
       </PropertyField>
       <PropertyField label="Border Color" modified={hasValue(read('_borderColor'))} scope={scope} onReset={() => onReset(['_borderColor'])}>
-        <ColorTokenInput value={str(read('_borderColor'))} placeholder="var(--rgm-border)" onChange={(v) => onPatch({ _borderColor: v })} />
+        <ColorTokenInput value={str(read('_borderColor'))} placeholder="var(--rgmx-border)" onChange={(v) => onPatch({ _borderColor: v })} />
       </PropertyField>
       <PropertyField label="Shorthand Border" modified={hasValue(read('_border'))} scope={scope} onReset={() => onReset(['_border'])}>
-        <input list={CSS_VARS_DATALIST_ID} value={str(read('_border'))} placeholder="1px solid var(--rgm-border)" onChange={(e) => onPatch({ _border: e.target.value })} />
+        <input list={CSS_VARS_DATALIST_ID} value={str(read('_border'))} placeholder="1px solid var(--rgmx-border)" onChange={(e) => onPatch({ _border: e.target.value })} />
       </PropertyField>
       <SpacingBoxControl
         label="Border Radius"
@@ -82,7 +82,7 @@ export function TransformFilterControlGroup({ read, scope, forceOpen = false, on
       <PropertyField label="Backdrop Filter" modified={hasValue(read('_backdropFilter'))} scope={scope} onReset={() => onReset(['_backdropFilter'])}>
         <input value={str(read('_backdropFilter'))} placeholder="blur(12px) saturate(1.4)" onChange={(e) => onPatch({ _backdropFilter: e.target.value })} />
       </PropertyField>
-      <div className="rgm-ed-row">
+      <div className="rgmx-ed-row">
         <PropertyField label="Mix Blend Mode" modified={hasValue(read('_mixBlendMode'))} scope={scope} onReset={() => onReset(['_mixBlendMode'])}>
           <select value={str(read('_mixBlendMode'))} onChange={(e) => onPatch({ _mixBlendMode: e.target.value })}>
             <option value="">normal</option>

@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Tests\Unit;
+namespace Ragnamox\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Ragnamok\Core\ServiceContainer;
+use Ragnamox\Core\ServiceContainer;
 use RuntimeException;
 use stdClass;
 

@@ -1,6 +1,6 @@
 export type AdminScreen = 'dashboard' | 'submissions' | 'settings' | 'tools';
 
-export interface RagnamokSettings {
+export interface RagnamoxSettings {
   post_types: string[];
   css_output_mode: 'external' | 'inline';
   enable_cascade_layers: boolean;
@@ -74,7 +74,7 @@ export interface AdminBootData {
   screen?: AdminScreen;
   restUrl: string;
   nonce: string;
-  settings: RagnamokSettings;
+  settings: RagnamoxSettings;
   systemInfo: SystemInfo;
   availablePostTypes: SelectablePostType[];
   stats?: AdminStats;
@@ -86,7 +86,7 @@ export interface AdminBootData {
   adminUrls?: AdminUrls;
 }
 
-export type SettingsUpdatePayload = Partial<Omit<RagnamokSettings, 'mcp_token_configured'>> & {
+export type SettingsUpdatePayload = Partial<Omit<RagnamoxSettings, 'mcp_token_configured'>> & {
   mcp_token?: string;
   mcp_token_revoke?: boolean;
 };

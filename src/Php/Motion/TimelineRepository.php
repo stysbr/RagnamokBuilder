@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Motion;
+namespace Ragnamox\Motion;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class TimelineRepository
 {
-    public const META_KEY = '_ragnamok_motion_timelines';
+    public const META_KEY = '_ragnamox_motion_timelines';
 
     /**
      * @return list<array<string, mixed>>

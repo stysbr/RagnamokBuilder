@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -70,7 +70,7 @@ final class CssRuleBuilder
     ];
 
     /**
-     * Convert a Ragnamok settings map into CSS declarations.
+     * Convert a Ragnamox settings map into CSS declarations.
      *
      * @param array<string, mixed> $settings
      * @return list<string>

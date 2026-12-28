@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { SubmissionItem } from './types';
 
 interface SubmissionsResponse {
@@ -21,7 +21,7 @@ function summarizePayload(payload: Record<string, unknown>): string {
     .join(' · ');
 }
 
-export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
+export function SubmissionsPage({ client }: { client: RagnamoxApiClient }) {
   const [items, setItems] = useState<SubmissionItem[]>([]);
   const [forms, setForms] = useState<string[]>([]);
   const [total, setTotal] = useState(0);
@@ -91,7 +91,7 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ragnamok-submissions${formFilter ? `-${formFilter}` : ''}-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `ragnamox-submissions${formFilter ? `-${formFilter}` : ''}-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     } catch {
@@ -102,10 +102,10 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
   };
 
   return (
-    <div className="rgm-ed-stack">
-      <section className="rgm-ed-card">
-        <div className="rgm-ed-row rgm-ed-row--between">
-          <div className="rgm-ed-row">
+    <div className="rgmx-ed-stack">
+      <section className="rgmx-ed-card">
+        <div className="rgmx-ed-row rgmx-ed-row--between">
+          <div className="rgmx-ed-row">
             <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
               <input
                 type="text"
@@ -140,15 +140,15 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
           </button>
         </div>
 
-        {error && <p className="rgm-ed-status rgm-ed-status--err">{error}</p>}
+        {error && <p className="rgmx-ed-status rgmx-ed-status--err">{error}</p>}
 
         {loading ? (
-          <p className="rgm-ed-muted">Loading submissions...</p>
+          <p className="rgmx-ed-muted">Loading submissions...</p>
         ) : items.length === 0 ? (
-          <p className="rgm-ed-muted">No form submissions found.</p>
+          <p className="rgmx-ed-muted">No form submissions found.</p>
         ) : (
-          <div className="rgm-ed-table-wrap">
-            <table className="widefat striped rgm-ed-table">
+          <div className="rgmx-ed-table-wrap">
+            <table className="widefat striped rgmx-ed-table">
               <thead>
                 <tr>
                   <th style={{ width: 64 }}>ID</th>
@@ -166,17 +166,17 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
                     <td>
                       <code>{item.form_id || 'default'}</code>
                     </td>
-                    <td className="rgm-ed-cell-summary">{summarizePayload(item.payload)}</td>
+                    <td className="rgmx-ed-cell-summary">{summarizePayload(item.payload)}</td>
                     <td>{item.post_id > 0 ? `#${item.post_id}` : '—'}</td>
                     <td>{item.created_at}</td>
                     <td>
-                      <div className="rgm-ed-row" style={{ gap: 6 }}>
+                      <div className="rgmx-ed-row" style={{ gap: 6 }}>
                         <button type="button" className="button button-small" onClick={() => setActive(item)}>
                           View
                         </button>
                         <button
                           type="button"
-                          className="button button-small rgm-ed-btn-danger"
+                          className="button button-small rgmx-ed-btn-danger"
                           onClick={() => void handleDelete(item.id)}
                         >
                           Delete
@@ -192,15 +192,15 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
       </section>
 
       {active && (
-        <div className="rgm-ed-modal-backdrop" onClick={() => setActive(null)} role="presentation">
+        <div className="rgmx-ed-modal-backdrop" onClick={() => setActive(null)} role="presentation">
           <div
-            className="rgm-ed-modal"
+            className="rgmx-ed-modal"
             role="dialog"
             aria-modal="true"
             aria-label={`Submission #${active.id}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rgm-ed-row rgm-ed-row--between">
+            <div className="rgmx-ed-row rgmx-ed-row--between">
               <h3>
                 Submission #{active.id} <code>{active.form_id}</code>
               </h3>
@@ -208,10 +208,10 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
                 Close
               </button>
             </div>
-            <p className="rgm-ed-muted" style={{ margin: '4px 0 12px' }}>
+            <p className="rgmx-ed-muted" style={{ margin: '4px 0 12px' }}>
               Post #{active.post_id || '—'} · {active.created_at}
             </p>
-            <dl className="rgm-ed-kv">
+            <dl className="rgmx-ed-kv">
               {Object.entries(active.payload).map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
@@ -221,10 +221,10 @@ export function SubmissionsPage({ client }: { client: RagnamokApiClient }) {
                 </div>
               ))}
             </dl>
-            <div className="rgm-ed-row" style={{ justifyContent: 'flex-end', marginTop: 14 }}>
+            <div className="rgmx-ed-row" style={{ justifyContent: 'flex-end', marginTop: 14 }}>
               <button
                 type="button"
-                className="button rgm-ed-btn-danger"
+                className="button rgmx-ed-btn-danger"
                 onClick={() => void handleDelete(active.id)}
               >
                 Delete Entry

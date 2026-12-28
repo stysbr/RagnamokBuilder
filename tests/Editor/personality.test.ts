@@ -14,12 +14,12 @@ import {
   setPersonalityJokes,
 } from '@shared/personality/roasts';
 
-describe('Ragnamok Personality', () => {
+describe('Ragnamox Personality', () => {
   beforeEach(() => {
     resetRoastsForTest();
   });
 
-  it('switches cleanly between Ragnamok dry tone and Client Mode professional copy', () => {
+  it('switches cleanly between Ragnamox dry tone and Client Mode professional copy', () => {
     expect(getCopy('saveSuccess', true)).toBe('Saved successfully.');
     expect(getCopy('saveSuccess', false)).toContain('Saved.');
     expect(getCopy('unsavedTitle', true)).toBe('Unsaved Changes');

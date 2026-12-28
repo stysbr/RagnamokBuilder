@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Rendering\HtmlAttributeBuilder;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Rendering\HtmlAttributeBuilder;
 
 final class ButtonElement extends AbstractElement
 {
@@ -32,7 +32,7 @@ final class ButtonElement extends AbstractElement
         $text = html_entity_decode($rawText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $rawHref = isset($node->settings['href']) && is_string($node->settings['href']) ? trim($node->settings['href']) : '';
         $href = $rawHref !== '' ? html_entity_decode($rawHref, ENT_QUOTES | ENT_HTML5, 'UTF-8') : '';
-        $attrs = $this->rootAttributes($node, ['rgm-button']);
+        $attrs = $this->rootAttributes($node, ['rgmx-button']);
 
         if ($href !== '') {
             $attrs['href'] = esc_url($href);

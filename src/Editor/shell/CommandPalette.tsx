@@ -76,7 +76,7 @@ export function CommandPalette({
       run: () =>
         addElement(
           {
-            id: `rgm_${Math.random().toString(16).slice(2, 8)}`,
+            id: `rgmx_${Math.random().toString(16).slice(2, 8)}`,
             name: s.name,
             parent: selectedId ?? '0',
             children: [],
@@ -121,8 +121,8 @@ export function CommandPalette({
     .slice(0, 28);
 
   return (
-    <div className="rgm-modal-backdrop" onClick={onClose}>
-      <div className="rgm-modal-panel rgm-modal-panel--cmd" onClick={(e) => e.stopPropagation()}>
+    <div className="rgmx-modal-backdrop" onClick={onClose}>
+      <div className="rgmx-modal-panel rgmx-modal-panel--cmd" onClick={(e) => e.stopPropagation()}>
         <input
           ref={inputRef}
           value={query}
@@ -145,17 +145,17 @@ export function CommandPalette({
             }
           }}
           placeholder="Type a command, element, or #id..."
-          className="rgm-cmd-input"
+          className="rgmx-cmd-input"
         />
-        <div className="rgm-cmd-list">
+        <div className="rgmx-cmd-list">
           {filtered.length === 0 ? (
-            <div className="rgm-ed-muted">No matching commands.</div>
+            <div className="rgmx-ed-muted">No matching commands.</div>
           ) : (
             filtered.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
-                className={`rgm-cmd-item ${idx === activeIndex ? 'is-active' : ''}`}
+                className={`rgmx-cmd-item ${idx === activeIndex ? 'is-active' : ''}`}
                 style={idx === activeIndex ? { background: 'rgba(57, 255, 102, 0.14)', borderColor: 'rgba(57, 255, 102, 0.45)' } : undefined}
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => {
@@ -163,7 +163,7 @@ export function CommandPalette({
                   onClose();
                 }}
               >
-                <span className="rgm-cmd-label">
+                <span className="rgmx-cmd-label">
                   <small>{item.group}</small>
                   <strong>{item.label}</strong>
                 </span>

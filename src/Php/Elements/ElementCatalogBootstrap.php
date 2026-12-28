@@ -1,60 +1,60 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements;
+namespace Ragnamox\Elements;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Elements\Catalog\AccordionNestedElement;
-use Ragnamok\Elements\Catalog\BackToTopElement;
-use Ragnamok\Elements\Catalog\BlockElement;
-use Ragnamok\Elements\Catalog\BreadcrumbsElement;
-use Ragnamok\Elements\Catalog\ButtonElement;
-use Ragnamok\Elements\Catalog\CodeElement;
-use Ragnamok\Elements\Catalog\ComponentElement;
-use Ragnamok\Elements\Catalog\ContainerElement;
-use Ragnamok\Elements\Catalog\CustomHtmlElement;
-use Ragnamok\Elements\Catalog\DivElement;
-use Ragnamok\Elements\Catalog\DividerElement;
-use Ragnamok\Elements\Catalog\DropdownElement;
-use Ragnamok\Elements\Catalog\FormElement;
-use Ragnamok\Elements\Catalog\Form\FormCheckboxElement;
-use Ragnamok\Elements\Catalog\Form\FormFieldGroupElement;
-use Ragnamok\Elements\Catalog\Form\FormInputElement;
-use Ragnamok\Elements\Catalog\Form\FormRadioElement;
-use Ragnamok\Elements\Catalog\Form\FormSelectElement;
-use Ragnamok\Elements\Catalog\Form\FormSubmitElement;
-use Ragnamok\Elements\Catalog\Form\FormTextareaElement;
-use Ragnamok\Elements\Catalog\HeadingElement;
-use Ragnamok\Elements\Catalog\IconBoxElement;
-use Ragnamok\Elements\Catalog\ImageElement;
-use Ragnamok\Elements\Catalog\ImageGalleryElement;
-use Ragnamok\Elements\Catalog\ListElement;
-use Ragnamok\Elements\Catalog\NavMenuElement;
-use Ragnamok\Elements\Catalog\NavNestedElement;
-use Ragnamok\Elements\Catalog\OffcanvasElement;
-use Ragnamok\Elements\Catalog\PaginationElement;
-use Ragnamok\Elements\Catalog\PostContentElement;
-use Ragnamok\Elements\Catalog\PostExcerptElement;
-use Ragnamok\Elements\Catalog\PostMetaElement;
-use Ragnamok\Elements\Catalog\PostTitleElement;
-use Ragnamok\Elements\Catalog\RichTextElement;
-use Ragnamok\Elements\Catalog\SearchElement;
-use Ragnamok\Elements\Catalog\SectionElement;
-use Ragnamok\Elements\Catalog\ShortcodeElement;
-use Ragnamok\Elements\Catalog\SiteLogoElement;
-use Ragnamok\Elements\Catalog\SlotElement;
-use Ragnamok\Elements\Catalog\SpacerElement;
-use Ragnamok\Elements\Catalog\SvgElement;
-use Ragnamok\Elements\Catalog\TabsNestedElement;
-use Ragnamok\Elements\Catalog\TemplateElement;
-use Ragnamok\Elements\Catalog\TextElement;
-use Ragnamok\Elements\Catalog\TextLinkElement;
-use Ragnamok\Elements\Catalog\ToggleElement;
-use Ragnamok\Elements\Catalog\VideoElement;
-use Ragnamok\WooCommerce\WooCatalogBootstrap;
+use Ragnamox\Elements\Catalog\AccordionNestedElement;
+use Ragnamox\Elements\Catalog\BackToTopElement;
+use Ragnamox\Elements\Catalog\BlockElement;
+use Ragnamox\Elements\Catalog\BreadcrumbsElement;
+use Ragnamox\Elements\Catalog\ButtonElement;
+use Ragnamox\Elements\Catalog\CodeElement;
+use Ragnamox\Elements\Catalog\ComponentElement;
+use Ragnamox\Elements\Catalog\ContainerElement;
+use Ragnamox\Elements\Catalog\CustomHtmlElement;
+use Ragnamox\Elements\Catalog\DivElement;
+use Ragnamox\Elements\Catalog\DividerElement;
+use Ragnamox\Elements\Catalog\DropdownElement;
+use Ragnamox\Elements\Catalog\FormElement;
+use Ragnamox\Elements\Catalog\Form\FormCheckboxElement;
+use Ragnamox\Elements\Catalog\Form\FormFieldGroupElement;
+use Ragnamox\Elements\Catalog\Form\FormInputElement;
+use Ragnamox\Elements\Catalog\Form\FormRadioElement;
+use Ragnamox\Elements\Catalog\Form\FormSelectElement;
+use Ragnamox\Elements\Catalog\Form\FormSubmitElement;
+use Ragnamox\Elements\Catalog\Form\FormTextareaElement;
+use Ragnamox\Elements\Catalog\HeadingElement;
+use Ragnamox\Elements\Catalog\IconBoxElement;
+use Ragnamox\Elements\Catalog\ImageElement;
+use Ragnamox\Elements\Catalog\ImageGalleryElement;
+use Ragnamox\Elements\Catalog\ListElement;
+use Ragnamox\Elements\Catalog\NavMenuElement;
+use Ragnamox\Elements\Catalog\NavNestedElement;
+use Ragnamox\Elements\Catalog\OffcanvasElement;
+use Ragnamox\Elements\Catalog\PaginationElement;
+use Ragnamox\Elements\Catalog\PostContentElement;
+use Ragnamox\Elements\Catalog\PostExcerptElement;
+use Ragnamox\Elements\Catalog\PostMetaElement;
+use Ragnamox\Elements\Catalog\PostTitleElement;
+use Ragnamox\Elements\Catalog\RichTextElement;
+use Ragnamox\Elements\Catalog\SearchElement;
+use Ragnamox\Elements\Catalog\SectionElement;
+use Ragnamox\Elements\Catalog\ShortcodeElement;
+use Ragnamox\Elements\Catalog\SiteLogoElement;
+use Ragnamox\Elements\Catalog\SlotElement;
+use Ragnamox\Elements\Catalog\SpacerElement;
+use Ragnamox\Elements\Catalog\SvgElement;
+use Ragnamox\Elements\Catalog\TabsNestedElement;
+use Ragnamox\Elements\Catalog\TemplateElement;
+use Ragnamox\Elements\Catalog\TextElement;
+use Ragnamox\Elements\Catalog\TextLinkElement;
+use Ragnamox\Elements\Catalog\ToggleElement;
+use Ragnamox\Elements\Catalog\VideoElement;
+use Ragnamox\WooCommerce\WooCatalogBootstrap;
 
 final class ElementCatalogBootstrap
 {
@@ -117,7 +117,7 @@ final class ElementCatalogBootstrap
         }
 
         WooCatalogBootstrap::registerInto($registry);
-        do_action('ragnamok_register_elements', $registry);
+        do_action('ragnamox_register_elements', $registry);
 
         return $registry;
     }

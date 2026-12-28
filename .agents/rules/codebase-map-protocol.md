@@ -13,9 +13,9 @@ Agent **WAJIB** memperbarui `CODEBASE_MAP.md` pada giliran kerja (turn) yang sam
 3. **Memindahkan atau mengganti nama** file/direktori/namespace.
 4. **Mengubah status modul** (misal dari `[PLANNED F0]` menjadi `[ACTIVE]`).
 5. **Menambah, mengubah, atau menghapus kontrak sistem**:
-   - REST API endpoints (`/wp-json/ragnamok/v1/...`)
-   - Database tables, CPTs, atau post meta keys (`_ragnamok_*`)
-   - WordPress hooks/filters publik (`ragnamok_*`)
+   - REST API endpoints (`/wp-json/ragnamox/v1/...`)
+   - Database tables, CPTs, atau post meta keys (`_ragnamox_*`)
+   - WordPress hooks/filters publik (`ragnamox_*`)
    - Vite build entrypoints
 
 ## 2. Aturan Kualitas Entri Peta

@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Mcp\Tools;
+namespace Ragnamox\Mcp\Tools;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Abilities\TemplateAbilities;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Exporter\PackageExporter;
-use Ragnamok\Exporter\StandaloneThemeCompiler;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Abilities\TemplateAbilities;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Exporter\PackageExporter;
+use Ragnamox\Exporter\StandaloneThemeCompiler;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Storage\SaveCoordinator;
 
 final class WorkflowTools
 {
@@ -33,7 +33,7 @@ final class WorkflowTools
     {
         return [
             'list_components' => [
-                'description' => 'List all reusable Ragnamok components.',
+                'description' => 'List all reusable Ragnamox components.',
                 'inputSchema' => ['type' => 'object', 'properties' => (object) []],
                 'handler' => fn(): mixed => ['components' => $this->components->getAll()],
             ],
@@ -73,14 +73,14 @@ final class WorkflowTools
                 'handler' => fn(array $a): mixed => ['deleted' => $this->components->delete((string) ($a['id'] ?? ''))],
             ],
             'list_templates' => [
-                'description' => 'List Ragnamok templates (header, footer, single, archive, woocommerce, etc.).',
+                'description' => 'List Ragnamox templates (header, footer, single, archive, woocommerce, etc.).',
                 'inputSchema' => ['type' => 'object', 'properties' => ['template_type' => ['type' => 'string']]],
                 'handler' => fn(array $a): mixed => [
                     'templates' => $this->templates->listTemplates(isset($a['template_type']) && is_string($a['template_type']) ? $a['template_type'] : null),
                 ],
             ],
             'upsert_template' => [
-                'description' => 'Create or update a Ragnamok site template with conditions and elements.',
+                'description' => 'Create or update a Ragnamox site template with conditions and elements.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['title', 'template_type'],
@@ -120,7 +120,7 @@ final class WorkflowTools
                 ],
             ],
             'export_package' => [
-                'description' => 'Export global styles, components, and specified pages as a portable Ragnamok JSON package.',
+                'description' => 'Export global styles, components, and specified pages as a portable Ragnamox JSON package.',
                 'inputSchema' => ['type' => 'object', 'properties' => ['page_ids' => ['type' => 'array', 'items' => ['type' => 'integer']]]],
                 'handler' => fn(array $a): mixed => $this->packageExporter->exportPackage(
                     array_map('intval', isset($a['page_ids']) && is_array($a['page_ids']) ? $a['page_ids'] : []),
@@ -141,9 +141,9 @@ final class WorkflowTools
                 ],
                 'handler' => fn(array $a): mixed => $this->themeCompiler->buildZip(
                     [
-                        'name' => (string) ($a['name'] ?? 'Ragnamok Export'),
-                        'slug' => (string) ($a['slug'] ?? 'ragnamok-export'),
-                        'author' => isset($a['author']) && is_string($a['author']) ? $a['author'] : 'Ragnamok Builder',
+                        'name' => (string) ($a['name'] ?? 'Ragnamox Export'),
+                        'slug' => (string) ($a['slug'] ?? 'ragnamox-export'),
+                        'author' => isset($a['author']) && is_string($a['author']) ? $a['author'] : 'Ragnamox Builder',
                         'version' => isset($a['version']) && is_string($a['version']) ? $a['version'] : '1.0.0',
                     ],
                     array_map('intval', isset($a['page_ids']) && is_array($a['page_ids']) ? $a['page_ids'] : []),

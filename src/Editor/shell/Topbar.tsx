@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import { useEditorStore } from '../store/useEditorStore';
 import type { ElementSchema } from '@shared/element';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { PageSwitcher } from './PageSwitcher';
-import { RagnamokLogo } from './RagnamokLogo';
+import { RagnamoxLogo } from './RagnamoxLogo';
 import { LightModePrankButton } from './LightModePrankButton';
 import {
   DeviceIcon,
@@ -18,7 +18,7 @@ import {
 } from './EditorIcons';
 
 interface TopbarProps {
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   schemas: ElementSchema[];
   adminUrl: string;
   viewUrl: string;
@@ -111,18 +111,18 @@ export function Topbar({
   };
 
   return (
-    <header className="rgm-ed-topbar">
-      <div className="rgm-ed-topbar__group">
-        <a href={adminUrl} onClick={onRequestExit} className="rgm-ed-icon-tool" title="Back to WordPress Dashboard" aria-label="Dashboard">
+    <header className="rgmx-ed-topbar">
+      <div className="rgmx-ed-topbar__group">
+        <a href={adminUrl} onClick={onRequestExit} className="rgmx-ed-icon-tool" title="Back to WordPress Dashboard" aria-label="Dashboard">
           <IconArrowLeft size={15} />
         </a>
-        <span className="rgm-ed-tb-brand" title="Ragnamok Builder" style={{ background: 'transparent', padding: 0 }}>
-          <RagnamokLogo size={22} />
+        <span className="rgmx-ed-tb-brand" title="Ragnamox Builder" style={{ background: 'transparent', padding: 0 }}>
+          <RagnamoxLogo size={22} />
         </span>
-        <span className="rgm-ed-tb-divider" />
+        <span className="rgmx-ed-tb-divider" />
         <button
           type="button"
-          className={`rgm-ed-icon-tool ${globalStylesOpen ? 'is-accent' : ''}`}
+          className={`rgmx-ed-icon-tool ${globalStylesOpen ? 'is-accent' : ''}`}
           onClick={onToggleGlobalStyles}
           title={globalStylesOpen ? 'Back to Page Editor (Esc)' : 'Global Styles Design System'}
           aria-label={globalStylesOpen ? 'Back to Page Editor' : 'Global Styles'}
@@ -131,14 +131,14 @@ export function Topbar({
         </button>
         <button
           type="button"
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           onClick={onOpenPageSettings}
           title="Page SEO, Open Graph, JSON-LD & Performance"
           aria-label="SEO Settings"
         >
           <MagnifyingGlassIcon width={14} height={14} aria-hidden />
         </button>
-        <span className="rgm-ed-tb-divider" />
+        <span className="rgmx-ed-tb-divider" />
         <PageSwitcher
           open={pageSwitcherOpen}
           client={client}
@@ -148,12 +148,12 @@ export function Topbar({
         />
       </div>
 
-      <div ref={bpWrapRef} className="rgm-ed-topbar__group rgm-ed-tb-devices" role="group" aria-label="Responsive breakpoints">
+      <div ref={bpWrapRef} className="rgmx-ed-topbar__group rgmx-ed-tb-devices" role="group" aria-label="Responsive breakpoints">
         {breakpoints.map((bp) => (
           <button
             key={bp.key}
             type="button"
-            className={`rgm-ed-icon-tool ${activeBreakpoint === bp.key ? 'is-active' : ''}`}
+            className={`rgmx-ed-icon-tool ${activeBreakpoint === bp.key ? 'is-active' : ''}`}
             onClick={() => setActiveBreakpoint(bp.key)}
             title={`${bp.label} (${bp.width}px)`}
             aria-label={bp.label}
@@ -163,7 +163,7 @@ export function Topbar({
         ))}
         <button
           type="button"
-          className={`rgm-ed-icon-tool ${bpOpen ? 'is-active' : ''}`}
+          className={`rgmx-ed-icon-tool ${bpOpen ? 'is-active' : ''}`}
           onClick={() => setBpOpen((v) => !v)}
           title="Add custom breakpoint"
           aria-label="Add custom breakpoint"
@@ -173,9 +173,9 @@ export function Topbar({
         </button>
 
         {bpOpen && (
-          <div className="rgm-bp-popover" role="dialog" aria-label="Custom breakpoints">
-            <div className="rgm-bp-popover__head">Custom Breakpoint</div>
-            <div className="rgm-bp-popover__row">
+          <div className="rgmx-bp-popover" role="dialog" aria-label="Custom breakpoints">
+            <div className="rgmx-bp-popover__head">Custom Breakpoint</div>
+            <div className="rgmx-bp-popover__row">
               <input
                 value={bpLabel}
                 onChange={(e) => setBpLabel(e.target.value)}
@@ -202,16 +202,16 @@ export function Topbar({
                 placeholder="px"
                 style={{ width: 70, flex: '0 0 70px' }}
               />
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={handleAddBreakpoint}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={handleAddBreakpoint}>
                 Add
               </button>
             </div>
             {breakpoints.some((b) => !b.isBase && !['tablet', 'mobile', 'desktop'].includes(b.key)) && (
-              <div className="rgm-bp-list">
+              <div className="rgmx-bp-list">
                 {breakpoints
                   .filter((b) => !b.isBase && !['tablet', 'mobile', 'desktop'].includes(b.key))
                   .map((b) => (
-                    <div key={b.key} className="rgm-bp-item">
+                    <div key={b.key} className="rgmx-bp-item">
                       <span>{b.label} <small>{b.width}px</small></span>
                       <button type="button" onClick={() => handleRemoveBreakpoint(b.key)} title={`Remove ${b.label}`}>×</button>
                     </div>
@@ -222,18 +222,18 @@ export function Topbar({
         )}
       </div>
 
-      <div className="rgm-ed-topbar__group">
-        <button type="button" className="rgm-ed-icon-tool" onClick={undo} disabled={!canUndo} title="Undo (Ctrl+Z)" aria-label="Undo">
+      <div className="rgmx-ed-topbar__group">
+        <button type="button" className="rgmx-ed-icon-tool" onClick={undo} disabled={!canUndo} title="Undo (Ctrl+Z)" aria-label="Undo">
           <IconUndo size={14} />
         </button>
-        <button type="button" className="rgm-ed-icon-tool" onClick={redo} disabled={!canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+        <button type="button" className="rgmx-ed-icon-tool" onClick={redo} disabled={!canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
           <IconRedo size={14} />
         </button>
-        <span className="rgm-ed-tb-divider" />
-        <button type="button" className="rgm-ed-tb-btn" onClick={onOpenRevisions} title="Revisions & Snapshots">
+        <span className="rgmx-ed-tb-divider" />
+        <button type="button" className="rgmx-ed-tb-btn" onClick={onOpenRevisions} title="Revisions & Snapshots">
           <span>History</span>
         </button>
-        <button type="button" className="rgm-ed-icon-tool" onClick={onReloadFromServer} title="Sync changes made by AI Agent (MCP)" aria-label="Sync MCP">
+        <button type="button" className="rgmx-ed-icon-tool" onClick={onReloadFromServer} title="Sync changes made by AI Agent (MCP)" aria-label="Sync MCP">
           <IconSync size={14} />
         </button>
         <LightModePrankButton onNotify={onNotify} />
@@ -241,13 +241,13 @@ export function Topbar({
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rgm-ed-icon-tool"
+          className="rgmx-ed-icon-tool"
           title="Open live page in new tab"
           aria-label="View Live Page"
         >
           <IconExternal size={14} />
         </a>
-        <button type="button" className={`rgm-ed-tb-save ${dirty ? 'is-dirty' : ''}`} onClick={onSave} disabled={saving} title="Save (Ctrl+S)">
+        <button type="button" className={`rgmx-ed-tb-save ${dirty ? 'is-dirty' : ''}`} onClick={onSave} disabled={saving} title="Save (Ctrl+S)">
           <IconSave size={13} />
           <span>{saving ? 'Saving' : dirty ? 'Save *' : 'Saved'}</span>
         </button>

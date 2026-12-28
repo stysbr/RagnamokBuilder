@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\CapabilityManager;
+use Ragnamox\Core\CapabilityManager;
 use WP_REST_Request;
 use WP_REST_Response;
 
 abstract class BaseController
 {
-    public const NAMESPACE = 'ragnamok/v1';
+    public const NAMESPACE = 'ragnamox/v1';
 
     abstract public function registerRoutes(): void;
 

@@ -89,13 +89,13 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
   };
 
   return (
-    <div className="rgm-gs-section">
+    <div className="rgmx-gs-section">
       <h2>Global Classes ({classes.length})</h2>
-      <p className="rgm-gs-sub">Click any class and toggle a pseudo-state (<code>:hover</code>, <code>:focus</code>, <code>:active</code>) just like Bricks.</p>
+      <p className="rgmx-gs-sub">Click any class and toggle a pseudo-state (<code>:hover</code>, <code>:focus</code>, <code>:active</code>) just like Bricks.</p>
 
-      <div className="rgm-gs-add-row">
-        <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. card-glass or btn-outline" className="rgm-gs-mono" />
-        <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" onClick={addClass}>+ Create Class</button>
+      <div className="rgmx-gs-add-row">
+        <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. card-glass or btn-outline" className="rgmx-gs-mono" />
+        <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" onClick={addClass}>+ Create Class</button>
         <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter classes..." style={{ paddingRight: 26 }} />
           {search !== '' && (
@@ -105,7 +105,7 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
         {unusedNames.length > 0 && (
           <button
             type="button"
-            className="rgm-gs-btn"
+            className="rgmx-gs-btn"
             onClick={() => {
               onChange(classes.filter((c) => c.locked || !unusedSet.has(c.name)));
               onCleanedUnused?.();
@@ -117,12 +117,12 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
         )}
       </div>
 
-      <div className="rgm-gs-class-grid">
-        <div className="rgm-gs-class-list">
+      <div className="rgmx-gs-class-grid">
+        <div className="rgmx-gs-class-list">
           {visibleClasses.map((cls) => (
             <div
               key={cls.id}
-              className={`rgm-gs-class-row ${selected?.id === cls.id ? 'is-active' : ''}`}
+              className={`rgmx-gs-class-row ${selected?.id === cls.id ? 'is-active' : ''}`}
               onClick={() => {
                 setActiveId(cls.id);
                 setActivePseudo('');
@@ -137,26 +137,26 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
               }}
             >
               <code>.{cls.name}{unusedSet.has(cls.name) ? ' *' : ''}</code>
-              <span className="rgm-gs-row-acts" onClick={(e) => e.stopPropagation()}>
+              <span className="rgmx-gs-row-acts" onClick={(e) => e.stopPropagation()}>
                 <button
                   type="button"
-                  className={`rgm-gs-pill-btn ${cls.locked ? 'is-locked' : ''}`}
+                  className={`rgmx-gs-pill-btn ${cls.locked ? 'is-locked' : ''}`}
                   onClick={() => toggleLock(cls.id)}
                   title={cls.locked ? 'Unlock class' : 'Lock class'}
                 >
                   {cls.locked ? 'Locked' : 'Lock'}
                 </button>
-                <button type="button" className="rgm-gs-icon-del" onClick={() => removeClass(cls.id)} title="Delete class">×</button>
+                <button type="button" className="rgmx-gs-icon-del" onClick={() => removeClass(cls.id)} title="Delete class">×</button>
               </span>
             </div>
           ))}
         </div>
 
         {selected && (
-          <div className="rgm-gs-class-editor">
-            <div className="rgm-gs-editor-head">
+          <div className="rgmx-gs-class-editor">
+            <div className="rgmx-gs-editor-head">
               <h3>.{selected.name}{activePseudo} {selected.locked ? '(Locked)' : ''}</h3>
-              <div className="rgm-gs-pseudo-bar" role="group" aria-label="Pseudo-states">
+              <div className="rgmx-gs-pseudo-bar" role="group" aria-label="Pseudo-states">
                 {PSEUDO_OPTIONS.map((p) => {
                   const isActive = activePseudo === p.value;
                   const modified = classHasPseudo(selected.settings, p.value);
@@ -164,11 +164,11 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
                     <button
                       key={p.value}
                       type="button"
-                      className={`rgm-gs-pseudo-pill ${isActive ? 'is-active' : ''} ${modified ? 'has-styles' : ''}`}
+                      className={`rgmx-gs-pseudo-pill ${isActive ? 'is-active' : ''} ${modified ? 'has-styles' : ''}`}
                       onClick={() => setActivePseudo(isActive ? '' : p.value)}
                       title={isActive ? `Exit ${p.label} (back to Default)` : `Edit ${p.label}`}
                     >
-                      {modified && <span className="rgm-gs-pseudo-dot" />}
+                      {modified && <span className="rgmx-gs-pseudo-dot" />}
                       {p.label}
                     </button>
                   );
@@ -177,16 +177,16 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
             </div>
 
             {activePseudo !== '' && (
-              <button type="button" className="rgm-gs-pseudo-banner" onClick={() => setActivePseudo('')}>
+              <button type="button" className="rgmx-gs-pseudo-banner" onClick={() => setActivePseudo('')}>
                 <span>Editing <code>.{selected.name}{activePseudo}</code></span>
                 <span>× Back to Default</span>
               </button>
             )}
 
-            <div className="rgm-gs-form-grid">
-              <label><span>Background</span><input disabled={selected.locked} value={readVal('_backgroundColor')} placeholder="var(--rgm-surface)" onChange={(e) => setVal('_backgroundColor', e.target.value)} /></label>
-              <label><span>Text Color</span><input disabled={selected.locked} value={readVal('_color')} placeholder="var(--rgm-text)" onChange={(e) => setVal('_color', e.target.value)} /></label>
-              <label><span>Border</span><input disabled={selected.locked} value={readVal('_border')} placeholder="1px solid var(--rgm-border)" onChange={(e) => setVal('_border', e.target.value)} /></label>
+            <div className="rgmx-gs-form-grid">
+              <label><span>Background</span><input disabled={selected.locked} value={readVal('_backgroundColor')} placeholder="var(--rgmx-surface)" onChange={(e) => setVal('_backgroundColor', e.target.value)} /></label>
+              <label><span>Text Color</span><input disabled={selected.locked} value={readVal('_color')} placeholder="var(--rgmx-text)" onChange={(e) => setVal('_color', e.target.value)} /></label>
+              <label><span>Border</span><input disabled={selected.locked} value={readVal('_border')} placeholder="1px solid var(--rgmx-border)" onChange={(e) => setVal('_border', e.target.value)} /></label>
               <label><span>Border Radius</span><input disabled={selected.locked} value={readVal('_borderRadius')} placeholder="10px" onChange={(e) => setVal('_borderRadius', e.target.value)} /></label>
               <label><span>Box Shadow</span><input disabled={selected.locked} value={readVal('_boxShadow')} placeholder="0 8px 24px rgba(0,0,0,.35)" onChange={(e) => setVal('_boxShadow', e.target.value)} /></label>
               <label><span>Transform</span><input disabled={selected.locked} value={readVal('_transform')} placeholder="translateY(-2px)" onChange={(e) => setVal('_transform', e.target.value)} /></label>
@@ -201,9 +201,9 @@ export function ClassesSection({ classes, onChange, unusedNames = [], onCleanedU
                 </>
               )}
             </div>
-            <label className="rgm-gs-full-field">
+            <label className="rgmx-gs-full-field">
               <span>Custom CSS for <code>.{selected.name}{activePseudo}</code> (supports <code>%root%</code>)</span>
-              <textarea rows={4} disabled={selected.locked} className="rgm-gs-mono" value={readVal('_cssCustom')} onChange={(e) => patchCustomCss(e.target.value)} />
+              <textarea rows={4} disabled={selected.locked} className="rgmx-gs-mono" value={readVal('_cssCustom')} onChange={(e) => patchCustomCss(e.target.value)} />
             </label>
           </div>
         )}

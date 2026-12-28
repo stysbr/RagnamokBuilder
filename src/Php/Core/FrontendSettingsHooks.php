@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Core;
+namespace Ragnamox\Core;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Builder\BuilderBootstrap;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Builder\BuilderBootstrap;
 
 final class FrontendSettingsHooks
 {
@@ -61,7 +61,7 @@ final class FrontendSettingsHooks
         if (!(bool) $this->settingsRepository->get('enable_skip_links', true)) {
             return;
         }
-        echo '<a class="rgm-skip-link" href="#main">' . esc_html__('Skip to content', 'ragnamok') . "</a>\n";
+        echo '<a class="rgmx-skip-link" href="#main">' . esc_html__('Skip to content', 'ragnamox') . "</a>\n";
     }
 
     public function maybeDisableEmbed(): void
@@ -79,10 +79,10 @@ final class FrontendSettingsHooks
             return;
         }
 
-        $rgmParam = isset($_GET[BuilderBootstrap::QUERY_VAR]) && is_string($_GET[BuilderBootstrap::QUERY_VAR])
+        $rgmxParam = isset($_GET[BuilderBootstrap::QUERY_VAR]) && is_string($_GET[BuilderBootstrap::QUERY_VAR])
             ? sanitize_key((string) wp_unslash($_GET[BuilderBootstrap::QUERY_VAR]))
             : '';
-        if ($rgmParam === 'run') {
+        if ($rgmxParam === 'run') {
             return;
         }
 
@@ -95,8 +95,8 @@ final class FrontendSettingsHooks
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
         echo '<title>' . esc_html(get_bloginfo('name')) . ' — Maintenance</title>';
         echo '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;text-align:center;padding:24px}</style>';
-        echo '</head><body><main><h1>' . esc_html__('Under Maintenance', 'ragnamok') . '</h1>';
-        echo '<p>' . esc_html__('We are currently updating the site. Please check back shortly.', 'ragnamok') . '</p></main></body></html>';
+        echo '</head><body><main><h1>' . esc_html__('Under Maintenance', 'ragnamox') . '</h1>';
+        echo '<p>' . esc_html__('We are currently updating the site. Please check back shortly.', 'ragnamox') . '</p></main></body></html>';
         exit;
     }
 

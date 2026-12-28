@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class SiteLogoElement extends AbstractElement
 {
@@ -46,8 +46,8 @@ final class SiteLogoElement extends AbstractElement
 
         $inner = $src !== ''
             ? sprintf('<img src="%s" alt="%s" style="max-width:%s;height:auto;display:block;">', esc_url($src), esc_attr($siteName), esc_attr($maxW))
-            : '<span class="rgm-site-logo__text">' . esc_html($siteName) . '</span>';
+            : '<span class="rgmx-site-logo__text">' . esc_html($siteName) . '</span>';
 
-        return sprintf('<a%s href="%s" rel="home">%s</a>', $this->renderRootAttrs($node, ['rgm-site-logo']), esc_url(home_url('/')), $inner);
+        return sprintf('<a%s href="%s" rel="home">%s</a>', $this->renderRootAttrs($node, ['rgmx-site-logo']), esc_url(home_url('/')), $inner);
     }
 }

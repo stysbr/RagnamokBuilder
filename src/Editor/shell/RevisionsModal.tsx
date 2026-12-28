@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import type { ElementNode } from '@shared/element';
 import type { MotionTimeline } from '@shared/motion';
 import { useEditorStore } from '../store/useEditorStore';
@@ -14,7 +14,7 @@ interface RevisionMeta {
 
 interface RevisionsModalProps {
   open: boolean;
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   pageId: number;
   onClose: () => void;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
@@ -86,31 +86,31 @@ export function RevisionsModal({ open, client, pageId, onClose, onNotify }: Revi
   };
 
   return (
-    <div className="rgm-modal-backdrop" onClick={onClose}>
-      <div className="rgm-modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="rgm-modal-head">
+    <div className="rgmx-modal-backdrop" onClick={onClose}>
+      <div className="rgmx-modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="rgmx-modal-head">
           <strong>Revisions &amp; Snapshots</strong>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>Close</button>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>Close</button>
         </div>
-        <div className="rgm-ed-row" style={{ marginBottom: 12 }}>
+        <div className="rgmx-ed-row" style={{ marginBottom: 12 }}>
           <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Snapshot note (e.g. Before MCP edit)" />
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" disabled={busy} onClick={() => void createSnap()}>
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" disabled={busy} onClick={() => void createSnap()}>
             + Save Snapshot
           </button>
         </div>
-        <div className="rgm-modal-list">
+        <div className="rgmx-modal-list">
           {list.length === 0 ? (
-            <p className="rgm-ed-muted" style={{ margin: 0 }}>No saved snapshots yet. Create one before large edits or MCP runs.</p>
+            <p className="rgmx-ed-muted" style={{ margin: 0 }}>No saved snapshots yet. Create one before large edits or MCP runs.</p>
           ) : (
             list.map((rev) => (
-              <div key={rev.id} className="rgm-modal-row">
+              <div key={rev.id} className="rgmx-modal-row">
                 <div>
                   <strong style={{ fontSize: 12 }}>{rev.note}</strong>
-                  <div style={{ fontSize: 10.5, color: 'var(--rgm-ui-muted)' }}>
+                  <div style={{ fontSize: 10.5, color: 'var(--rgmx-ui-muted)' }}>
                     {rev.author} · {rev.elementCount} nodes · {new Date(rev.createdAt).toLocaleString()}
                   </div>
                 </div>
-                <button type="button" className="rgm-ed-btn" disabled={busy} onClick={() => void restore(rev.id)}>
+                <button type="button" className="rgmx-ed-btn" disabled={busy} onClick={() => void restore(rev.id)}>
                   Restore
                 </button>
               </div>

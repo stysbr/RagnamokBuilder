@@ -1,20 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Abilities;
+namespace Ragnamox\Abilities;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Styling\BreakpointRegistry;
-use Ragnamok\Styling\ColorPaletteRepository;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\CustomFontStore;
-use Ragnamok\Styling\GlobalClassRepository;
-use Ragnamok\Styling\ResponsiveCssCompiler;
-use Ragnamok\Styling\ThemeStyleEngine;
-use Ragnamok\Styling\VariableRenamePropagator;
+use Ragnamox\Styling\BreakpointRegistry;
+use Ragnamox\Styling\ColorPaletteRepository;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\CustomFontStore;
+use Ragnamox\Styling\GlobalClassRepository;
+use Ragnamox\Styling\ResponsiveCssCompiler;
+use Ragnamox\Styling\ThemeStyleEngine;
+use Ragnamox\Styling\VariableRenamePropagator;
 
 final class StyleAbilities
 {
@@ -51,7 +51,7 @@ final class StyleAbilities
     public function upsertCssVariable(string $name, string $value, string $category = 'general'): array
     {
         $res = $this->variables->upsert($name, $value, $category);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $res;
     }
 
@@ -61,7 +61,7 @@ final class StyleAbilities
     public function renameCssVariable(string $oldName, string $newName): array
     {
         $res = $this->renamer->rename($oldName, $newName);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $res;
     }
 
@@ -72,7 +72,7 @@ final class StyleAbilities
     public function upsertGlobalClass(string $name, array $settings, string $category = 'general', bool $locked = false): array
     {
         $res = $this->globalClasses->upsert($name, $settings, $category, $locked);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $res;
     }
 
@@ -83,7 +83,7 @@ final class StyleAbilities
     public function updateThemeStyles(array $styles): array
     {
         $saved = $this->themeStyles->save($styles);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return ['saved' => $saved, 'themeStyles' => $this->themeStyles->getAll()];
     }
 
@@ -94,7 +94,7 @@ final class StyleAbilities
     public function saveFonts(array $fonts): array
     {
         $saved = $this->fonts->save($fonts);
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return ['saved' => $saved, 'fonts' => $this->fonts->getAll()];
     }
 

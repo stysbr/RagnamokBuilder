@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Admin;
+namespace Ragnamox\Admin;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Builder\BuilderBootstrap;
-use Ragnamok\Core\CapabilityManager;
+use Ragnamox\Builder\BuilderBootstrap;
+use Ragnamox\Core\CapabilityManager;
 
 final class AdminMenuRegistrar
 {
-    public const MENU_SLUG = 'ragnamok-builder';
-    public const GLOBAL_STYLES_SLUG = 'ragnamok-global-styles';
-    public const SUBMISSIONS_SLUG = 'ragnamok-submissions';
-    public const SETTINGS_SLUG = 'ragnamok-settings';
-    public const TOOLS_SLUG = 'ragnamok-tools';
-    public const OPEN_BUILDER_SLUG = 'ragnamok-open-builder';
+    public const MENU_SLUG = 'ragnamox-builder';
+    public const GLOBAL_STYLES_SLUG = 'ragnamox-global-styles';
+    public const SUBMISSIONS_SLUG = 'ragnamox-submissions';
+    public const SETTINGS_SLUG = 'ragnamox-settings';
+    public const TOOLS_SLUG = 'ragnamox-tools';
+    public const OPEN_BUILDER_SLUG = 'ragnamox-open-builder';
 
     /** @var list<string> */
     private array $preloadModules = [];
@@ -70,7 +70,7 @@ final class AdminMenuRegistrar
             $slug = (string) ($item[2] ?? '');
             return match (true) {
                 $slug === self::MENU_SLUG => 10,
-                str_contains($slug, 'ragnamok_template') => 20,
+                str_contains($slug, 'ragnamox_template') => 20,
                 $slug === self::SUBMISSIONS_SLUG => 30,
                 $slug === self::SETTINGS_SLUG => 40,
                 default => 90,
@@ -85,8 +85,8 @@ final class AdminMenuRegistrar
     public function addMenus(): void
     {
         add_menu_page(
-            __('Ragnamok Builder', 'ragnamok'),
-            __('Ragnamok', 'ragnamok'),
+            __('Ragnamox Builder', 'ragnamox'),
+            __('Ragnamox', 'ragnamox'),
             'edit_pages',
             self::MENU_SLUG,
             [$this->pageRenderer, 'renderDashboard'],
@@ -96,19 +96,19 @@ final class AdminMenuRegistrar
 
         add_submenu_page(
             self::MENU_SLUG,
-            __('Dashboard', 'ragnamok'),
-            __('Dashboard', 'ragnamok'),
+            __('Dashboard', 'ragnamox'),
+            __('Dashboard', 'ragnamox'),
             'edit_pages',
             self::MENU_SLUG,
             [$this->pageRenderer, 'renderDashboard']
         );
 
-        // Templates CPT attaches itself automatically via show_in_menu => 'ragnamok-builder'.
+        // Templates CPT attaches itself automatically via show_in_menu => 'ragnamox-builder'.
 
         add_submenu_page(
             self::MENU_SLUG,
-            __('Form Submissions', 'ragnamok'),
-            __('Submissions', 'ragnamok'),
+            __('Form Submissions', 'ragnamox'),
+            __('Submissions', 'ragnamox'),
             'manage_options',
             self::SUBMISSIONS_SLUG,
             [$this->pageRenderer, 'renderSubmissions']
@@ -116,8 +116,8 @@ final class AdminMenuRegistrar
 
         add_submenu_page(
             self::MENU_SLUG,
-            __('Settings', 'ragnamok'),
-            __('Settings', 'ragnamok'),
+            __('Settings', 'ragnamox'),
+            __('Settings', 'ragnamox'),
             'manage_options',
             self::SETTINGS_SLUG,
             [$this->pageRenderer, 'renderSettings']
@@ -128,19 +128,19 @@ final class AdminMenuRegistrar
         $hiddenPages = [
             [
                 'slug' => self::GLOBAL_STYLES_SLUG,
-                'title' => __('Global Styles', 'ragnamok'),
+                'title' => __('Global Styles', 'ragnamox'),
                 'cap' => CapabilityManager::CAP_EDIT_GLOBAL_STYLES,
                 'cb' => [$this->globalStylesRenderer, 'render'],
             ],
             [
                 'slug' => self::TOOLS_SLUG,
-                'title' => __('Tools', 'ragnamok'),
+                'title' => __('Tools', 'ragnamox'),
                 'cap' => 'manage_options',
                 'cb' => [$this->pageRenderer, 'renderTools'],
             ],
             [
                 'slug' => self::OPEN_BUILDER_SLUG,
-                'title' => __('Open Visual Builder', 'ragnamok'),
+                'title' => __('Open Visual Builder', 'ragnamox'),
                 'cap' => 'edit_pages',
                 'cb' => [$this, 'redirectToBuilder'],
             ],
@@ -167,7 +167,7 @@ final class AdminMenuRegistrar
 
     private function getMenuIconDataUri(): string
     {
-        $markPath = RAGNAMOK_THEME_DIR . '/assets/brand/ragnamok-mark.svg';
+        $markPath = RAGNAMOX_THEME_DIR . '/assets/brand/ragnamox-mark.svg';
         if (is_readable($markPath)) {
             $raw = file_get_contents($markPath);
             if (is_string($raw) && $raw !== '') {
@@ -201,7 +201,7 @@ final class AdminMenuRegistrar
 
         if ($targetId <= 0) {
             if (!current_user_can('edit_pages')) {
-                wp_die(esc_html__('You do not have permission to create a page.', 'ragnamok'), 403);
+                wp_die(esc_html__('You do not have permission to create a page.', 'ragnamox'), 403);
             }
             $created = wp_insert_post([
                 'post_title' => 'Home',
@@ -217,7 +217,7 @@ final class AdminMenuRegistrar
         );
 
         echo '<script>window.location.href = ' . wp_json_encode($url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';</script>';
-        echo '<p><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html__('Open Ragnamok Visual Builder', 'ragnamok') . '</a></p>';
+        echo '<p><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html__('Open Ragnamox Visual Builder', 'ragnamox') . '</a></p>';
     }
 
     public function enqueueAssets(string $hookSuffix): void
@@ -226,12 +226,12 @@ final class AdminMenuRegistrar
             if (function_exists('wp_enqueue_media')) {
                 wp_enqueue_media();
             }
-            $this->enqueueBundle('ragnamok-global-styles', 'global-styles', 'src/GlobalStyles/main.tsx');
+            $this->enqueueBundle('ragnamox-global-styles', 'global-styles', 'src/GlobalStyles/main.tsx');
             return;
         }
 
-        if ($this->isRagnamokAdminScreen($hookSuffix)) {
-            $this->enqueueBundle('ragnamok-admin', 'admin', 'src/Admin/main.tsx');
+        if ($this->isRagnamoxAdminScreen($hookSuffix)) {
+            $this->enqueueBundle('ragnamox-admin', 'admin', 'src/Admin/main.tsx');
         }
     }
 
@@ -289,12 +289,12 @@ final class AdminMenuRegistrar
     }
 
     /**
-     * Dequeue heavy WordPress block-editor command palette bundles on Ragnamok's own admin pages
+     * Dequeue heavy WordPress block-editor command palette bundles on Ragnamox's own admin pages
      * where Gutenberg is unused (avoids blocking module hydration on 600KB+ core scripts).
      */
     public function dequeueUnusedCoreAssets(string $hookSuffix): void
     {
-        if (!$this->isRagnamokAdminScreen($hookSuffix) && !str_contains($hookSuffix, self::GLOBAL_STYLES_SLUG)) {
+        if (!$this->isRagnamoxAdminScreen($hookSuffix) && !str_contains($hookSuffix, self::GLOBAL_STYLES_SLUG)) {
             return;
         }
 
@@ -313,7 +313,7 @@ final class AdminMenuRegistrar
         }
     }
 
-    private function isRagnamokAdminScreen(string $hookSuffix): bool
+    private function isRagnamoxAdminScreen(string $hookSuffix): bool
     {
         foreach ([self::MENU_SLUG, self::SUBMISSIONS_SLUG, self::SETTINGS_SLUG, self::TOOLS_SLUG] as $slug) {
             if (str_contains($hookSuffix, $slug)) {
@@ -325,36 +325,36 @@ final class AdminMenuRegistrar
 
     private function enqueueBundle(string $handle, string $entry, string $manifestKey): void
     {
-        $scriptPath = RAGNAMOK_THEME_DIR . '/dist/assets/' . $entry . '.js';
+        $scriptPath = RAGNAMOX_THEME_DIR . '/dist/assets/' . $entry . '.js';
         if (is_readable($scriptPath)) {
             $scriptVer = (string) filemtime($scriptPath);
-            $scriptUrl = RAGNAMOK_THEME_URI . '/dist/assets/' . $entry . '.js';
+            $scriptUrl = RAGNAMOX_THEME_URI . '/dist/assets/' . $entry . '.js';
             wp_enqueue_script($handle, $scriptUrl, [], $scriptVer, true);
             $this->preloadModules[] = add_query_arg('ver', $scriptVer, $scriptUrl);
         }
 
         $manifestAssets = $this->collectManifestAssets($manifestKey);
         foreach ($manifestAssets['imports'] as $relImport) {
-            $abs = RAGNAMOK_THEME_DIR . '/dist/' . ltrim($relImport, '/');
+            $abs = RAGNAMOX_THEME_DIR . '/dist/' . ltrim($relImport, '/');
             if (is_readable($abs)) {
-                $this->preloadModules[] = RAGNAMOK_THEME_URI . '/dist/' . ltrim($relImport, '/');
+                $this->preloadModules[] = RAGNAMOX_THEME_URI . '/dist/' . ltrim($relImport, '/');
             }
         }
 
         $cssList = $manifestAssets['css'];
         if ($cssList === []) {
             $fallbackRel = 'assets/' . $entry . '.css';
-            if (is_readable(RAGNAMOK_THEME_DIR . '/dist/' . $fallbackRel)) {
+            if (is_readable(RAGNAMOX_THEME_DIR . '/dist/' . $fallbackRel)) {
                 $cssList[] = $fallbackRel;
             }
         }
 
         foreach ($cssList as $idx => $relCss) {
-            $absCss = RAGNAMOK_THEME_DIR . '/dist/' . ltrim($relCss, '/');
+            $absCss = RAGNAMOX_THEME_DIR . '/dist/' . ltrim($relCss, '/');
             if (is_readable($absCss)) {
                 wp_enqueue_style(
                     $idx === 0 ? $handle : $handle . '-' . $idx,
-                    RAGNAMOK_THEME_URI . '/dist/' . ltrim($relCss, '/'),
+                    RAGNAMOX_THEME_URI . '/dist/' . ltrim($relCss, '/'),
                     [],
                     (string) filemtime($absCss)
                 );
@@ -369,7 +369,7 @@ final class AdminMenuRegistrar
      */
     private function collectManifestAssets(string $entryKey): array
     {
-        $manifestPath = RAGNAMOK_THEME_DIR . '/dist/.vite/manifest.json';
+        $manifestPath = RAGNAMOX_THEME_DIR . '/dist/.vite/manifest.json';
         if (!is_readable($manifestPath)) {
             return ['imports' => [], 'css' => []];
         }
@@ -419,7 +419,7 @@ final class AdminMenuRegistrar
 
     public function addModuleType(string $tag, string $handle): string
     {
-        $handles = ['ragnamok-admin', 'ragnamok-global-styles', 'ragnamok-gsap-runtime', 'ragnamok-interactive'];
+        $handles = ['ragnamox-admin', 'ragnamox-global-styles', 'ragnamox-gsap-runtime', 'ragnamox-interactive'];
         if (in_array($handle, $handles, true)) {
             $stripped = preg_replace('/\s+type=[\'"][^\'"]*[\'"]/i', '', $tag);
             if ($stripped !== null) {

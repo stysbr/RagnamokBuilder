@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { useEditorStore } from '../store/useEditorStore';
 
 interface ConditionRule {
@@ -18,7 +18,7 @@ interface TemplateItem {
 
 interface TemplatesManagerModalProps {
   open: boolean;
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onClose: () => void;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
 }
@@ -169,22 +169,22 @@ export function TemplatesManagerModal({ open, client, onClose, onNotify }: Templ
   };
 
   return (
-    <div className="rgm-modal-backdrop" onClick={onClose}>
-      <div className="rgm-modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="rgm-modal-head">
+    <div className="rgmx-modal-backdrop" onClick={onClose}>
+      <div className="rgmx-modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="rgmx-modal-head">
           <strong>Templates &amp; Popups Manager</strong>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>Close</button>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>Close</button>
         </div>
 
-        <div className="rgm-ed-section-box" style={{ margin: '0 0 12px', display: 'flex', flexDirection: 'column', gap: 7 }}>
-          <div className="rgm-ed-row">
+        <div className="rgmx-ed-section-box" style={{ margin: '0 0 12px', display: 'flex', flexDirection: 'column', gap: 7 }}>
+          <div className="rgmx-ed-row">
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Template name (e.g. Site Header)" style={{ flex: 1 }} />
             <select value={type} onChange={(e) => setType(e.target.value)} style={{ width: 118 }}>
               {TEMPLATE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
           {type === 'popup' && (
-            <div className="rgm-ed-row">
+            <div className="rgmx-ed-row">
               <select value={popupTrigger} onChange={(e) => setPopupTrigger(e.target.value)} style={{ width: 140 }}>
                 <option value="click">Click Selector</option>
                 <option value="exit_intent">Exit Intent</option>
@@ -192,7 +192,7 @@ export function TemplatesManagerModal({ open, client, onClose, onNotify }: Templ
                 <option value="time_delay">Time Delay (s)</option>
               </select>
               <input
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={popupValue}
                 onChange={(e) => setPopupValue(e.target.value)}
                 placeholder={popupTrigger === 'click' ? '.open-popup' : popupTrigger === 'scroll_percent' ? '50' : popupTrigger === 'time_delay' ? '3' : 'auto'}
@@ -227,32 +227,32 @@ export function TemplatesManagerModal({ open, client, onClose, onNotify }: Templ
               </optgroup>
             )}
           </select>
-          <div className="rgm-ed-row">
-            <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" style={{ flex: 1 }} disabled={busy || !title.trim()} onClick={() => void saveTemplate()}>
+          <div className="rgmx-ed-row">
+            <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" style={{ flex: 1 }} disabled={busy || !title.trim()} onClick={() => void saveTemplate()}>
               {editingId ? `Update Template #${editingId}` : '+ Create Template'}
             </button>
             {editingId && (
-              <button type="button" className="rgm-ed-btn" onClick={resetForm}>Cancel</button>
+              <button type="button" className="rgmx-ed-btn" onClick={resetForm}>Cancel</button>
             )}
           </div>
         </div>
 
-        <div className="rgm-modal-list">
+        <div className="rgmx-modal-list">
           {items.length === 0 ? (
-            <p className="rgm-ed-muted" style={{ margin: 0 }}>No templates or popups yet.</p>
+            <p className="rgmx-ed-muted" style={{ margin: 0 }}>No templates or popups yet.</p>
           ) : (
             items.map((tpl) => (
-              <div key={tpl.id} className="rgm-modal-row">
+              <div key={tpl.id} className="rgmx-modal-row">
                 <div>
                   <strong style={{ fontSize: 12 }}>{tpl.title}</strong>
-                  <div style={{ fontSize: 10.5, color: 'var(--rgm-ui-muted)' }}>
+                  <div style={{ fontSize: 10.5, color: 'var(--rgmx-ui-muted)' }}>
                     <code>{tpl.type}</code> · #{tpl.id} · {describeConditions(tpl)}
                   </div>
                 </div>
-                <div className="rgm-ed-row">
-                  <button type="button" className="rgm-ed-btn" onClick={() => startEdit(tpl)}>Conditions</button>
-                  <a href={tpl.editUrl} className="rgm-ed-btn rgm-ed-btn--primary" style={{ textDecoration: 'none' }}>Design</a>
-                  <button type="button" className="rgm-ed-btn" disabled={busy} onClick={() => void remove(tpl.id)}>×</button>
+                <div className="rgmx-ed-row">
+                  <button type="button" className="rgmx-ed-btn" onClick={() => startEdit(tpl)}>Conditions</button>
+                  <a href={tpl.editUrl} className="rgmx-ed-btn rgmx-ed-btn--primary" style={{ textDecoration: 'none' }}>Design</a>
+                  <button type="button" className="rgmx-ed-btn" disabled={busy} onClick={() => void remove(tpl.id)}>×</button>
                 </div>
               </div>
             ))

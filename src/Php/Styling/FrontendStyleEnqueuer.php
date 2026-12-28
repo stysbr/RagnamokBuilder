@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Components\ComponentPropertyResolver;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Templates\TemplatePostType;
-use Ragnamok\Templates\TemplateResolver;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Components\ComponentPropertyResolver;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Templates\TemplatePostType;
+use Ragnamox\Templates\TemplateResolver;
 
 final class FrontendStyleEnqueuer
 {
@@ -30,8 +30,8 @@ final class FrontendStyleEnqueuer
     {
         add_action('wp_head', [$this, 'outputFontPreloads'], 1);
         add_action('wp_enqueue_scripts', [$this, 'enqueueFrontendStyles']);
-        add_action('ragnamok_after_save_page_content', [$this, 'rebuildPostCssCache'], 10, 2);
-        add_action('ragnamok_global_styles_updated', [$this->cacheStore, 'invalidateAll']);
+        add_action('ragnamox_after_save_page_content', [$this, 'rebuildPostCssCache'], 10, 2);
+        add_action('ragnamox_global_styles_updated', [$this->cacheStore, 'invalidateAll']);
         add_action('updated_option', [$this, 'maybeInvalidateForOption'], 10, 1);
     }
 
@@ -74,29 +74,29 @@ final class FrontendStyleEnqueuer
     public static function baseResetCss(): string
     {
         return '*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:0;-webkit-font-smoothing:antialiased}'
-            . '.rgm-skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.rgm-skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;z-index:100000;padding:10px 14px;background:#111419;color:#39ff66;border:1px solid #39ff66;border-radius:6px;text-decoration:none;font-weight:600}'
-            . '.rgm-form{display:flex;flex-direction:column;gap:14px;width:100%}'
-            . '.rgm-form-group{display:flex;gap:12px;flex-wrap:wrap;width:100%}.rgm-form-group>.rgm-field{flex:1;min-width:180px}'
-            . '.rgm-field{display:flex;flex-direction:column;gap:6px;width:100%}'
-            . '.rgm-field-label{font-size:13px;font-weight:600}.rgm-field-req{color:#ef4444}'
-            . '.rgm-field-control{width:100%;padding:10px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:8px;background:rgba(15,23,42,0.06);color:inherit;font:inherit}'
-            . '.rgm-field-control:focus{outline:none;border-color:#3b82f6}'
-            . '.rgm-field-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}'
-            . '.rgm-field-radio-list{display:flex;flex-direction:column;gap:6px}'
-            . '.rgm-form-submit{padding:11px 20px;border:none;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer;align-self:flex-start}'
-            . '.rgm-form-submit:disabled{opacity:.6;cursor:not-allowed}'
-            . '.rgm-form-status{font-size:13px;font-weight:600}.rgm-form-status.is-success{color:#10b981}.rgm-form-status.is-error{color:#ef4444}'
-            . '.rgm-divider{border:0;border-top:1px solid rgba(148,163,184,0.35);width:100%;margin:16px 0}'
-            . '.rgm-divider--text{border:0;display:flex;align-items:center;gap:12px}.rgm-divider-line{flex:1;height:1px;background:rgba(148,163,184,0.35)}.rgm-divider-label{font-size:12px;opacity:.75}'
-            . '.rgm-icon-box{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}.rgm-icon-box__icon{font-size:22px;line-height:1;flex-shrink:0}.rgm-icon-box__title{margin:0 0 4px}.rgm-icon-box__text{margin:0;opacity:.8}'
-            . '.rgm-site-logo{display:inline-flex;align-items:center;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}'
-            . '.rgm-nav-menu__list{list-style:none;margin:0;padding:0;display:flex;gap:20px}.rgm-nav-menu--column{flex-direction:column;gap:10px}.rgm-nav-menu__list a{text-decoration:none;color:inherit}'
-            . '.rgm-search{display:flex;gap:8px;width:100%}.rgm-search__input{flex:1;padding:9px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:8px;background:transparent;color:inherit}.rgm-search__btn{padding:9px 16px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}'
-            . '.rgm-breadcrumbs,.rgm-post-meta{font-size:13px;opacity:.8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rgm-breadcrumbs a,.rgm-post-meta a{color:inherit;text-decoration:none}'
-            . '.rgm-gallery-item{margin:0}.rgm-gallery-item img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}'
-            . '.rgm-list{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:6px}'
-            . '.rgm-pagination .page-numbers{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.rgm-pagination a,.rgm-pagination span{padding:6px 12px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);text-decoration:none;color:inherit}'
-            . '.rgm-back-to-top{padding:8px 14px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;cursor:pointer;font:inherit}';
+            . '.rgmx-skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.rgmx-skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;z-index:100000;padding:10px 14px;background:#111419;color:#39ff66;border:1px solid #39ff66;border-radius:6px;text-decoration:none;font-weight:600}'
+            . '.rgmx-form{display:flex;flex-direction:column;gap:14px;width:100%}'
+            . '.rgmx-form-group{display:flex;gap:12px;flex-wrap:wrap;width:100%}.rgmx-form-group>.rgmx-field{flex:1;min-width:180px}'
+            . '.rgmx-field{display:flex;flex-direction:column;gap:6px;width:100%}'
+            . '.rgmx-field-label{font-size:13px;font-weight:600}.rgmx-field-req{color:#ef4444}'
+            . '.rgmx-field-control{width:100%;padding:10px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:8px;background:rgba(15,23,42,0.06);color:inherit;font:inherit}'
+            . '.rgmx-field-control:focus{outline:none;border-color:#3b82f6}'
+            . '.rgmx-field-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}'
+            . '.rgmx-field-radio-list{display:flex;flex-direction:column;gap:6px}'
+            . '.rgmx-form-submit{padding:11px 20px;border:none;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer;align-self:flex-start}'
+            . '.rgmx-form-submit:disabled{opacity:.6;cursor:not-allowed}'
+            . '.rgmx-form-status{font-size:13px;font-weight:600}.rgmx-form-status.is-success{color:#10b981}.rgmx-form-status.is-error{color:#ef4444}'
+            . '.rgmx-divider{border:0;border-top:1px solid rgba(148,163,184,0.35);width:100%;margin:16px 0}'
+            . '.rgmx-divider--text{border:0;display:flex;align-items:center;gap:12px}.rgmx-divider-line{flex:1;height:1px;background:rgba(148,163,184,0.35)}.rgmx-divider-label{font-size:12px;opacity:.75}'
+            . '.rgmx-icon-box{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}.rgmx-icon-box__icon{font-size:22px;line-height:1;flex-shrink:0}.rgmx-icon-box__title{margin:0 0 4px}.rgmx-icon-box__text{margin:0;opacity:.8}'
+            . '.rgmx-site-logo{display:inline-flex;align-items:center;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}'
+            . '.rgmx-nav-menu__list{list-style:none;margin:0;padding:0;display:flex;gap:20px}.rgmx-nav-menu--column{flex-direction:column;gap:10px}.rgmx-nav-menu__list a{text-decoration:none;color:inherit}'
+            . '.rgmx-search{display:flex;gap:8px;width:100%}.rgmx-search__input{flex:1;padding:9px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:8px;background:transparent;color:inherit}.rgmx-search__btn{padding:9px 16px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}'
+            . '.rgmx-breadcrumbs,.rgmx-post-meta{font-size:13px;opacity:.8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rgmx-breadcrumbs a,.rgmx-post-meta a{color:inherit;text-decoration:none}'
+            . '.rgmx-gallery-item{margin:0}.rgmx-gallery-item img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}'
+            . '.rgmx-list{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:6px}'
+            . '.rgmx-pagination .page-numbers{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.rgmx-pagination a,.rgmx-pagination span{padding:6px 12px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);text-decoration:none;color:inherit}'
+            . '.rgmx-back-to-top{padding:8px 14px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;cursor:pointer;font:inherit}';
     }
 
     public function enqueueFrontendStyles(): void
@@ -111,24 +111,24 @@ final class FrontendStyleEnqueuer
         if (!$disableGoogleFonts) {
             $googleFontsUrl = $this->fontStore->compileGoogleFontsUrl();
             if ($googleFontsUrl !== '') {
-                wp_enqueue_style('ragnamok-google-fonts', $googleFontsUrl, [], null);
+                wp_enqueue_style('ragnamox-google-fonts', $googleFontsUrl, [], null);
             }
         }
 
         $fontCss = CssRuleBuilder::stripStyleCloseTags($this->fontStore->compileFontFaceCss());
         if ($fontCss !== '') {
-            wp_register_style('ragnamok-fonts', false, [], RAGNAMOK_VERSION);
-            wp_enqueue_style('ragnamok-fonts');
-            wp_add_inline_style('ragnamok-fonts', $fontCss);
+            wp_register_style('ragnamox-fonts', false, [], RAGNAMOX_VERSION);
+            wp_enqueue_style('ragnamox-fonts');
+            wp_add_inline_style('ragnamox-fonts', $fontCss);
         }
 
         $baseReset = self::baseResetCss();
         if ($useLayers) {
-            $baseReset = '@layer ragnamok-base, ragnamok;@layer ragnamok-base{' . $baseReset . '}';
+            $baseReset = '@layer ragnamox-base, ragnamox;@layer ragnamox-base{' . $baseReset . '}';
         }
-        wp_register_style('ragnamok-base', false, [], RAGNAMOK_VERSION);
-        wp_enqueue_style('ragnamok-base');
-        wp_add_inline_style('ragnamok-base', $baseReset);
+        wp_register_style('ragnamox-base', false, [], RAGNAMOX_VERSION);
+        wp_enqueue_style('ragnamox-base');
+        wp_add_inline_style('ragnamox-base', $baseReset);
 
         $interactiveTypes = ['accordion-nested', 'tabs-nested', 'dropdown', 'toggle', 'offcanvas', 'form', 'back-to-top', 'custom-html', 'code'];
         $needsInteractive = false;
@@ -148,8 +148,8 @@ final class FrontendStyleEnqueuer
         if (!$needsInteractive && ThemeKernel::boot()->container()->get(TemplateResolver::class)->resolveActiveTemplateIds('popup', 1) !== []) {
             $needsInteractive = true;
         }
-        if ($needsInteractive && is_readable(RAGNAMOK_THEME_DIR . '/dist/assets/interactive.js')) {
-            wp_enqueue_script('ragnamok-interactive', RAGNAMOK_THEME_URI . '/dist/assets/interactive.js', [], RAGNAMOK_VERSION, true);
+        if ($needsInteractive && is_readable(RAGNAMOX_THEME_DIR . '/dist/assets/interactive.js')) {
+            wp_enqueue_script('ragnamox-interactive', RAGNAMOX_THEME_URI . '/dist/assets/interactive.js', [], RAGNAMOX_VERSION, true);
         }
 
         $isDynamicNonSingular = is_404() || is_search() || is_archive() || is_home();
@@ -160,16 +160,16 @@ final class FrontendStyleEnqueuer
             }
             $path = $this->cacheStore->getCachedPath($postId);
             if ($url !== '' && $path !== '' && is_file($path)) {
-                wp_enqueue_style('ragnamok-page-css', $url, [], (string) filemtime($path));
+                wp_enqueue_style('ragnamox-page-css', $url, [], (string) filemtime($path));
                 return;
             }
         }
 
         $css = CssRuleBuilder::stripStyleCloseTags($this->compiler->compilePage($allElements, $useLayers));
         if ($css !== '') {
-            wp_register_style('ragnamok-inline-css', false, [], RAGNAMOK_VERSION);
-            wp_enqueue_style('ragnamok-inline-css');
-            wp_add_inline_style('ragnamok-inline-css', $css);
+            wp_register_style('ragnamox-inline-css', false, [], RAGNAMOX_VERSION);
+            wp_enqueue_style('ragnamox-inline-css');
+            wp_add_inline_style('ragnamox-inline-css', $css);
         }
     }
 

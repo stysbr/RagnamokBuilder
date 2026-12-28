@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class CustomFontStore
 {
-    public const OPTION_NAME = 'ragnamok_custom_fonts';
+    public const OPTION_NAME = 'ragnamox_custom_fonts';
 
     /**
      * @return list<array<string, mixed>>

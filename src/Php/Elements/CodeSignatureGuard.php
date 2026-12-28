@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements;
+namespace Ragnamox\Elements;
 
 
 if (!defined('ABSPATH')) {
@@ -23,7 +23,7 @@ final class CodeSignatureGuard
         return hash_equals($this->sign($code), $signature);
     }
 
-    private const SECRET_OPTION = 'ragnamok_code_signing_secret';
+    private const SECRET_OPTION = 'ragnamox_code_signing_secret';
 
     private function secret(): string
     {

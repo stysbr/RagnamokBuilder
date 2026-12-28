@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Converters\HtmlToRagnamokConverter;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Storage\PageRevisionRepository;
-use Ragnamok\Storage\SaveCoordinator;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\GlobalClassRepository;
-use Ragnamok\Styling\ThemeStyleEngine;
-use Ragnamok\Templates\TemplateConditionEvaluator;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Converters\HtmlToRagnamoxConverter;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Storage\PageRevisionRepository;
+use Ragnamox\Storage\SaveCoordinator;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\GlobalClassRepository;
+use Ragnamox\Styling\ThemeStyleEngine;
+use Ragnamox\Templates\TemplateConditionEvaluator;
+use Ragnamox\Templates\TemplatePostType;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -236,7 +236,7 @@ final class BuilderToolsController extends BaseController
                 'status' => $post->post_status,
                 'type' => $type !== '' ? $type : 'section',
                 'conditions' => $conds,
-                'editUrl' => add_query_arg(['ragnamok' => 'run', 'post_id' => $id], home_url('/')),
+                'editUrl' => add_query_arg(['ragnamox' => 'run', 'post_id' => $id], home_url('/')),
             ];
         }
 
@@ -285,7 +285,7 @@ final class BuilderToolsController extends BaseController
 
         update_post_meta($savedId, TemplatePostType::META_TYPE, $type);
         update_post_meta($savedId, TemplatePostType::META_CONDITIONS, wp_slash(wp_json_encode($conditions)));
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
 
         $savedStatus = get_post_status($savedId);
         return $this->ok([
@@ -296,7 +296,7 @@ final class BuilderToolsController extends BaseController
                 'status' => is_string($savedStatus) ? $savedStatus : 'draft',
                 'type' => $type,
                 'conditions' => $conditions,
-                'editUrl' => add_query_arg(['ragnamok' => 'run', 'post_id' => $savedId], home_url('/')),
+                'editUrl' => add_query_arg(['ragnamox' => 'run', 'post_id' => $savedId], home_url('/')),
             ],
         ]);
     }
@@ -309,7 +309,7 @@ final class BuilderToolsController extends BaseController
             return $this->ok(['deleted' => false], 404);
         }
         $deleted = wp_delete_post($id, true) !== false;
-        do_action('ragnamok_global_styles_updated');
+        do_action('ragnamox_global_styles_updated');
         return $this->ok(['deleted' => $deleted, 'id' => $id]);
     }
 
@@ -326,7 +326,7 @@ final class BuilderToolsController extends BaseController
             return $this->ok(['elements' => [], 'message' => 'HTML is empty.'], 422);
         }
 
-        $converter = new HtmlToRagnamokConverter();
+        $converter = new HtmlToRagnamoxConverter();
         $elements = $mode === 'parse'
             ? $converter->convertToEditableTree($html, $label)
             : $converter->convert($html, $css, $label);
@@ -360,7 +360,7 @@ final class BuilderToolsController extends BaseController
                 $corpus .= ' ' . wp_json_encode($meta);
             }
         }
-        $components = get_option('ragnamok_components', []);
+        $components = get_option('ragnamox_components', []);
         if (is_array($components)) {
             $corpus .= ' ' . wp_json_encode($components);
         }

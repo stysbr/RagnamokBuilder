@@ -1,32 +1,32 @@
 ---
-description: Core governance, SRP/Anti-God-Object rules, and mandatory Codebase Map protocol for Ragnamok Builder.
+description: Core governance, SRP/Anti-God-Object rules, and mandatory Codebase Map protocol for Ragnamox Builder.
 ---
 
-# AGENTS.md — Ragnamok Builder Project Rules
+# AGENTS.md — Ragnamox Builder Project Rules
 
 > **Read at the start of every session:** Before reading raw source files or making edits, review `CODEBASE_MAP.md` and `PROGRESS.md` to stay aligned with repository architecture and save context tokens.
 
 ## 1. Project Identity & Constraints
-- **Project:** **Ragnamok Builder** — WordPress Visual Website Builder Theme (100% clean-room implementation).
+- **Project:** **Ragnamox Builder** — WordPress Visual Website Builder Theme (100% clean-room implementation).
 - **Locked Stack:**
-  - **Distribution:** Full WordPress Theme (`ragnamok-builder`, PHP 8.2+, WordPress 6.5+, PSR-4 `Ragnamok\`).
+  - **Distribution:** Full WordPress Theme (`ragnamox-builder`, PHP 8.2+, WordPress 6.5+, PSR-4 `Ragnamox\`).
   - **Editor UI:** React 19 + TypeScript (strict) + Vite + Zustand + Immer + DOMPurify.
-  - **Frontend Runtime:** Modular Vanilla TypeScript (zero jQuery), CSS Cascade Layers (`@layer ragnamok`).
+  - **Frontend Runtime:** Modular Vanilla TypeScript (zero jQuery), CSS Cascade Layers (`@layer ragnamox`).
 - **Zero External Lock-in:** Never add external license servers, remote activations, or third-party telemetry.
 - **Clean-Room Rule:** Never copy raw code from commercial themes or plugins. Write clean, modular, tested code.
 - **Core Principles:**
-  - **Agent-First:** Native MCP server (`POST /wp-json/ragnamok/v1/mcp`) + local CLI agent bridge (`mcp-server/agent-bridge.mjs`).
+  - **Agent-First:** Native MCP server (`POST /wp-json/ragnamox/v1/mcp`) + local CLI agent bridge (`mcp-server/agent-bridge.mjs`).
   - **Adjustable:** Universal Bricks-inspired visual inspector on every element (class-first, Flex/Grid visual controls, pseudo-states, responsive breakpoints, GSAP motion/scroll timelines).
-  - **Token-Efficient:** Visual tweaks happen directly in the UI; AI agents use CSS variables, global classes, reusable components, scoped `#rgm_id`, and compact MCP outputs.
+  - **Token-Efficient:** Visual tweaks happen directly in the UI; AI agents use CSS variables, global classes, reusable components, scoped `#rgmx_id`, and compact MCP outputs.
 - **Essential-Only & Unbounded Output:** Focus on core layout/typography/interactive/form elements plus escape hatches (`custom-html`, `code`, `shortcode`, `template`, `svg`, custom HTML tags & attributes).
 - **WooCommerce & Standalone Export:** Maintain clean rendering/CSS separation so pages compile into a Standalone Production WordPress Theme ZIP via `Exporter/`.
 
 ## 2. Naming & Prefix Conventions
-- **PHP Namespace:** `Ragnamok\` mapped to `src/Php/`.
-- **Hooks, Options, Post Meta, CPT, DB Tables:** `ragnamok_` prefix (private meta: `_ragnamok_*`).
-- **CSS Classes:** `rgm-` for frontend output; `rgm-ed-` for visual editor UI.
-- **REST API Namespace:** `ragnamok/v1` (`/wp-json/ragnamok/v1/...`).
-- **i18n Text Domain:** `ragnamok`.
+- **PHP Namespace:** `Ragnamox\` mapped to `src/Php/`.
+- **Hooks, Options, Post Meta, CPT, DB Tables:** `ragnamox_` prefix (private meta: `_ragnamox_*`).
+- **CSS Classes:** `rgmx-` for frontend output; `rgmx-ed-` for visual editor UI.
+- **REST API Namespace:** `ragnamox/v1` (`/wp-json/ragnamox/v1/...`).
+- **i18n Text Domain:** `ragnamox`.
 
 ## 3. Strict SRP & Anti-God-Object Rules
 Every file, class, and component must have a single responsibility.
@@ -45,7 +45,7 @@ Every file, class, and component must have a single responsibility.
 - Split by role: `Registry`, `Repository`, `Validator`/`Normalizer`, `Compiler`/`Builder`, `Renderer`, `Controller`, `HookRegistrar`.
 - Dependency direction (no circular imports):
   - `Domain / Contracts / Schema` <- `Services / Compilers / Repositories` <- `Controllers / Renderers / Hooks / UI`.
-- Root WordPress templates (`header.php`, `single.php`, `page.php`, etc.) delegate rendering to `Ragnamok\Rendering\TemplateDispatcher`.
+- Root WordPress templates (`header.php`, `single.php`, `page.php`, etc.) delegate rendering to `Ragnamox\Rendering\TemplateDispatcher`.
 - Presentational React components must not call `fetch()` directly; use the API client and Zustand store slices.
 
 ## 4. Codebase Map & Progress Protocol

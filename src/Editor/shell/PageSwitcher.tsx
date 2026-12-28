@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CaretDownIcon, FileTextIcon } from '@radix-ui/react-icons';
-import type { RagnamokApiClient } from '@shared/apiClient';
+import type { RagnamoxApiClient } from '@shared/apiClient';
 import { useEditorStore } from '../store/useEditorStore';
 import { IconExternal } from './EditorIcons';
 import { SearchInput } from '../controls/SearchInput';
@@ -18,18 +18,18 @@ interface SwitcherItem {
 
 interface PageSwitcherProps {
   open: boolean;
-  client: RagnamokApiClient;
+  client: RagnamoxApiClient;
   onToggle: () => void;
   onClose: () => void;
   onNotify: (kind: 'ok' | 'error', text: string) => void;
 }
 
-type FilterKey = 'all' | 'page' | 'ragnamok_template' | 'post' | 'cpt';
+type FilterKey = 'all' | 'page' | 'ragnamox_template' | 'post' | 'cpt';
 
 const FILTERS: Array<{ id: FilterKey; label: string }> = [
   { id: 'all', label: 'All' },
   { id: 'page', label: 'Pages' },
-  { id: 'ragnamok_template', label: 'Templates' },
+  { id: 'ragnamox_template', label: 'Templates' },
   { id: 'post', label: 'Posts' },
   { id: 'cpt', label: 'CPTs' },
 ];
@@ -87,7 +87,7 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
   }, [open, onClose]);
 
   const hasCpts = useMemo(
-    () => items.some((it) => it.postType !== 'page' && it.postType !== 'post' && it.postType !== 'ragnamok_template'),
+    () => items.some((it) => it.postType !== 'page' && it.postType !== 'post' && it.postType !== 'ragnamox_template'),
     [items],
   );
 
@@ -95,7 +95,7 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
     const q = search.trim().toLowerCase();
     return items.filter((it) => {
       if (filter === 'cpt') {
-        if (it.postType === 'page' || it.postType === 'post' || it.postType === 'ragnamok_template') return false;
+        if (it.postType === 'page' || it.postType === 'post' || it.postType === 'ragnamox_template') return false;
       } else if (filter !== 'all' && it.postType !== filter) {
         return false;
       }
@@ -128,7 +128,7 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
     }
     setCreating(true);
     try {
-      const targetType = filter === 'post' ? 'post' : filter === 'ragnamok_template' ? 'ragnamok_template' : 'page';
+      const targetType = filter === 'post' ? 'post' : filter === 'ragnamox_template' ? 'ragnamox_template' : 'page';
       const res = await client.post<{ id: number; editUrl: string }>('/pages', {
         title: clean,
         postType: targetType,
@@ -142,23 +142,23 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
   };
 
   return (
-    <div ref={rootRef} className="rgm-ps-root">
+    <div ref={rootRef} className="rgmx-ps-root">
       <button
         type="button"
-        className={`rgm-ps-trigger ${open ? 'is-open' : ''}`}
+        className={`rgmx-ps-trigger ${open ? 'is-open' : ''}`}
         onClick={onToggle}
         title="Switch page / template directly"
         aria-expanded={open}
         aria-haspopup="listbox"
       >
         <FileTextIcon width={13} height={13} aria-hidden style={{ flexShrink: 0, opacity: 0.78 }} />
-        <span className="rgm-ps-trigger__title">{pageTitle || 'Untitled'}</span>
-        <span className="rgm-ps-trigger__caret" aria-hidden="true" style={{ display: 'inline-flex' }}><CaretDownIcon width={12} height={12} /></span>
+        <span className="rgmx-ps-trigger__title">{pageTitle || 'Untitled'}</span>
+        <span className="rgmx-ps-trigger__caret" aria-hidden="true" style={{ display: 'inline-flex' }}><CaretDownIcon width={12} height={12} /></span>
       </button>
 
       {open && (
-        <div className="rgm-ps-panel" role="dialog" aria-label="Switch page">
-          <div className="rgm-ps-search-row">
+        <div className="rgmx-ps-panel" role="dialog" aria-label="Switch page">
+          <div className="rgmx-ps-search-row">
             <SearchInput
               inputRef={searchRef}
               value={search}
@@ -172,12 +172,12 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
             />
           </div>
 
-          <div className="rgm-ps-filters">
+          <div className="rgmx-ps-filters">
             {FILTERS.filter((f) => f.id !== 'cpt' || hasCpts).map((f) => (
               <button
                 key={f.id}
                 type="button"
-                className={`rgm-ps-chip ${filter === f.id ? 'is-active' : ''}`}
+                className={`rgmx-ps-chip ${filter === f.id ? 'is-active' : ''}`}
                 onClick={() => setFilter(f.id)}
               >
                 {f.label}
@@ -185,14 +185,14 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
             ))}
           </div>
 
-          <div className="rgm-ps-list" role="listbox">
+          <div className="rgmx-ps-list" role="listbox">
             {loading && items.length === 0 ? (
-              <div className="rgm-ps-empty">Loading pages...</div>
+              <div className="rgmx-ps-empty">Loading pages...</div>
             ) : filtered.length === 0 ? (
-              <div className="rgm-ps-empty">
+              <div className="rgmx-ps-empty">
                 No matching items.
                 {search.trim() !== '' && (
-                  <button type="button" className="rgm-ed-btn" style={{ marginLeft: 6 }} onClick={() => void loadItems(search)}>
+                  <button type="button" className="rgmx-ed-btn" style={{ marginLeft: 6 }} onClick={() => void loadItems(search)}>
                     Search server
                   </button>
                 )}
@@ -205,27 +205,27 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
                     key={item.id}
                     role="option"
                     aria-selected={isCurrent}
-                    className={`rgm-ps-item ${isCurrent ? 'is-current' : ''}`}
+                    className={`rgmx-ps-item ${isCurrent ? 'is-current' : ''}`}
                   >
                     <button
                       type="button"
-                      className="rgm-ps-item__main"
+                      className="rgmx-ps-item__main"
                       onClick={() => navigateTo(item.editUrl, item.id)}
                     >
-                      <span className="rgm-ps-item__title">{item.title}</span>
-                      <span className="rgm-ps-item__meta">
-                        <span className="rgm-ps-badge">{item.templateType || item.postTypeLabel}</span>
+                      <span className="rgmx-ps-item__title">{item.title}</span>
+                      <span className="rgmx-ps-item__meta">
+                        <span className="rgmx-ps-badge">{item.templateType || item.postTypeLabel}</span>
                         {item.status !== 'publish' && (
-                          <span className="rgm-ps-status">{item.status}</span>
+                          <span className="rgmx-ps-status">{item.status}</span>
                         )}
-                        <span className="rgm-ps-id">#{item.id}</span>
+                        <span className="rgmx-ps-id">#{item.id}</span>
                       </span>
                     </button>
                     <a
                       href={item.viewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rgm-ps-item__ext"
+                      className="rgmx-ps-item__ext"
                       title="Open live page"
                       aria-label={`Open ${item.title}`}
                     >
@@ -237,7 +237,7 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
             )}
           </div>
 
-          <div className="rgm-ps-footer">
+          <div className="rgmx-ps-footer">
             <input
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
@@ -247,11 +247,11 @@ export function PageSwitcher({ open, client, onToggle, onClose, onNotify }: Page
                   void handleQuickCreate();
                 }
               }}
-              placeholder={filter === 'post' ? 'New post title...' : filter === 'ragnamok_template' ? 'New template title...' : 'New page title...'}
+              placeholder={filter === 'post' ? 'New post title...' : filter === 'ragnamox_template' ? 'New template title...' : 'New page title...'}
             />
             <button
               type="button"
-              className="rgm-ed-btn rgm-ed-btn--primary"
+              className="rgmx-ed-btn rgmx-ed-btn--primary"
               disabled={creating || !newTitle.trim()}
               onClick={() => void handleQuickCreate()}
             >

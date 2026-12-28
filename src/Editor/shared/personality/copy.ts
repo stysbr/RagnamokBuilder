@@ -12,49 +12,49 @@ export type CopyKey =
 
 interface CopyEntry {
   client: string;
-  ragnamok: string;
+  ragnamox: string;
 }
 
 const COPY_MAP: Record<CopyKey, CopyEntry> = {
   saveSuccess: {
     client: 'Saved successfully.',
-    ragnamok: 'Saved. Try not to break it again.',
+    ragnamox: 'Saved. Try not to break it again.',
   },
   saveError: {
     client: 'Save failed: {reason}',
-    ragnamok: 'Save failed ({reason}). Panic calmly.',
+    ragnamox: 'Save failed ({reason}). Panic calmly.',
   },
   alreadySaved: {
     client: 'No unsaved changes.',
-    ragnamok: 'Already saved. Relax.',
+    ragnamox: 'Already saved. Relax.',
   },
   deleteToast: {
     client: 'Element deleted.',
-    ragnamok: 'Deleted. Gone. (Ctrl+Z if you lied.)',
+    ragnamox: 'Deleted. Gone. (Ctrl+Z if you lied.)',
   },
   syncSuccess: {
     client: 'Synced latest changes from server.',
-    ragnamok: "Synced from server. Let's see what the agent did.",
+    ragnamox: "Synced from server. Let's see what the agent did.",
   },
   syncError: {
     client: 'Sync failed: {reason}',
-    ragnamok: 'Sync failed ({reason}). The server had a moment.',
+    ragnamox: 'Sync failed ({reason}). The server had a moment.',
   },
   unsavedTitle: {
     client: 'Unsaved Changes',
-    ragnamok: 'Leaving Without Saving?',
+    ragnamox: 'Leaving Without Saving?',
   },
   unsavedBody: {
     client: 'You have unsaved changes. If you leave now, your changes will be lost.',
-    ragnamok: 'You have unsaved changes. Close now and they vanish into the void.',
+    ragnamox: 'You have unsaved changes. Close now and they vanish into the void.',
   },
   emptyCanvasHint: {
     client: 'Click on any element to add it to your canvas.',
-    ragnamok: 'Blank canvas. Add a section before it stares back.',
+    ragnamox: 'Blank canvas. Add a section before it stares back.',
   },
   midnightHint: {
     client: '',
-    ragnamok: 'Building after midnight? Save often.',
+    ragnamox: 'Building after midnight? Save often.',
   },
 };
 
@@ -64,7 +64,7 @@ export function getCopy(
   params?: Record<string, string | number>,
 ): string {
   const entry = COPY_MAP[key];
-  let template = clientMode ? entry.client : entry.ragnamok;
+  let template = clientMode ? entry.client : entry.ragnamox;
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       template = template.replaceAll(`{${k}}`, String(v));

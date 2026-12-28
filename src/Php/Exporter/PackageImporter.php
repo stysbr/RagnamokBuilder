@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Exporter;
+namespace Ragnamox\Exporter;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Storage\SaveCoordinator;
-use Ragnamok\Styling\BreakpointRegistry;
-use Ragnamok\Styling\ColorPaletteRepository;
-use Ragnamok\Styling\CssVariableManager;
-use Ragnamok\Styling\CustomFontStore;
-use Ragnamok\Styling\GlobalClassRepository;
-use Ragnamok\Styling\ThemeStyleEngine;
-use Ragnamok\Templates\TemplatePostType;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Storage\SaveCoordinator;
+use Ragnamox\Styling\BreakpointRegistry;
+use Ragnamox\Styling\ColorPaletteRepository;
+use Ragnamox\Styling\CssVariableManager;
+use Ragnamox\Styling\CustomFontStore;
+use Ragnamox\Styling\GlobalClassRepository;
+use Ragnamox\Styling\ThemeStyleEngine;
+use Ragnamox\Templates\TemplatePostType;
 
 final class PackageImporter
 {
@@ -39,7 +39,7 @@ final class PackageImporter
      */
     public function importPackage(array $package): array
     {
-        if (($package['format'] ?? '') !== 'ragnamok-package') {
+        if (($package['format'] ?? '') !== 'ragnamox-package') {
             return ['imported' => false, 'pages_created' => 0, 'components_imported' => 0];
         }
 
@@ -116,7 +116,7 @@ final class PackageImporter
         }
 
         if ($stylesImported) {
-            do_action('ragnamok_global_styles_updated');
+            do_action('ragnamox_global_styles_updated');
         }
 
         return ['imported' => true, 'pages_created' => $pageCount, 'components_imported' => $compCount];

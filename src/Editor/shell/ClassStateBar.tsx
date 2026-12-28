@@ -180,11 +180,11 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
   const chipMenuCls = chipMenu ? globalClasses.find((c) => c.name === chipMenu.clsName) ?? null : null;
 
   return (
-    <div className="rgm-ed-class-bar" ref={barRef}>
-      <div className="rgm-ed-chips">
+    <div className="rgmx-ed-class-bar" ref={barRef}>
+      <div className="rgmx-ed-chips">
         <button
           type="button"
-          className={`rgm-ed-chip ${activeClassId === null ? 'is-id-active' : ''}`}
+          className={`rgmx-ed-chip ${activeClassId === null ? 'is-id-active' : ''}`}
           onClick={() => setActiveClassId(null)}
           title="Edit styles on element #ID"
         >
@@ -196,24 +196,24 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
           return (
             <span
               key={clsName}
-              className={`rgm-ed-chip ${isEditing ? 'is-class-active' : ''} ${clsObj?.locked ? 'is-locked' : ''}`}
+              className={`rgmx-ed-chip ${isEditing ? 'is-class-active' : ''} ${clsObj?.locked ? 'is-locked' : ''}`}
               onContextMenu={(e) => openChipMenu(e, clsName)}
               title="Click to edit class · Right-click for class actions"
             >
               <button
                 type="button"
-                className="rgm-ed-chip__lbl"
+                className="rgmx-ed-chip__lbl"
                 onClick={() => {
                   if (clsObj) setActiveClassId(isEditing ? null : clsObj.id);
                   else attachGlobalClass(elementId, clsName);
                 }}
               >
-                {clsObj?.locked && <span className="rgm-ed-chip__lock" aria-hidden="true" style={{ display: 'inline-flex' }}><LockClosedIcon width={10} height={10} /></span>}
+                {clsObj?.locked && <span className="rgmx-ed-chip__lock" aria-hidden="true" style={{ display: 'inline-flex' }}><LockClosedIcon width={10} height={10} /></span>}
                 .{clsName}
               </button>
               <button
                 type="button"
-                className="rgm-ed-chip__x"
+                className="rgmx-ed-chip__x"
                 onClick={() => detachGlobalClass(elementId, clsName)}
                 title={`Remove .${clsName}`}
               >
@@ -223,11 +223,11 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
           );
         })}
         {activePseudo !== '' && (
-          <span className="rgm-ed-chip is-pseudo-active" title={`Active pseudo-state: ${activePseudo}`}>
-            <span className="rgm-ed-chip__lbl">{activePseudo}</span>
+          <span className="rgmx-ed-chip is-pseudo-active" title={`Active pseudo-state: ${activePseudo}`}>
+            <span className="rgmx-ed-chip__lbl">{activePseudo}</span>
             <button
               type="button"
-              className="rgm-ed-chip__x"
+              className="rgmx-ed-chip__x"
               onClick={() => setActivePseudo('')}
               title={`Exit ${activePseudo} state`}
               aria-label={`Exit ${activePseudo} state`}
@@ -238,7 +238,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
         )}
       </div>
 
-      <div className="rgm-ed-class-input-row">
+      <div className="rgmx-ed-class-input-row">
         <input
           value={input}
           onFocus={() => {
@@ -259,7 +259,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
         />
         <button
           type="button"
-          className="rgm-ed-sq-btn"
+          className="rgmx-ed-sq-btn"
           onClick={() => (cleanInput ? handleAttach(cleanInput) : setClassListOpen((v) => !v))}
           title="Add or pick global class"
           aria-label="Add class"
@@ -268,7 +268,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
         </button>
         <button
           type="button"
-          className={`rgm-ed-sq-btn rgm-ed-pseudo-trigger ${pseudoOpen || activePseudo !== '' ? 'is-active' : ''}`}
+          className={`rgmx-ed-sq-btn rgmx-ed-pseudo-trigger ${pseudoOpen || activePseudo !== '' ? 'is-active' : ''}`}
           onClick={() => {
             setPseudoOpen((v) => !v);
             setClassListOpen(false);
@@ -277,25 +277,25 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
           aria-label="Pseudo-classes"
           title={activePseudo ? `Pseudo-state: ${activePseudo}` : 'Pseudo-classes (:hover, :focus, :active, ...)'}
         >
-          {anyPseudoStyled && <span className="rgm-ed-pseudo-trigger__dot" />}
+          {anyPseudoStyled && <span className="rgmx-ed-pseudo-trigger__dot" />}
           <CursorArrowIcon width={13} height={13} aria-hidden />
         </button>
 
         {classListOpen && (
-          <div className="rgm-ed-pseudo-popover rgm-ed-class-dropdown" role="listbox" aria-label="Global classes">
+          <div className="rgmx-ed-pseudo-popover rgmx-ed-class-dropdown" role="listbox" aria-label="Global classes">
             {cleanInput && !exactExists && (
               <button
                 type="button"
-                className="rgm-ed-cls-opt is-create"
+                className="rgmx-ed-cls-opt is-create"
                 onClick={() => handleAttach(cleanInput)}
               >
                 <span>+ Create <strong>.{cleanInput}</strong></span>
                 <small>Enter</small>
               </button>
             )}
-            <div className="rgm-ed-cls-list">
+            <div className="rgmx-ed-cls-list">
               {filteredClasses.length === 0 ? (
-                <div className="rgm-ed-cls-empty">No matching global classes.</div>
+                <div className="rgmx-ed-cls-empty">No matching global classes.</div>
               ) : (
                 filteredClasses.map((c) => {
                   const isOn = attachedSet.has(c.name);
@@ -303,7 +303,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
                     <button
                       key={c.id}
                       type="button"
-                      className={`rgm-ed-cls-opt ${isOn ? 'is-attached' : ''}`}
+                      className={`rgmx-ed-cls-opt ${isOn ? 'is-attached' : ''}`}
                       onClick={() => {
                         if (isOn) {
                           setActiveClassId(c.id);
@@ -313,7 +313,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
                         }
                       }}
                     >
-                      <span className="rgm-ed-cls-opt__name">
+                      <span className="rgmx-ed-cls-opt__name">
                         {c.locked && <span aria-hidden="true" style={{ display: 'inline-flex' }}><LockClosedIcon width={10} height={10} /></span>}
                         .{c.name}
                       </span>
@@ -327,8 +327,8 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
         )}
 
         {pseudoOpen && (
-          <div className="rgm-ed-pseudo-popover" role="menu" aria-label="Pseudo-states">
-            <div className="rgm-ed-pseudo-grid">
+          <div className="rgmx-ed-pseudo-popover" role="menu" aria-label="Pseudo-states">
+            <div className="rgmx-ed-pseudo-grid">
               {allPseudos.map((p) => {
                 const isActive = activePseudo === p.value;
                 const modified = stateHasStyles(activeSettings, p.value, activeBreakpoint, isBase);
@@ -337,19 +337,19 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
                     key={p.value}
                     type="button"
                     role="menuitem"
-                    className={`rgm-ed-pseudo-pill ${isActive ? 'is-active' : ''} ${modified ? 'has-styles' : ''}`}
+                    className={`rgmx-ed-pseudo-pill ${isActive ? 'is-active' : ''} ${modified ? 'has-styles' : ''}`}
                     onClick={() => selectPseudo(p.value)}
                     title={isActive ? `Exit ${p.label} (back to Default)` : `Edit ${p.label} state`}
                   >
-                    {modified && <span className="rgm-ed-pseudo-dot" />}
+                    {modified && <span className="rgmx-ed-pseudo-dot" />}
                     {p.label}
                   </button>
                 );
               })}
             </div>
-            <div className="rgm-ed-pseudo-custom">
+            <div className="rgmx-ed-pseudo-custom">
               <input
-                className="rgm-ed-mono"
+                className="rgmx-ed-mono"
                 value={customPseudo}
                 onChange={(e) => setCustomPseudo(e.target.value)}
                 onKeyDown={(e) => {
@@ -360,14 +360,14 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
                 }}
                 placeholder=":focus-within, > a"
               />
-              <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={handleAddCustomPseudo}>
+              <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={handleAddCustomPseudo}>
                 Add
               </button>
             </div>
             {activePseudo !== '' && (
               <button
                 type="button"
-                className="rgm-ed-pseudo-clear"
+                className="rgmx-ed-pseudo-clear"
                 onClick={() => {
                   setActivePseudo('');
                   setPseudoOpen(false);
@@ -381,10 +381,10 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
       </div>
 
       {activePseudo !== '' ? (
-        <div className="rgm-ed-state-row">
+        <div className="rgmx-ed-state-row">
           <button
             type="button"
-            className="rgm-ed-pseudo-banner"
+            className="rgmx-ed-pseudo-banner"
             style={{ flex: 1, minWidth: 0 }}
             onClick={() => setActivePseudo('')}
             title="Click to return to Default state"
@@ -396,7 +396,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
           </button>
           <button
             type="button"
-            className={`rgm-hs-compare-btn ${stateStudioId === elementId ? 'is-active' : ''}`}
+            className={`rgmx-hs-compare-btn ${stateStudioId === elementId ? 'is-active' : ''}`}
             onClick={() => setStateStudioId(stateStudioId === elementId ? null : elementId)}
             title="Open Framer-style side-by-side Hover & State Studio"
           >
@@ -404,13 +404,13 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
           </button>
         </div>
       ) : (
-        <div className="rgm-ed-state-row">
-          <span className="rgm-ed-scope-pill" title="Current style target">
+        <div className="rgmx-ed-state-row">
+          <span className="rgmx-ed-scope-pill" title="Current style target">
             {activeClassObj ? `.${activeClassObj.name}` : `#${node.id}`} · {activeBreakpoint}
           </span>
           <button
             type="button"
-            className={`rgm-hs-compare-btn ${stateStudioId === elementId ? 'is-active' : ''}`}
+            className={`rgmx-hs-compare-btn ${stateStudioId === elementId ? 'is-active' : ''}`}
             onClick={() => {
               if (stateStudioId === elementId) {
                 setStateStudioId(null);
@@ -428,14 +428,14 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
 
       {chipMenu && (
         <div
-          className="rgm-ctx-menu"
+          className="rgmx-ctx-menu"
           style={{
             top: Math.max(8, Math.min(chipMenu.y, window.innerHeight - 220)),
             left: Math.max(8, Math.min(chipMenu.x, window.innerWidth - 230)),
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="rgm-ctx-menu__head">
+          <div className="rgmx-ctx-menu__head">
             <span>.{chipMenu.clsName}</span>
             <code>{chipMenuCls?.locked ? 'locked' : 'class'}</code>
           </div>
@@ -453,7 +453,7 @@ export function ClassStateBar({ elementId }: { elementId: string }) {
               <button type="button" onClick={() => { toggleLockGlobalClass(chipMenuCls.id); setChipMenu(null); }}>
                 <span>{chipMenuCls.locked ? 'Unlock Class' : 'Lock Class'}</span>
               </button>
-              <div className="rgm-ctx-menu__sep" />
+              <div className="rgmx-ctx-menu__sep" />
             </>
           )}
           <button type="button" onClick={() => { detachGlobalClass(elementId, chipMenu.clsName); setChipMenu(null); }}>

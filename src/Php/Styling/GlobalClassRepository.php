@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class GlobalClassRepository
 {
-    public const OPTION_NAME = 'ragnamok_global_classes';
+    public const OPTION_NAME = 'ragnamox_global_classes';
 
     /**
      * @return list<array{id: string, name: string, settings: array<string, mixed>, category: string, locked: bool}>

@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Abilities;
+namespace Ragnamox\Abilities;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementTreeValidator;
-use Ragnamok\Domain\IdGenerator;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Storage\SaveCoordinator;
+use Ragnamox\Domain\ElementTreeValidator;
+use Ragnamox\Domain\IdGenerator;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Storage\SaveCoordinator;
 
 final class PageAbilities
 {

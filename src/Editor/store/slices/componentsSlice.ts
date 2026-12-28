@@ -62,7 +62,7 @@ export function createComponentsActions(set: StoreSet, get: StoreGet) {
         };
         removeChildren(elementId);
 
-        const instanceId = `rgm_${Math.random().toString(16).slice(2, 8)}`;
+        const instanceId = `rgmx_${Math.random().toString(16).slice(2, 8)}`;
         const instanceNode: ElementNode = {
           id: instanceId,
           name: 'component',
@@ -93,7 +93,7 @@ export function createComponentsActions(set: StoreSet, get: StoreGet) {
         const cmp = state.components.find((c) => c.id === componentId);
         if (!cmp) return;
         pushHistory(state, true);
-        const instanceId = `rgm_${Math.random().toString(16).slice(2, 8)}`;
+        const instanceId = `rgmx_${Math.random().toString(16).slice(2, 8)}`;
         const actualParent = resolveInsertParent(state.elementsById, parentId);
         const node: ElementNode = {
           id: instanceId,

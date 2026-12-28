@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rendering;
+namespace Ragnamox\Rendering;
 
 
 if (!defined('ABSPATH')) {
@@ -36,7 +36,7 @@ final class HtmlAttributeBuilder
     }
 
     /** @var list<string> */
-    private const RESERVED_ATTRS = ['id', 'class', 'data-rgm-id', 'data-rgm-interactions', 'srcdoc'];
+    private const RESERVED_ATTRS = ['id', 'class', 'data-rgmx-id', 'data-rgmx-interactions', 'srcdoc'];
 
     /** @var list<string> */
     private const URL_ATTRS = ['href', 'src', 'action', 'formaction', 'xlink:href', 'poster', 'data', 'background', 'cite', 'longdesc'];
@@ -105,7 +105,7 @@ final class HtmlAttributeBuilder
                 ];
             }
             if ($safeRules !== []) {
-                $result['data-rgm-interactions'] = (string) wp_json_encode($safeRules);
+                $result['data-rgmx-interactions'] = (string) wp_json_encode($safeRules);
             }
         }
 

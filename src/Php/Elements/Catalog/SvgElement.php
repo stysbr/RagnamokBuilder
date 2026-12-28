@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Styling\SvgSanitizer;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Styling\SvgSanitizer;
 
 final class SvgElement extends AbstractElement
 {
@@ -29,6 +29,6 @@ final class SvgElement extends AbstractElement
             return '';
         }
         $clean = (new SvgSanitizer())->sanitize($raw);
-        return sprintf('<span%s>%s</span>', $this->renderRootAttrs($node, ['rgm-svg']), $clean);
+        return sprintf('<span%s>%s</span>', $this->renderRootAttrs($node, ['rgmx-svg']), $clean);
     }
 }

@@ -38,30 +38,30 @@ export function PalettesSection({ palettes, onChange }: PalettesSectionProps) {
   };
 
   return (
-    <div className="rgm-gs-section">
+    <div className="rgmx-gs-section">
       <h2>Global Colors ({colors.length})</h2>
-      <p className="rgm-gs-sub">Define brand colors used across the palette picker and site design system.</p>
+      <p className="rgmx-gs-sub">Define brand colors used across the palette picker and site design system.</p>
 
-      <div className="rgm-gs-add-row">
-        <input type="color" value={newHex} onChange={(e) => setNewHex(e.target.value)} className="rgm-gs-color-pick" />
+      <div className="rgmx-gs-add-row">
+        <input type="color" value={newHex} onChange={(e) => setNewHex(e.target.value)} className="rgmx-gs-color-pick" />
         <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Color name (e.g. Brand Accent)" />
-        <button type="button" className="rgm-gs-btn rgm-gs-btn--primary" onClick={addSwatch}>+ Add Color</button>
+        <button type="button" className="rgmx-gs-btn rgmx-gs-btn--primary" onClick={addSwatch}>+ Add Color</button>
       </div>
 
-      <div className="rgm-gs-list">
+      <div className="rgmx-gs-list">
         {colors.map((swatch, idx) => {
           const rawVal = getSwatchRaw(swatch as { raw?: string; value?: string });
           return (
-            <div key={`${swatch.id}-${idx}`} className="rgm-gs-item-row">
+            <div key={`${swatch.id}-${idx}`} className="rgmx-gs-item-row">
               <input
                 type="color"
                 value={rawVal.startsWith('#') && rawVal.length === 7 ? rawVal : '#3b82f6'}
                 onChange={(e) => updateSwatch(idx, { raw: e.target.value })}
-                className="rgm-gs-color-pick"
+                className="rgmx-gs-color-pick"
               />
               <input value={swatch.name} onChange={(e) => updateSwatch(idx, { name: e.target.value })} />
-              <input value={rawVal} onChange={(e) => updateSwatch(idx, { raw: e.target.value })} className="rgm-gs-mono" />
-              <button type="button" className="rgm-gs-icon-del" onClick={() => removeSwatch(idx)} title="Delete color">×</button>
+              <input value={rawVal} onChange={(e) => updateSwatch(idx, { raw: e.target.value })} className="rgmx-gs-mono" />
+              <button type="button" className="rgmx-gs-icon-del" onClick={() => removeSwatch(idx)} title="Delete color">×</button>
             </div>
           );
         })}

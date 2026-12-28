@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Styling;
+namespace Ragnamox\Styling;
 
 
 if (!defined('ABSPATH')) {
@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 final class ColorPaletteRepository
 {
-    public const OPTION_NAME = 'ragnamok_color_palettes';
+    public const OPTION_NAME = 'ragnamox_color_palettes';
 
     /**
      * @return list<array{id: string, name: string, colors: list<array{id: string, name: string, raw: string}>}>

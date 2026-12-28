@@ -1,27 +1,27 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Exporter;
+namespace Ragnamox\Exporter;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Components\ComponentPropertyResolver;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Motion\GsapConfigSerializer;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Rendering\ElementTreeRenderer;
-use Ragnamok\Rendering\PageRenderer;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Styling\CustomFontStore;
-use Ragnamok\Styling\FrontendStyleEnqueuer;
-use Ragnamok\Styling\ResponsiveCssCompiler;
-use Ragnamok\Templates\TemplateConditionEvaluator;
-use Ragnamok\Templates\TemplatePostType;
-use Ragnamok\Templates\TemplateResolver;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Components\ComponentPropertyResolver;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Motion\GsapConfigSerializer;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Rendering\ElementTreeRenderer;
+use Ragnamox\Rendering\PageRenderer;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Styling\CustomFontStore;
+use Ragnamox\Styling\FrontendStyleEnqueuer;
+use Ragnamox\Styling\ResponsiveCssCompiler;
+use Ragnamox\Templates\TemplateConditionEvaluator;
+use Ragnamox\Templates\TemplatePostType;
+use Ragnamox\Templates\TemplateResolver;
 use ZipArchive;
 
 final class StandaloneThemeCompiler
@@ -46,12 +46,12 @@ final class StandaloneThemeCompiler
             return ['ok' => false, 'path' => '', 'error' => 'PHP ZipArchive extension is required.'];
         }
 
-        $slug = sanitize_key($meta['slug'] !== '' ? $meta['slug'] : 'ragnamok-export');
+        $slug = sanitize_key($meta['slug'] !== '' ? $meta['slug'] : 'ragnamox-export');
         if ($slug === '') {
-            $slug = 'ragnamok-export';
+            $slug = 'ragnamox-export';
         }
         $upload = wp_upload_dir();
-        $outDir = trailingslashit($upload['basedir']) . 'ragnamok/exports';
+        $outDir = trailingslashit($upload['basedir']) . 'ragnamox/exports';
         if (!wp_mkdir_p($outDir) || !is_writable($outDir)) {
             return ['ok' => false, 'path' => '', 'error' => 'Export directory is not writable.'];
         }
@@ -90,7 +90,7 @@ final class StandaloneThemeCompiler
                 'no_found_rows' => true,
                 'update_post_term_cache' => false,
                 'fields' => 'ids',
-                'meta_key' => '_ragnamok_page_content',
+                'meta_key' => '_ragnamox_page_content',
             ]);
             $pageIds = array_map('intval', is_array($found) ? $found : []);
         }
@@ -131,7 +131,7 @@ final class StandaloneThemeCompiler
             $pHtml = $this->neutralizePhp($this->pageRenderer->renderPost($pid));
             if ($pHtml !== '') {
                 $popupsHtml .= sprintf(
-                    '<div id="rgm-popup-%d" class="rgm-popup-backdrop" data-rgm-popup="true" data-rgm-popup-trigger="%s" data-rgm-popup-value="%s" aria-hidden="true"><div class="rgm-popup-dialog" role="dialog" aria-modal="true"><button type="button" class="rgm-popup-close" data-rgm-popup-close="true" aria-label="Close popup">&times;</button>%s</div></div>',
+                    '<div id="rgmx-popup-%d" class="rgmx-popup-backdrop" data-rgmx-popup="true" data-rgmx-popup-trigger="%s" data-rgmx-popup-value="%s" aria-hidden="true"><div class="rgmx-popup-dialog" role="dialog" aria-modal="true"><button type="button" class="rgmx-popup-close" data-rgmx-popup-close="true" aria-label="Close popup">&times;</button>%s</div></div>',
                     $pid,
                     esc_attr($trigger),
                     esc_attr($triggerVal),
@@ -149,7 +149,7 @@ final class StandaloneThemeCompiler
             $allElements = array_merge($allElements, $elements);
             $allTimelines = array_merge($allTimelines, $timelineRepo->getForPost($safeId));
             $safeHtml = $this->neutralizePhp($this->pageRenderer->renderPost($safeId));
-            $templateBody = "<?php if (!defined('ABSPATH')) exit; get_header(); ?>\n<main id=\"main\" class=\"rgm-main\">\n" . $safeHtml . "\n</main>\n<?php get_footer(); ?>\n";
+            $templateBody = "<?php if (!defined('ABSPATH')) exit; get_header(); ?>\n<main id=\"main\" class=\"rgmx-main\">\n" . $safeHtml . "\n</main>\n<?php get_footer(); ?>\n";
             $postType = (string) get_post_type($safeId);
             if ($postType === '' || $postType === TemplatePostType::POST_TYPE) {
                 continue;
@@ -204,7 +204,7 @@ final class StandaloneThemeCompiler
             if ($tplHtml === '') {
                 continue;
             }
-            $tplBody = "<?php if (!defined('ABSPATH')) exit; get_header(); ?>\n<main id=\"main\" class=\"rgm-main\">\n" . $tplHtml . "\n</main>\n<?php get_footer(); ?>\n";
+            $tplBody = "<?php if (!defined('ABSPATH')) exit; get_header(); ?>\n<main id=\"main\" class=\"rgmx-main\">\n" . $tplHtml . "\n</main>\n<?php get_footer(); ?>\n";
             $expectedMain = $tplType === 'single' ? 'singular' : 'archive';
             foreach (TemplateConditionEvaluator::extractRules($rules) as $rule) {
                 if (
@@ -241,11 +241,11 @@ final class StandaloneThemeCompiler
             }
         }
         $enableSkipLinks = (bool) $settingsRepo->get('enable_skip_links', true);
-        $skipLinkHtml = $enableSkipLinks ? '<a class="rgm-skip-link" href="#main">Skip to content</a>' : '';
+        $skipLinkHtml = $enableSkipLinks ? '<a class="rgmx-skip-link" href="#main">Skip to content</a>' : '';
         $fontCss = $fontStore->compileFontFaceCss();
-        $baseReset = "@layer ragnamok-base, ragnamok;\n@layer ragnamok-base{" . FrontendStyleEnqueuer::baseResetCss() . "}\n";
+        $baseReset = "@layer ragnamox-base, ragnamox;\n@layer ragnamox-base{" . FrontendStyleEnqueuer::baseResetCss() . "}\n";
         $popupCss = $popupsHtml !== ''
-            ? "\n.rgm-popup-backdrop{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:20px}.rgm-popup-backdrop.is-open{display:flex}.rgm-popup-dialog{position:relative;max-width:680px;width:100%;max-height:90vh;overflow:auto;background:#111419;color:#f1f5f9;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.55)}.rgm-popup-close{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:999px;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;line-height:1}\n"
+            ? "\n.rgmx-popup-backdrop{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:20px}.rgmx-popup-backdrop.is-open{display:flex}.rgmx-popup-dialog{position:relative;max-width:680px;width:100%;max-height:90vh;overflow:auto;background:#111419;color:#f1f5f9;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.55)}.rgmx-popup-close{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:999px;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;line-height:1}\n"
             : '';
         $compiledCss = ($fontCss !== '' ? $fontCss . "\n\n" : '')
             . $baseReset
@@ -268,8 +268,8 @@ final class StandaloneThemeCompiler
         $zip->close();
 
         $downloadUrl = function_exists('rest_url')
-            ? add_query_arg('file', $archiveFile, rest_url('ragnamok/v1/export/standalone-theme/download'))
-            : trailingslashit($upload['baseurl']) . 'ragnamok/exports/' . $archiveFile;
+            ? add_query_arg('file', $archiveFile, rest_url('ragnamox/v1/export/standalone-theme/download'))
+            : trailingslashit($upload['baseurl']) . 'ragnamox/exports/' . $archiveFile;
 
         return [
             'ok' => true,

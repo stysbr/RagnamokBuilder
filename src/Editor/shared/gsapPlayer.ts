@@ -18,8 +18,8 @@ export function resolveMotionTargets(doc: Document, tween: GsapTweenConfig): HTM
     }
   }
   if (!tween.targetId) return [];
-  // Prefer data-rgm-id so custom _cssId values and component/loop clones remain targetable.
-  const byDataId = Array.from(doc.querySelectorAll<HTMLElement>(`[data-rgm-id="${escapeId(tween.targetId)}"]`));
+  // Prefer data-rgmx-id so custom _cssId values and component/loop clones remain targetable.
+  const byDataId = Array.from(doc.querySelectorAll<HTMLElement>(`[data-rgmx-id="${escapeId(tween.targetId)}"]`));
   if (byDataId.length > 0) return byDataId;
   const byId = doc.getElementById(tween.targetId);
   return byId ? [byId] : [];
@@ -44,7 +44,7 @@ function collectSplitTextNodes(root: Node, out: Text[]): void {
       // Never touch editor chrome portals (floating ID badge) or non-visual tags.
       const tag = el.tagName.toUpperCase();
       if (
-        el.classList.contains('rgm-ed-floating-id')
+        el.classList.contains('rgmx-ed-floating-id')
         || tag === 'SCRIPT'
         || tag === 'STYLE'
         || tag === 'SVG'
@@ -88,7 +88,7 @@ function applySplitText(
           continue;
         }
         const span = doc.createElement('span');
-        span.dataset.rgmSplit = '1';
+        span.dataset.rgmxSplit = '1';
         span.style.display = mode === 'lines' ? 'block' : 'inline-block';
         span.style.willChange = 'transform, opacity';
         span.textContent = piece === ' ' ? '\u00A0' : piece;
@@ -161,7 +161,7 @@ export function buildGsapTimeline(
     }
     if (!triggerEl && tlConfig.tweens[0]?.targetId) {
       const tid = tlConfig.tweens[0].targetId;
-      triggerEl = doc.querySelector(`[data-rgm-id="${escapeId(tid)}"]`) ?? doc.getElementById(tid) ?? undefined;
+      triggerEl = doc.querySelector(`[data-rgmx-id="${escapeId(tid)}"]`) ?? doc.getElementById(tid) ?? undefined;
     }
     tlVars.scrollTrigger = {
       trigger: triggerEl,

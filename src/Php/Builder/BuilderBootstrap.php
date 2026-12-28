@@ -1,29 +1,29 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Builder;
+namespace Ragnamox\Builder;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Abilities\StyleAbilities;
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Components\ComponentRepository;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Core\ThemeKernel;
-use Ragnamok\Elements\ElementRegistry;
-use Ragnamok\Motion\TimelineRepository;
-use Ragnamok\Personality\JokeCacheService;
-use Ragnamok\Rest\BuilderToolsController;
-use Ragnamok\Storage\PageContentRepository;
-use Ragnamok\Storage\PageSettingsRepository;
+use Ragnamox\Abilities\StyleAbilities;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Components\ComponentRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Core\ThemeKernel;
+use Ragnamox\Elements\ElementRegistry;
+use Ragnamox\Motion\TimelineRepository;
+use Ragnamox\Personality\JokeCacheService;
+use Ragnamox\Rest\BuilderToolsController;
+use Ragnamox\Storage\PageContentRepository;
+use Ragnamox\Storage\PageSettingsRepository;
 use WP_Admin_Bar;
 use WP_Post;
 
 final class BuilderBootstrap
 {
-    public const QUERY_VAR = 'ragnamok';
+    public const QUERY_VAR = 'ragnamox';
 
     public function __construct(
         private readonly PageContentRepository $contentRepository,
@@ -60,7 +60,7 @@ final class BuilderBootstrap
         }
 
         $url = self::builderUrl((int) $post->ID);
-        $actions['ragnamok_edit'] = '<a href="' . esc_url($url) . '"><strong>' . esc_html__('Edit with Ragnamok', 'ragnamok') . '</strong></a>';
+        $actions['ragnamox_edit'] = '<a href="' . esc_url($url) . '"><strong>' . esc_html__('Edit with Ragnamox', 'ragnamox') . '</strong></a>';
         return $actions;
     }
 
@@ -79,14 +79,14 @@ final class BuilderBootstrap
             return;
         }
 
-        // Only show "Edit with Ragnamok" on pages actually built with Ragnamok.
+        // Only show "Edit with Ragnamox" on pages actually built with Ragnamox.
         if ($this->contentRepository->getElements($postId) === []) {
             return;
         }
 
         $adminBar->add_node([
-            'id' => 'ragnamok-edit-builder',
-            'title' => __('Edit with Ragnamok', 'ragnamok'),
+            'id' => 'ragnamox-edit-builder',
+            'title' => __('Edit with Ragnamox', 'ragnamox'),
             'href' => self::builderUrl($postId),
         ]);
     }
@@ -99,17 +99,17 @@ final class BuilderBootstrap
 
         $configuredPostTypes = ThemeKernel::boot()->container()->get(SettingsRepository::class)->get('post_types', ['page', 'post']);
         $screens = is_array($configuredPostTypes) ? array_values(array_filter(array_map('sanitize_key', $configuredPostTypes))) : ['page', 'post'];
-        if (!in_array('ragnamok_template', $screens, true)) {
-            $screens[] = 'ragnamok_template';
+        if (!in_array('ragnamox_template', $screens, true)) {
+            $screens[] = 'ragnamox_template';
         }
 
         add_meta_box(
-            'ragnamok-builder-launch',
-            __('Ragnamok Visual Builder', 'ragnamok'),
+            'ragnamox-builder-launch',
+            __('Ragnamox Visual Builder', 'ragnamox'),
             function (WP_Post $post): void {
                 $url = self::builderUrl((int) $post->ID);
                 echo '<p><a class="button button-primary button-large" style="width:100%;text-align:center;" href="' . esc_url($url) . '">';
-                echo esc_html__('Edit with Ragnamok Builder', 'ragnamok');
+                echo esc_html__('Edit with Ragnamox Builder', 'ragnamox');
                 echo '</a></p>';
             },
             $screens,
@@ -120,15 +120,15 @@ final class BuilderBootstrap
 
     public function maybeRenderBuilder(): void
     {
-        $rgmParam = isset($_GET[self::QUERY_VAR]) && is_string($_GET[self::QUERY_VAR])
+        $rgmxParam = isset($_GET[self::QUERY_VAR]) && is_string($_GET[self::QUERY_VAR])
             ? sanitize_key((string) wp_unslash($_GET[self::QUERY_VAR]))
             : '';
-        if ($rgmParam !== 'run') {
+        if ($rgmxParam !== 'run') {
             return;
         }
 
         if (!CapabilityManager::currentUserCan(CapabilityManager::CAP_USE_BUILDER)) {
-            wp_die(esc_html__('You do not have permission to use Ragnamok Builder.', 'ragnamok'), 403);
+            wp_die(esc_html__('You do not have permission to use Ragnamox Builder.', 'ragnamox'), 403);
         }
 
         $postId = isset($_GET['post_id']) ? absint(wp_unslash($_GET['post_id'])) : (int) get_queried_object_id();
@@ -138,7 +138,7 @@ final class BuilderBootstrap
         }
 
         if ($postId > 0 && !current_user_can('edit_post', $postId)) {
-            wp_die(esc_html__('You do not have permission to edit this post.', 'ragnamok'), 403);
+            wp_die(esc_html__('You do not have permission to edit this post.', 'ragnamox'), 403);
         }
 
         $clientModeSetting = (bool) ThemeKernel::boot()->container()->get(SettingsRepository::class)->get('client_mode_enabled', false);
@@ -155,7 +155,7 @@ final class BuilderBootstrap
             'pageTitle' => $postId > 0 ? get_the_title($postId) : 'Untitled',
             'adminUrl' => esc_url_raw(admin_url()),
             'viewUrl' => esc_url_raw($postId > 0 ? (get_permalink($postId) ?: home_url('/')) : home_url('/')),
-            'restUrl' => esc_url_raw(rest_url('ragnamok/v1')),
+            'restUrl' => esc_url_raw(rest_url('ragnamox/v1')),
             'nonce' => wp_create_nonce('wp_rest'),
             'elements' => $postId > 0 ? $this->contentRepository->getElements($postId) : [],
             'schemas' => $this->elementRegistry->schemas(),
@@ -181,8 +181,8 @@ final class BuilderBootstrap
     private function renderShellHtml(array $bootData): void
     {
         header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-        $jsFile = RAGNAMOK_THEME_DIR . '/dist/assets/editor-shell.js';
-        $jsVer = is_readable($jsFile) ? (string) filemtime($jsFile) : RAGNAMOK_VERSION;
+        $jsFile = RAGNAMOX_THEME_DIR . '/dist/assets/editor-shell.js';
+        $jsVer = is_readable($jsFile) ? (string) filemtime($jsFile) : RAGNAMOX_VERSION;
         $cssFiles = $this->collectEntryStylesheets('src/Editor/shell/main.tsx', [
             'assets/editor-shell.css',
             'assets/global-styles.css',
@@ -198,32 +198,32 @@ final class BuilderBootstrap
 
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8">';
         echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
-        echo '<title>Ragnamok Builder — ' . esc_html((string) $bootData['pageTitle']) . '</title>';
-        echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(RAGNAMOK_THEME_URI . '/assets/brand/ragnamok-mark.svg') . '">';
-        echo '<style id="rgm-preloader-css">'
-            . 'html,body.rgm-ed-body{margin:0;background:#0a0c0e;overflow:hidden;}'
-            . '#rgm-builder-preloader{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(640px 360px at 50% 42%,rgba(57,255,102,.08),transparent 70%),#0a0c0e;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);will-change:opacity,transform;}'
-            . '#rgm-builder-preloader.is-done{opacity:0;transform:scale(1.018);pointer-events:none;}'
-            . '.rgm-pre-mark{width:56px;height:56px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.55));animation:rgmPreFloat 1.8s ease-in-out infinite;}'
-            . '.rgm-pre-cursor{animation:rgmPreBlink 1.05s steps(2,end) infinite;}'
-            . '.rgm-pre-meta{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}'
-            . '.rgm-pre-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f4f4f5;}'
-            . '.rgm-pre-joke{font-size:11.5px;color:#6b7280;max-width:440px;line-height:1.45;font-style:italic;margin-top:2px;padding:0 16px;}'
-            . '.rgm-pre-bar{width:168px;height:2px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative;}'
-            . '.rgm-pre-bar::after{content:"";position:absolute;inset:0;width:45%;border-radius:999px;background:linear-gradient(90deg,transparent,#39ff66,transparent);animation:rgmPreSlide 1.15s cubic-bezier(.4,0,.2,1) infinite;}'
-            . '@keyframes rgmPreSlide{0%{transform:translateX(-110%);}100%{transform:translateX(260%);}}'
-            . '@keyframes rgmPreBlink{0%,100%{opacity:1;}50%{opacity:.22;}}'
-            . '@keyframes rgmPreFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}'
-            . '@media (prefers-reduced-motion:reduce){.rgm-pre-mark,.rgm-pre-cursor,.rgm-pre-bar::after{animation:none;}#rgm-builder-preloader{transition:none;}}'
+        echo '<title>Ragnamox Builder — ' . esc_html((string) $bootData['pageTitle']) . '</title>';
+        echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(RAGNAMOX_THEME_URI . '/assets/brand/ragnamox-mark.svg') . '">';
+        echo '<style id="rgmx-preloader-css">'
+            . 'html,body.rgmx-ed-body{margin:0;background:#0a0c0e;overflow:hidden;}'
+            . '#rgmx-builder-preloader{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(640px 360px at 50% 42%,rgba(57,255,102,.08),transparent 70%),#0a0c0e;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);will-change:opacity,transform;}'
+            . '#rgmx-builder-preloader.is-done{opacity:0;transform:scale(1.018);pointer-events:none;}'
+            . '.rgmx-pre-mark{width:56px;height:56px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.55));animation:rgmxPreFloat 1.8s ease-in-out infinite;}'
+            . '.rgmx-pre-cursor{animation:rgmxPreBlink 1.05s steps(2,end) infinite;}'
+            . '.rgmx-pre-meta{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}'
+            . '.rgmx-pre-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f4f4f5;}'
+            . '.rgmx-pre-joke{font-size:11.5px;color:#6b7280;max-width:440px;line-height:1.45;font-style:italic;margin-top:2px;padding:0 16px;}'
+            . '.rgmx-pre-bar{width:168px;height:2px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative;}'
+            . '.rgmx-pre-bar::after{content:"";position:absolute;inset:0;width:45%;border-radius:999px;background:linear-gradient(90deg,transparent,#39ff66,transparent);animation:rgmxPreSlide 1.15s cubic-bezier(.4,0,.2,1) infinite;}'
+            . '@keyframes rgmxPreSlide{0%{transform:translateX(-110%);}100%{transform:translateX(260%);}}'
+            . '@keyframes rgmxPreBlink{0%,100%{opacity:1;}50%{opacity:.22;}}'
+            . '@keyframes rgmxPreFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}'
+            . '@media (prefers-reduced-motion:reduce){.rgmx-pre-mark,.rgmx-pre-cursor,.rgmx-pre-bar::after{animation:none;}#rgmx-builder-preloader{transition:none;}}'
             . '</style>';
         if ($hasMedia && function_exists('wp_print_styles')) {
             wp_print_styles(['dashicons', 'buttons', 'media-views', 'imgareaselect']);
         }
         foreach ($cssFiles as $relPath) {
-            $absPath = RAGNAMOK_THEME_DIR . '/dist/' . ltrim($relPath, '/');
+            $absPath = RAGNAMOX_THEME_DIR . '/dist/' . ltrim($relPath, '/');
             if (is_readable($absPath)) {
                 $ver = (string) filemtime($absPath);
-                echo '<link rel="stylesheet" href="' . esc_url(RAGNAMOK_THEME_URI . '/dist/' . ltrim($relPath, '/')) . '?v=' . esc_attr($ver) . '">';
+                echo '<link rel="stylesheet" href="' . esc_url(RAGNAMOX_THEME_URI . '/dist/' . ltrim($relPath, '/')) . '?v=' . esc_attr($ver) . '">';
             }
         }
         $isClient = !empty($bootData['clientMode']);
@@ -234,20 +234,20 @@ final class BuilderBootstrap
                 $preJoke = $list[function_exists('wp_rand') ? wp_rand(0, count($list) - 1) : array_rand($list)];
             }
         }
-        echo '</head><body class="rgm-ed-body">';
-        echo '<div id="rgm-builder-preloader" role="status" aria-live="polite" aria-busy="true">'
-            . '<svg class="rgm-pre-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+        echo '</head><body class="rgmx-ed-body">';
+        echo '<div id="rgmx-builder-preloader" role="status" aria-live="polite" aria-busy="true">'
+            . '<svg class="rgmx-pre-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
             . '<rect x="2" y="2" width="60" height="60" rx="14" fill="#0A0C0E" stroke="#2B313C" stroke-width="2.5"/>'
             . '<path d="M16 45V19h13.2c5.9 0 9.6 3.1 9.6 8.3 0 4.1-2.2 6.8-5.9 7.8L40 45h-6.8l-6.1-10.2h-4.7V45H16zm6.4-15.4h6.3c2.7 0 4.3-1.2 4.3-3.4 0-2.1-1.6-3.3-4.3-3.3h-6.3v6.7z" fill="#F4F4F5"/>'
-            . '<rect class="rgm-pre-cursor" x="41.5" y="39.2" width="9.5" height="5.8" rx="1.6" fill="#39FF66"/>'
+            . '<rect class="rgmx-pre-cursor" x="41.5" y="39.2" width="9.5" height="5.8" rx="1.6" fill="#39FF66"/>'
             . '</svg>'
-            . '<div class="rgm-pre-meta">'
-            . '<span class="rgm-pre-title">RAGNAMOK</span>'
-            . ($preJoke !== '' ? '<span class="rgm-pre-joke">' . esc_html($preJoke) . '</span>' : '')
+            . '<div class="rgmx-pre-meta">'
+            . '<span class="rgmx-pre-title">RAGNAMOX</span>'
+            . ($preJoke !== '' ? '<span class="rgmx-pre-joke">' . esc_html($preJoke) . '</span>' : '')
             . '</div>'
-            . '<div class="rgm-pre-bar" aria-hidden="true"></div>'
+            . '<div class="rgmx-pre-bar" aria-hidden="true"></div>'
             . '</div>';
-        echo '<div id="ragnamok-editor-root" data-boot="' . esc_attr((string) wp_json_encode($bootData)) . '"></div>';
+        echo '<div id="ragnamox-editor-root" data-boot="' . esc_attr((string) wp_json_encode($bootData)) . '"></div>';
         if ($hasMedia) {
             if (function_exists('wp_print_scripts')) {
                 wp_print_scripts(['jquery', 'underscore', 'backbone', 'wp-util', 'wp-backbone', 'media-models', 'wp-plupload', 'media-views', 'media-editor', 'media-audiovideo', 'mce-view', 'imgareaselect', 'image-edit']);
@@ -257,7 +257,7 @@ final class BuilderBootstrap
             }
         }
         if (is_readable($jsFile)) {
-            echo '<script type="module" src="' . esc_url(RAGNAMOK_THEME_URI . '/dist/assets/editor-shell.js') . '?v=' . esc_attr($jsVer) . '"></script>';
+            echo '<script type="module" src="' . esc_url(RAGNAMOX_THEME_URI . '/dist/assets/editor-shell.js') . '?v=' . esc_attr($jsVer) . '"></script>';
         }
         echo '</body></html>';
     }
@@ -270,7 +270,7 @@ final class BuilderBootstrap
      */
     private function collectEntryStylesheets(string $entryKey, array $fallback): array
     {
-        $manifestPath = RAGNAMOK_THEME_DIR . '/dist/.vite/manifest.json';
+        $manifestPath = RAGNAMOX_THEME_DIR . '/dist/.vite/manifest.json';
         if (!is_readable($manifestPath)) {
             return $fallback;
         }

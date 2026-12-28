@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Motion\TimelineRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Motion\TimelineRepository;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;

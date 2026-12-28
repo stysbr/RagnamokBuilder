@@ -28,19 +28,19 @@ export function ThemeBreakpointsSection({
   };
 
   return (
-    <div className="rgm-gs-section">
+    <div className="rgmx-gs-section">
       <h2>Theme Styles &amp; Typography</h2>
-      <p className="rgm-gs-sub">Site-wide default styles applied to base HTML elements and layout primitives.</p>
+      <p className="rgmx-gs-sub">Site-wide default styles applied to base HTML elements and layout primitives.</p>
 
-      <div className="rgm-gs-theme-grid">
+      <div className="rgmx-gs-theme-grid">
         {GROUPS.map((group) => {
           const g = themeStyles[group] ?? {};
           return (
-            <div key={group} className="rgm-gs-theme-card">
+            <div key={group} className="rgmx-gs-theme-card">
               <h3 style={{ textTransform: 'capitalize' }}>{group}</h3>
-              <div className="rgm-gs-form-grid">
-                <label><span>Color</span><input value={str(g._color)} placeholder="var(--rgm-text)" onChange={(e) => patchGroup(group, { _color: e.target.value })} /></label>
-                <label><span>Background</span><input value={str(g._backgroundColor)} placeholder="var(--rgm-bg)" onChange={(e) => patchGroup(group, { _backgroundColor: e.target.value })} /></label>
+              <div className="rgmx-gs-form-grid">
+                <label><span>Color</span><input value={str(g._color)} placeholder="var(--rgmx-text)" onChange={(e) => patchGroup(group, { _color: e.target.value })} /></label>
+                <label><span>Background</span><input value={str(g._backgroundColor)} placeholder="var(--rgmx-bg)" onChange={(e) => patchGroup(group, { _backgroundColor: e.target.value })} /></label>
                 <label><span>Font Family</span><input value={str(g._fontFamily)} placeholder="Inter, system-ui" onChange={(e) => patchGroup(group, { _fontFamily: e.target.value })} /></label>
                 <label><span>Font Size</span><input value={str(g._fontSize)} placeholder="16px" onChange={(e) => patchGroup(group, { _fontSize: e.target.value })} /></label>
                 <label><span>Line Height</span><input value={str(g._lineHeight)} placeholder="1.6" onChange={(e) => patchGroup(group, { _lineHeight: e.target.value })} /></label>
@@ -52,13 +52,13 @@ export function ThemeBreakpointsSection({
       </div>
 
       <h2 style={{ marginTop: 24 }}>Responsive Breakpoints</h2>
-      <div className="rgm-gs-list">
+      <div className="rgmx-gs-list">
         {breakpoints.map((bp, idx) => (
-          <div key={bp.key} className="rgm-gs-item-row">
+          <div key={bp.key} className="rgmx-gs-item-row">
             <strong>{bp.label}</strong>
-            <code className="rgm-gs-mono">{bp.key}</code>
+            <code className="rgmx-gs-mono">{bp.key}</code>
             <input type="number" min={320} value={bp.width} onChange={(e) => updateBpWidth(idx, Number(e.target.value))} />
-            <span className="rgm-gs-row-meta">{bp.isBase ? 'Base' : 'max-width px'}</span>
+            <span className="rgmx-gs-row-meta">{bp.isBase ? 'Base' : 'max-width px'}</span>
           </div>
         ))}
       </div>

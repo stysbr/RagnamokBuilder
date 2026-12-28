@@ -1,9 +1,9 @@
 {
-  "name": "ragnamok-builder",
+  "name": "ragnamox-builder",
   "private": true,
   "version": "0.1.1",
   "type": "module",
-  "description": "Ragnamok Builder — React 19 + TypeScript editor shell, canvas, admin UI, and modular frontend scripts.",
+  "description": "Ragnamox Builder — React 19 + TypeScript editor shell, canvas, admin UI, and modular frontend scripts.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

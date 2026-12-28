@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog;
+namespace Ragnamox\Elements\Catalog;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
-use Ragnamok\Rendering\ElementTreeRenderer;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
+use Ragnamox\Rendering\ElementTreeRenderer;
 
 final class FormElement extends AbstractElement
 {
@@ -37,18 +37,18 @@ final class FormElement extends AbstractElement
         $actionUrl = esc_url(admin_url('admin-ajax.php'));
         $ownerPostId = ElementTreeRenderer::currentOwnerPostId();
         $postId = $ownerPostId > 0 ? $ownerPostId : (int) get_queried_object_id();
-        $nonce = wp_nonce_field('ragnamok_form_submit', '_rgm_nonce', true, false);
+        $nonce = wp_nonce_field('ragnamox_form_submit', '_rgmx_nonce', true, false);
         $hidden = sprintf(
-            '<input type="hidden" name="action" value="ragnamok_form_submit">'
+            '<input type="hidden" name="action" value="ragnamox_form_submit">'
             . '<input type="hidden" name="form_id" value="%s">'
             . '<input type="hidden" name="post_id" value="%d">'
-            . '<input type="text" name="_rgm_hp" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">',
+            . '<input type="text" name="_rgmx_hp" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">',
             esc_attr($node->id),
             $postId
         );
         return sprintf(
-            '<form%s method="post" action="%s" data-rgm-form="%s">%s%s%s<div class="rgm-form-status" role="status" aria-live="polite"></div></form>',
-            $this->renderRootAttrs($node, ['rgm-form']),
+            '<form%s method="post" action="%s" data-rgmx-form="%s">%s%s%s<div class="rgmx-form-status" role="status" aria-live="polite"></div></form>',
+            $this->renderRootAttrs($node, ['rgmx-form']),
             $actionUrl,
             esc_attr($node->id),
             $nonce,

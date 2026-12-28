@@ -33,13 +33,13 @@ function MotionField({
   children: ReactNode;
 }) {
   return (
-    <div className={`rgm-mt-field ${changed ? 'is-changed' : ''}`}>
-      <div className="rgm-mt-field__head">
+    <div className={`rgmx-mt-field ${changed ? 'is-changed' : ''}`}>
+      <div className="rgmx-mt-field__head">
         <span>{label}</span>
         {changed && (
           <button
             type="button"
-            className="rgm-mt-field-reset"
+            className="rgmx-mt-field-reset"
             onClick={onReset}
             title={`Reset ${label} to previous value`}
             aria-label={`Reset ${label}`}
@@ -85,19 +85,19 @@ export function TweenDetailDrawer({
   const skewChanged = isDiff('skewX') || isDiff('skewY');
 
   return (
-    <div className="rgm-mt-drawer">
-      <div className="rgm-mt-drawer__head">
-        <div className="rgm-mt-drawer__title">
+    <div className="rgmx-mt-drawer">
+      <div className="rgmx-mt-drawer__head">
+        <div className="rgmx-mt-drawer__title">
           <strong>{tween.selector?.trim() || `#${tween.targetId}`}</strong>
-          <span className="rgm-mt-pill">{tween.method}</span>
+          <span className="rgmx-mt-pill">{tween.method}</span>
         </div>
-        <div className="rgm-mt-drawer__actions">
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={onPreview} title="Preview this step live on Canvas" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+        <div className="rgmx-mt-drawer__actions">
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={onPreview} title="Preview this step live on Canvas" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <PlayIcon width={11} height={11} aria-hidden /> Preview
           </button>
           <button
             type="button"
-            className={`rgm-ed-btn ${isModified ? 'rgm-mt-revert-btn is-dirty' : ''}`}
+            className={`rgmx-ed-btn ${isModified ? 'rgmx-mt-revert-btn is-dirty' : ''}`}
             onClick={onRevert}
             disabled={!isModified}
             title={isModified ? 'Reset all changes in this step to previous values' : 'No changes yet'}
@@ -105,24 +105,24 @@ export function TweenDetailDrawer({
           >
             <ResetIcon width={11} height={11} aria-hidden /> Reset
           </button>
-          <button type="button" className="rgm-ed-btn" onClick={onDuplicate} title="Duplicate step" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <button type="button" className="rgmx-ed-btn" onClick={onDuplicate} title="Duplicate step" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <CopyIcon width={11} height={11} aria-hidden /> Duplicate
           </button>
-          <button type="button" className="rgm-ed-btn rgm-ed-btn--danger" onClick={onDelete} title="Delete step" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <button type="button" className="rgmx-ed-btn rgmx-ed-btn--danger" onClick={onDelete} title="Delete step" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <Cross2Icon width={11} height={11} aria-hidden /> Delete
           </button>
         </div>
       </div>
 
-      <div className="rgm-mt-drawer__section">
-        <span className="rgm-mt-section-label">Target &amp; Timing</span>
-        <div className="rgm-mt-drawer__grid">
+      <div className="rgmx-mt-drawer__section">
+        <span className="rgmx-mt-section-label">Target &amp; Timing</span>
+        <div className="rgmx-mt-drawer__grid">
           <MotionField label="Target ID" changed={isDiff('targetId')} onReset={() => resetKey('targetId')}>
-            <input className="rgm-ed-mono" value={tween.targetId} onChange={(e) => onChange({ targetId: e.target.value })} />
+            <input className="rgmx-ed-mono" value={tween.targetId} onChange={(e) => onChange({ targetId: e.target.value })} />
           </MotionField>
           <MotionField label="Selector (opt.)" changed={isDiff('selector')} onReset={() => resetKey('selector')}>
             <input
-              className="rgm-ed-mono"
+              className="rgmx-ed-mono"
               placeholder=".card, #id > *"
               value={tween.selector ?? ''}
               onChange={(e) => onChange({ selector: e.target.value })}
@@ -168,15 +168,15 @@ export function TweenDetailDrawer({
           </MotionField>
           <MotionField label="Position" changed={isDiff('position')} onReset={() => resetKey('position')}>
             <input
-              className="rgm-ed-mono"
+              className="rgmx-ed-mono"
               placeholder="auto (<, -=0.3)"
               value={tween.position ?? ''}
               onChange={(e) => onChange({ position: e.target.value })}
             />
           </MotionField>
           <MotionField label="Easing" changed={isDiff('ease')} onReset={() => resetKey('ease')}>
-            <div className="rgm-mt-ease-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" className="rgm-mt-ease-svg" aria-hidden="true">
+            <div className="rgmx-mt-ease-row">
+              <svg width="24" height="24" viewBox="0 0 24 24" className="rgmx-mt-ease-svg" aria-hidden="true">
                 <path d={activeEase?.path ?? 'M2 22 L22 2'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
               <select value={tween.ease} onChange={(e) => onChange({ ease: e.target.value })}>
@@ -213,9 +213,9 @@ export function TweenDetailDrawer({
         </div>
       </div>
 
-      <div className="rgm-mt-drawer__section">
-        <span className="rgm-mt-section-label">Transform &amp; Visual</span>
-        <div className="rgm-mt-drawer__grid">
+      <div className="rgmx-mt-drawer__section">
+        <span className="rgmx-mt-section-label">Transform &amp; Visual</span>
+        <div className="rgmx-mt-drawer__grid">
           <MotionField label="Opacity" changed={isDiff('opacity')} onReset={() => resetKey('opacity')}>
             <input type="number" step={0.1} min={0} max={1} placeholder="—" value={tween.opacity ?? ''} onChange={(e) => onChange({ opacity: numOrUndef(e.target.value) })} />
           </MotionField>
@@ -239,7 +239,7 @@ export function TweenDetailDrawer({
             changed={skewChanged}
             onReset={() => baseline && onChange({ skewX: baseline.skewX, skewY: baseline.skewY })}
           >
-            <div className="rgm-ed-row">
+            <div className="rgmx-ed-row">
               <input type="number" placeholder="X" value={tween.skewX ?? ''} onChange={(e) => onChange({ skewX: numOrUndef(e.target.value) })} />
               <input type="number" placeholder="Y" value={tween.skewY ?? ''} onChange={(e) => onChange({ skewY: numOrUndef(e.target.value) })} />
             </div>
@@ -251,15 +251,15 @@ export function TweenDetailDrawer({
             <input placeholder="#2563eb" value={tween.backgroundColor ?? ''} onChange={(e) => onChange({ backgroundColor: e.target.value })} />
           </MotionField>
           <MotionField label="Clip Path" changed={isDiff('clipPath')} onReset={() => resetKey('clipPath')}>
-            <input className="rgm-ed-mono" placeholder="inset(0% 0% 100% 0%)" value={tween.clipPath ?? ''} onChange={(e) => onChange({ clipPath: e.target.value })} />
+            <input className="rgmx-ed-mono" placeholder="inset(0% 0% 100% 0%)" value={tween.clipPath ?? ''} onChange={(e) => onChange({ clipPath: e.target.value })} />
           </MotionField>
         </div>
       </div>
 
       {tween.method === 'fromTo' && (
-        <div className="rgm-mt-drawer__section">
-          <span className="rgm-mt-section-label">From Values (fromTo)</span>
-          <div className="rgm-mt-drawer__grid">
+        <div className="rgmx-mt-drawer__section">
+          <span className="rgmx-mt-section-label">From Values (fromTo)</span>
+          <div className="rgmx-mt-drawer__grid">
             <MotionField label="From Opacity" changed={isFromDiff('opacity')} onReset={() => resetFromKey('opacity')}>
               <input
                 type="number"

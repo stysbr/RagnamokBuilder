@@ -172,11 +172,11 @@ export function GlobalVarPickerButton({
   );
 
   return (
-    <div className="rgm-var-picker">
+    <div className="rgmx-var-picker">
       <button
         ref={btnRef}
         type="button"
-        className={`rgm-var-picker__btn ${open ? 'is-open' : ''}`}
+        className={`rgmx-var-picker__btn ${open ? 'is-open' : ''}`}
         onClick={() => {
           setSearch('');
           setOpen((v) => !v);
@@ -191,23 +191,23 @@ export function GlobalVarPickerButton({
       {open && createPortal(
         <div
           ref={popRef}
-          className="rgm-var-picker__pop"
+          className="rgmx-var-picker__pop"
           role="listbox"
           aria-label="Global CSS Variables"
           style={{ position: 'fixed', top: coords.top, left: coords.left, width: coords.width }}
         >
           {baseVars.length > 5 && (
             <SearchInput
-              className="rgm-var-picker__search"
+              className="rgmx-var-picker__search"
               value={search}
               onValueChange={setSearch}
               placeholder="Filter variables..."
               autoFocus
             />
           )}
-          <div className="rgm-var-picker__list">
+          <div className="rgmx-var-picker__list">
             {filtered.length === 0 ? (
-              <div className="rgm-var-picker__empty">No matching global variables.</div>
+              <div className="rgmx-var-picker__empty">No matching global variables.</div>
             ) : (
               filtered.map((v) => {
                 const isColor = /^(#|rgb|hsl|oklch)/i.test(v.value.trim());
@@ -216,19 +216,19 @@ export function GlobalVarPickerButton({
                     key={v.name}
                     type="button"
                     role="option"
-                    className="rgm-var-picker__item"
+                    className="rgmx-var-picker__item"
                     onClick={() => {
                       onSelect(`var(${v.name})`);
                       setOpen(false);
                     }}
                   >
-                    <span className="rgm-var-picker__item-left">
+                    <span className="rgmx-var-picker__item-left">
                       {isColor && (
-                        <span className="rgm-var-picker__swatch" style={{ background: v.value }} aria-hidden="true" />
+                        <span className="rgmx-var-picker__swatch" style={{ background: v.value }} aria-hidden="true" />
                       )}
-                      <span className="rgm-var-picker__name">{v.name}</span>
+                      <span className="rgmx-var-picker__name">{v.name}</span>
                     </span>
-                    <span className="rgm-var-picker__val">{v.value}</span>
+                    <span className="rgmx-var-picker__val">{v.value}</span>
                   </button>
                 );
               })

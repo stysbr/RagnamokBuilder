@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog\Form;
+namespace Ragnamox\Elements\Catalog\Form;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class FormFieldGroupElement extends AbstractElement
 {
@@ -19,6 +19,6 @@ final class FormFieldGroupElement extends AbstractElement
 
     public function render(ElementNode $node, string $childrenHtml = ''): string
     {
-        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgm-form-group']), $childrenHtml);
+        return sprintf('<div%s>%s</div>', $this->renderRootAttrs($node, ['rgmx-form-group']), $childrenHtml);
     }
 }

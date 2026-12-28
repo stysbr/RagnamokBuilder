@@ -33,7 +33,7 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
   const components = useEditorStore((s) => s.components);
 
   const targetNode = targetRootId ? elementsById[targetRootId] : null;
-  const defaultTitle = targetNode ? (targetNode.label || targetNode.name) : (pageTitle || 'Ragnamok Package');
+  const defaultTitle = targetNode ? (targetNode.label || targetNode.name) : (pageTitle || 'Ragnamox Package');
   const defaultKind: SnippetKind = targetNode
     ? (targetNode.name === 'component' ? 'component' : 'section')
     : 'page';
@@ -83,7 +83,7 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
       return;
     }
     downloadSnippetFile(built.pkg);
-    onNotify('ok', `Exported ${built.pkg.meta.slug}.ragnamok.json`);
+    onNotify('ok', `Exported ${built.pkg.meta.slug}.ragnamox.json`);
     onClose();
   };
 
@@ -91,7 +91,7 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
     if (!built) return;
     try {
       await navigator.clipboard.writeText(JSON.stringify(built.pkg, null, 2));
-      onNotify('ok', 'Copied ragnamok-snippet v2 JSON to clipboard.');
+      onNotify('ok', 'Copied ragnamox-snippet v2 JSON to clipboard.');
     } catch {
       onNotify('error', 'Clipboard write blocked by browser.');
     }
@@ -103,52 +103,52 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
 
   return (
     <div
-      className="rgm-ed-modal-backdrop"
+      className="rgmx-ed-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Export Library Package"
       onClick={onClose}
     >
-      <div className="rgm-ed-modal" style={{ maxWidth: 500 }} onClick={(e) => e.stopPropagation()}>
-        <div className="rgm-ed-modal__head">
-          <strong>Export Library Package (.ragnamok.json)</strong>
-          <button type="button" className="rgm-ed-btn" onClick={onClose}>×</button>
+      <div className="rgmx-ed-modal" style={{ maxWidth: 500 }} onClick={(e) => e.stopPropagation()}>
+        <div className="rgmx-ed-modal__head">
+          <strong>Export Library Package (.ragnamox.json)</strong>
+          <button type="button" className="rgmx-ed-btn" onClick={onClose}>×</button>
         </div>
 
-        <div className="rgm-ed-modal__body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontSize: 11, color: 'var(--rgm-ui-muted)' }}>
-            Scope: <code style={{ color: 'var(--rgm-ui-accent)' }}>{targetNode ? `#${targetNode.id} (${targetNode.name})` : 'Full Page'}</code>
+        <div className="rgmx-ed-modal__body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ fontSize: 11, color: 'var(--rgmx-ui-muted)' }}>
+            Scope: <code style={{ color: 'var(--rgmx-ui-accent)' }}>{targetNode ? `#${targetNode.id} (${targetNode.name})` : 'Full Page'}</code>
           </div>
 
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Package Title</span>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Terminal Split Hero" />
           </label>
 
-          <label className="rgm-mt-field">
+          <label className="rgmx-mt-field">
             <span>Description</span>
             <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Short description of layout, hover states, or motion..." />
           </label>
 
-          <div className="rgm-ed-row">
-            <label className="rgm-mt-field">
+          <div className="rgmx-ed-row">
+            <label className="rgmx-mt-field">
               <span>Kind</span>
               <select value={kind} onChange={(e) => setKind(e.target.value as SnippetKind)}>
                 {KIND_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </label>
-            <label className="rgm-mt-field">
+            <label className="rgmx-mt-field">
               <span>Category</span>
               <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="hero, pricing, faq..." />
             </label>
           </div>
 
-          <div className="rgm-ed-row">
-            <label className="rgm-mt-field">
+          <div className="rgmx-ed-row">
+            <label className="rgmx-mt-field">
               <span>Tags (comma-separated)</span>
               <input value={tagsRaw} onChange={(e) => setTagsRaw(e.target.value)} placeholder="dark, gsap, saas" />
             </label>
-            <label className="rgm-mt-field">
+            <label className="rgmx-mt-field">
               <span>License</span>
               <select value={license} onChange={(e) => setLicense(e.target.value as SnippetLicense)}>
                 <option value="free-mit">Free (MIT)</option>
@@ -159,7 +159,7 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
           </div>
 
           {built && (
-            <div className="rgm-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div className="rgmx-ed-section-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11 }}>
                 <strong>Preflight Check</strong>
                 <span
@@ -168,14 +168,14 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
                     fontWeight: 700,
                     padding: '2px 6px',
                     borderRadius: 4,
-                    background: isPureNative ? 'var(--rgm-ui-accent-soft)' : 'rgba(251,191,36,0.16)',
-                    color: isPureNative ? 'var(--rgm-ui-accent)' : '#fde68a',
+                    background: isPureNative ? 'var(--rgmx-ui-accent-soft)' : 'rgba(251,191,36,0.16)',
+                    color: isPureNative ? 'var(--rgmx-ui-accent)' : '#fde68a',
                   }}
                 >
                   {isPureNative ? 'Pure Native' : 'Custom HTML/JS'}
                 </span>
               </div>
-              <div style={{ fontSize: 10.5, color: 'var(--rgm-ui-muted)', fontFamily: 'ui-monospace, monospace' }}>
+              <div style={{ fontSize: 10.5, color: 'var(--rgmx-ui-muted)', fontFamily: 'ui-monospace, monospace' }}>
                 {built.pkg.elements.length} el · {built.pkg.globalClasses.length} class · {built.pkg.variables.length} var · {built.pkg.components.length} cmp · {built.pkg.timelines.length} gsap · {built.pkg.fonts.length} font
               </div>
               {built.report.warnings.map((w, i) => (
@@ -185,11 +185,11 @@ export function ExportLibraryModal({ open, targetRootId, onClose, onNotify }: Ex
           )}
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6, paddingTop: 4 }}>
-            <button type="button" className="rgm-ed-btn" onClick={() => void handleCopyJson()} disabled={!built}>
+            <button type="button" className="rgmx-ed-btn" onClick={() => void handleCopyJson()} disabled={!built}>
               Copy JSON
             </button>
-            <button type="button" className="rgm-ed-btn rgm-ed-btn--primary" onClick={handleDownload} disabled={!built}>
-              Download .ragnamok.json
+            <button type="button" className="rgmx-ed-btn rgmx-ed-btn--primary" onClick={handleDownload} disabled={!built}>
+              Download .ragnamox.json
             </button>
           </div>
         </div>

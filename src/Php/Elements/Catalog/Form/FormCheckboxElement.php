@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Elements\Catalog\Form;
+namespace Ragnamox\Elements\Catalog\Form;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamok\Domain\ElementNode;
-use Ragnamok\Elements\AbstractElement;
+use Ragnamox\Domain\ElementNode;
+use Ragnamox\Elements\AbstractElement;
 
 final class FormCheckboxElement extends AbstractElement
 {
@@ -36,13 +36,13 @@ final class FormCheckboxElement extends AbstractElement
         $required = !empty($node->settings['required']);
 
         return sprintf(
-            '<div%s><label class="rgm-field-check"><input type="checkbox" name="%s" value="yes"%s%s><span>%s%s</span></label></div>',
-            $this->renderRootAttrs($node, ['rgm-field']),
+            '<div%s><label class="rgmx-field-check"><input type="checkbox" name="%s" value="yes"%s%s><span>%s%s</span></label></div>',
+            $this->renderRootAttrs($node, ['rgmx-field']),
             esc_attr($name),
             $checked ? ' checked' : '',
             $required ? ' required' : '',
             esc_html($label),
-            $required ? ' <span class="rgm-field-req">*</span>' : ''
+            $required ? ' <span class="rgmx-field-req">*</span>' : ''
         );
     }
 }

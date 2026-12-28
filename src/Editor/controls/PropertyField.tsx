@@ -12,17 +12,17 @@ interface PropertyFieldProps {
 
 export function PropertyField({ label, modified = false, scope = 'id', onReset, action, children }: PropertyFieldProps) {
   return (
-    <div className="rgm-ed-prop">
-      <div className="rgm-ed-prop__head">
-        <span className="rgm-ed-prop__label">
-          {modified && <span className={`rgm-ed-mdot rgm-ed-mdot--${scope}`} title={`Modified on ${scope}`} />}
+    <div className="rgmx-ed-prop">
+      <div className="rgmx-ed-prop__head">
+        <span className="rgmx-ed-prop__label">
+          {modified && <span className={`rgmx-ed-mdot rgmx-ed-mdot--${scope}`} title={`Modified on ${scope}`} />}
           {label}
         </span>
         {(action || (modified && onReset)) && (
-          <span className="rgm-ed-prop__actions">
+          <span className="rgmx-ed-prop__actions">
             {action}
             {modified && onReset && (
-              <button type="button" className="rgm-ed-reset-btn" onClick={onReset} title={`Reset ${label}`}>
+              <button type="button" className="rgmx-ed-reset-btn" onClick={onReset} title={`Reset ${label}`}>
                 ×
               </button>
             )}

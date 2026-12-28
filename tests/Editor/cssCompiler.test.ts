@@ -7,7 +7,7 @@ describe('compilePreviewStylesheet', () => {
   it('compiles CSS variables, global classes, and element rules', () => {
     const elements: ElementNode[] = [
       {
-        id: 'rgm_hero01',
+        id: 'rgmx_hero01',
         name: 'section',
         parent: '0',
         children: [],
@@ -31,14 +31,14 @@ describe('compilePreviewStylesheet', () => {
     const css = compilePreviewStylesheet(elements, styles);
     expect(css).toContain('--bg: #0f172a;');
     expect(css).toContain('.card {');
-    expect(css).toContain('#rgm_hero01 {');
+    expect(css).toContain('#rgmx_hero01 {');
     expect(css).toContain('padding-top: 4rem;');
   });
 
   it('handles top-level %root% custom CSS, _cssId selector, </style> stripping, and responsive pseudo rules', () => {
     const elements: ElementNode[] = [
       {
-        id: 'rgm_box01',
+        id: 'rgmx_box01',
         name: 'block',
         parent: '0',
         children: [],
@@ -71,17 +71,17 @@ describe('compilePreviewStylesheet', () => {
     };
 
     const css = compilePreviewStylesheet(elements, styles);
-    expect(css).toContain('[data-rgm-id="rgm_box01"]');
-    expect(css).toContain('[data-rgm-id="rgm_box01"] { border: 1px solid red; }');
+    expect(css).toContain('[data-rgmx-id="rgmx_box01"]');
+    expect(css).toContain('[data-rgmx-id="rgmx_box01"] { border: 1px solid red; }');
     expect(css).not.toContain('</style>');
     expect(css).toContain('@media (max-width: 991px)');
-    expect(css).toContain('[data-rgm-id="rgm_box01"]:hover');
+    expect(css).toContain('[data-rgmx-id="rgmx_box01"]:hover');
   });
 
-  it('compiles child/descendant selectors without corrupting > or prefixing colons, and scopes loops with data-rgm-id', () => {
+  it('compiles child/descendant selectors without corrupting > or prefixing colons, and scopes loops with data-rgmx-id', () => {
     const elements: ElementNode[] = [
       {
-        id: 'rgm_card',
+        id: 'rgmx_card',
         name: 'block',
         parent: '0',
         children: [],
@@ -107,10 +107,10 @@ describe('compilePreviewStylesheet', () => {
     };
 
     const css = compilePreviewStylesheet(elements, styles);
-    expect(css).toContain('[data-rgm-id="rgm_card"] > a {');
-    expect(css).toContain('[data-rgm-id="rgm_card"] .btn {');
-    expect(css).toContain('[data-rgm-id="rgm_card"] span {');
-    expect(css).toContain('[data-rgm-id="rgm_card"]:has(> img) {');
+    expect(css).toContain('[data-rgmx-id="rgmx_card"] > a {');
+    expect(css).toContain('[data-rgmx-id="rgmx_card"] .btn {');
+    expect(css).toContain('[data-rgmx-id="rgmx_card"] span {');
+    expect(css).toContain('[data-rgmx-id="rgmx_card"]:has(> img) {');
     expect(css).not.toContain(':.btn');
     expect(css).not.toContain(':span');
   });

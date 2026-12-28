@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Ragnamok\Rest;
+namespace Ragnamox\Rest;
 
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use Ragnamok\Admin\SettingsRepository;
-use Ragnamok\Core\CapabilityManager;
-use Ragnamok\Personality\JokeCacheService;
+use Ragnamox\Admin\SettingsRepository;
+use Ragnamox\Core\CapabilityManager;
+use Ragnamox\Personality\JokeCacheService;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;

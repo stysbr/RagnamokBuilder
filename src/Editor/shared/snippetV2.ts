@@ -16,14 +16,14 @@ export type SnippetKind =
 
 export type SnippetLicense = 'free-mit' | 'free-cc0' | 'commercial-single';
 
-export interface RagnamokSnippetSecurity {
+export interface RagnamoxSnippetSecurity {
   containsCustomHtml: boolean;
   containsCustomCss: boolean;
   containsJs: boolean;
   containsPhp: false;
 }
 
-export interface RagnamokSnippetV2Meta {
+export interface RagnamoxSnippetV2Meta {
   title: string;
   slug: string;
   description: string;
@@ -34,12 +34,12 @@ export interface RagnamokSnippetV2Meta {
   minBuilderVersion: string;
 }
 
-export interface RagnamokSnippetV2 {
+export interface RagnamoxSnippetV2 {
   format: typeof SNIPPET_FORMAT;
   version: typeof SNIPPET_V2_VERSION;
   kind: SnippetKind;
-  meta: RagnamokSnippetV2Meta;
-  security: RagnamokSnippetSecurity;
+  meta: RagnamoxSnippetV2Meta;
+  security: RagnamoxSnippetSecurity;
   elements: ElementNode[];
   components: ReusableComponent[];
   globalClasses: GlobalClassItem[];
@@ -68,7 +68,7 @@ export function slugifySnippetTitle(raw: string): string {
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'ragnamok-package';
+    .replace(/^-+|-+$/g, '') || 'ragnamox-package';
 }
 
 function collectFullTree(elementsById: Record<string, ElementNode>, rootIds: string[]): ElementNode[] {
@@ -105,7 +105,7 @@ function isLocalUrl(val: string): boolean {
  */
 export function runPreflightSanitizer(elements: ElementNode[]): {
   sanitized: ElementNode[];
-  security: RagnamokSnippetSecurity;
+  security: RagnamoxSnippetSecurity;
   report: PreflightReport;
 } {
   let phpStrippedCount = 0;
@@ -245,8 +245,8 @@ export function buildLibraryPackageV2(params: {
   globalStyles: GlobalStylesState;
   timelines: MotionTimeline[];
   components: ReusableComponent[];
-  meta: Omit<RagnamokSnippetV2Meta, 'slug' | 'minBuilderVersion'> & { slug?: string };
-}): { pkg: RagnamokSnippetV2; report: PreflightReport } | null {
+  meta: Omit<RagnamoxSnippetV2Meta, 'slug' | 'minBuilderVersion'> & { slug?: string };
+}): { pkg: RagnamoxSnippetV2; report: PreflightReport } | null {
   const { elementsById, rootIds, targetRootId, globalStyles, timelines, components, meta } = params;
   const rawElements = targetRootId
     ? extractElementSubtree(elementsById, targetRootId)
@@ -359,12 +359,12 @@ export function buildLibraryPackageV2(params: {
   };
 }
 
-export function downloadSnippetFile(pkg: RagnamokSnippetV2): void {
+export function downloadSnippetFile(pkg: RagnamoxSnippetV2): void {
   const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${pkg.meta.slug}.ragnamok.json`;
+  a.download = `${pkg.meta.slug}.ragnamox.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
