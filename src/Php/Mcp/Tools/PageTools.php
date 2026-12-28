@@ -35,7 +35,7 @@ final class PageTools
                 ),
             ],
             'create_page' => [
-                'description' => 'Create a new WordPress page/post and optionally insert initial Ragnamox elements.',
+                'description' => 'Create a new WordPress page/post and optionally insert initial Ragnamox elements. Always call get_elements_schema, get_global_styles, and list_components first. Prefer native Ragnamox widgets, native _-prefixed style keys (_padding, _color, _backgroundColor, etc.), CSS variables (var(--...)), global classes, and existing components. Put any custom CSS in _cssCustom so it stays visible in the Inspector Custom CSS panel; only use code/custom-html when no native widget exists.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['title'],
@@ -119,7 +119,7 @@ final class PageTools
                 'handler' => fn(): mixed => ['elements' => $this->elementRegistry->schemas()],
             ],
             'insert_elements' => [
-                'description' => 'Insert one or more Ragnamox elements (including custom-html, code, component) into a page.',
+                'description' => 'Insert one or more Ragnamox elements into a page. Always prefer native Ragnamox widgets from get_elements_schema and native _-prefixed style keys (_padding, _margin, _color, etc.) so every value appears in the Inspector panel. Reuse variables/classes from get_global_styles and components from list_components. Write any custom CSS into _cssCustom (never unmapped keys) so it appears in the Custom CSS panel. Use code or custom-html ONLY when no native widget exists.',
                 'inputSchema' => [
                     'type' => 'object',
                     'required' => ['post_id', 'elements'],

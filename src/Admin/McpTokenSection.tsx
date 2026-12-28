@@ -69,6 +69,12 @@ export function McpTokenSection({
     '```',
     '',
     'After connecting, call `tools/list` to verify all Ragnamox Builder tools are available.',
+    '',
+    'Widget & style rules:',
+    '- Always call `get_elements_schema`, `get_global_styles`, and `list_components` before building pages.',
+    '- Prefer native Ragnamox widgets (`section`, `container`, `div`, `heading`, `text`, `button`, `image`, `back-to-top`, etc.), native `_`-prefixed style keys (`_padding`, `_color`, `_backgroundColor`, etc.), existing CSS variables (`var(--...)`), global classes, and reusable components.',
+    '- Put any custom CSS inside `_cssCustom` so it is always visible and editable in the Inspector Custom CSS panel.',
+    '- Use `code` or `custom-html` ONLY for custom features with no native widget (e.g. custom `<canvas>` animations or custom scripts).',
   ].join('\n');
 
   const copyText = async (text: string, kind: 'token' | 'snippet' | 'prompt') => {

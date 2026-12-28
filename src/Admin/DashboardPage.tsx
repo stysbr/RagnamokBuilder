@@ -47,6 +47,8 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
       `- Transport: Streamable HTTP (type: "http")`,
       `- URL: ${mcpEndpoint}`,
       '- Header: Authorization: Bearer <PASTE_YOUR_RAGNAMOX_MCP_TOKEN>',
+      '',
+      'Widget & style rule: Always call `get_elements_schema`, `get_global_styles`, and `list_components` first. Prefer native Ragnamox widgets, `_`-prefixed style keys, CSS variables, and components. Put any custom CSS in `_cssCustom` so it shows in the Custom CSS panel.',
     ].join('\n');
     try {
       await navigator.clipboard.writeText(prompt);
