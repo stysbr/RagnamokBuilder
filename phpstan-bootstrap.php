@@ -8,7 +8,7 @@ if (!defined('WPINC')) {
     define('WPINC', 'wp-includes');
 }
 if (!defined('RAGNAMOX_VERSION')) {
-    define('RAGNAMOX_VERSION', '0.2.0');
+    define('RAGNAMOX_VERSION', '0.2.1');
 }
 if (!defined('RAGNAMOX_THEME_DIR')) {
     define('RAGNAMOX_THEME_DIR', __DIR__);
