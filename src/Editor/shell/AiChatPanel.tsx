@@ -9,10 +9,9 @@ import {
 } from '@assistant-ui/react';
 import { buildAiElementContext, type ElementNode } from '@shared/element';
 import type { RagnamoxApiClient } from '@shared/apiClient';
+import { highlightAiActions, type AiToolAction } from './aiActivityHighlight';
 
-interface AiToolLog {
-  name: string;
-  ok: boolean;
+interface AiToolLog extends AiToolAction {
   summary?: string;
 }
 
@@ -83,6 +82,10 @@ export function AiChatPanel({ client, pageId, node, model, onSyncFromServer }: A
           } finally {
             setSyncing(false);
           }
+          // Non-blocking visual cue after real sync completes.
+          highlightAiActions(calls, current.node.id);
+        } else if (calls.length > 0) {
+          highlightAiActions(calls, current.node.id);
         }
 
         if (!res.ok) {

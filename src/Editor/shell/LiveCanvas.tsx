@@ -109,6 +109,7 @@ export function LiveCanvas({
   const components = useEditorStore((s) => s.components);
   const globalStyles = useEditorStore((s) => s.globalStyles);
   const activeBreakpoint = useEditorStore((s) => s.activeBreakpoint);
+  const selectedId = useEditorStore((s) => s.selectedId);
   const focusOverlayId = useEditorStore((s) => s.focusOverlayId);
   const focusedNode = focusOverlayId ? elementsById[focusOverlayId] ?? null : null;
   const clientMode = useEditorStore((s) => s.clientMode);
@@ -160,6 +161,35 @@ export function LiveCanvas({
   };
 
   useCanvasMotionPreview(iframeRef);
+
+  // Smoothly scroll iframe to selected element (Structure click or newly inserted node)
+  // only when it is outside the currently visible viewport.
+  useEffect(() => {
+    if (!selectedId || !iframeBody) return;
+    const iframe = iframeRef.current;
+    const doc = iframe?.contentDocument;
+    const win = iframe?.contentWindow;
+    if (!doc || !win) return;
+
+    const raf = window.requestAnimationFrame(() => {
+      const target = doc.querySelector<HTMLElement>(`[data-rgmx-id="${CSS.escape(selectedId)}"]`);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const viewH = win.innerHeight || doc.documentElement.clientHeight;
+      if (rect.top >= 24 && rect.bottom <= viewH - 24) {
+        return;
+      }
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({
+        block: 'center',
+        inline: 'nearest',
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    });
+
+    return () => window.cancelAnimationFrame(raf);
+  }, [selectedId, iframeBody]);
 
   const bp = globalStyles.breakpoints.find((b) => b.key === activeBreakpoint);
   const frameWidth = bp && !bp.isBase ? `${bp.width}px` : '100%';
