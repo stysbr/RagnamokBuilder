@@ -32,6 +32,12 @@ final class SettingsSchema
             'enable_dynamic_php' => false,
             'enable_mcp_server' => true,
             'mcp_token_hash' => '',
+            'ai_provider' => 'ragnamox_gateway',
+            'ai_base_url' => '',
+            'ai_model' => 'gpt-4o-mini',
+            'ai_api_key_encrypted' => '',
+            'ai_api_key_hint' => '',
+            'ai_auto_execute' => true,
             'maintenance_mode' => false,
             'client_mode_enabled' => false,
             'custom_head_code' => '',
@@ -45,5 +51,28 @@ final class SettingsSchema
     public static function allowedCssModes(): array
     {
         return ['external', 'inline'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function allowedAiProviders(): array
+    {
+        return ['ragnamox_gateway', 'openai', 'openrouter', 'custom'];
+    }
+
+    /**
+     * Default OpenAI-compatible base URLs per preset.
+     *
+     * @return array<string, string>
+     */
+    public static function aiProviderDefaults(): array
+    {
+        return [
+            'ragnamox_gateway' => 'https://gateway.ragnamox.dev/v1',
+            'openai' => 'https://api.openai.com/v1',
+            'openrouter' => 'https://openrouter.ai/api/v1',
+            'custom' => '',
+        ];
     }
 }

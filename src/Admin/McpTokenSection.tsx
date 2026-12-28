@@ -35,27 +35,43 @@ export function McpTokenSection({
   onChangeToken,
   onRevokeToken,
 }: McpTokenSectionProps) {
-  const [copied, setCopied] = useState<'none' | 'token' | 'snippet'>('none');
+  const [copied, setCopied] = useState<'none' | 'token' | 'snippet' | 'prompt'>('none');
   const [revoking, setRevoking] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<TestMcpResponse | null>(null);
 
   const mcpEndpoint = `${restUrl.replace(/\/$/, '')}/mcp`;
-  const snippetObj = {
+  const tokenPlaceholder = mcpToken || '<PASTE_YOUR_RAGNAMOX_MCP_TOKEN>';
+  const streamableHttpObj = {
     mcpServers: {
-      ragnamox: {
-        command: 'node',
-        args: ['mcp-server/stdio-bridge.mjs'],
-        env: {
-          RAGNAMOX_MCP_URL: mcpEndpoint,
-          RAGNAMOX_MCP_TOKEN: mcpToken || '<PASTE_YOUR_GENERATED_TOKEN>',
+      'rgmx-mcp': {
+        type: 'http',
+        url: mcpEndpoint,
+        headers: {
+          Authorization: `Bearer ${tokenPlaceholder}`,
         },
       },
     },
   };
-  const snippetJson = JSON.stringify(snippetObj, null, 2);
+  const snippetJson = JSON.stringify(streamableHttpObj, null, 2);
+  const installPrompt = [
+    'Install and connect the Ragnamox Builder MCP server (`rgmx-mcp`) using Streamable HTTP directly.',
+    '',
+    'Server details:',
+    `- Name: rgmx-mcp`,
+    `- Transport: Streamable HTTP (type: "http")`,
+    `- Endpoint URL: ${mcpEndpoint}`,
+    `- Header: Authorization: Bearer ${tokenPlaceholder}`,
+    '',
+    'Add this entry to your MCP client config:',
+    '```json',
+    snippetJson,
+    '```',
+    '',
+    'After connecting, call `tools/list` to verify all Ragnamox Builder tools are available.',
+  ].join('\n');
 
-  const copyText = async (text: string, kind: 'token' | 'snippet') => {
+  const copyText = async (text: string, kind: 'token' | 'snippet' | 'prompt') => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(kind);
@@ -165,10 +181,19 @@ export function McpTokenSection({
 
       <div className="rgmx-ed-field" style={{ marginTop: 12 }}>
         <div className="rgmx-ed-row rgmx-ed-row--between">
-          <span>MCP Client Config (<code>stdio-bridge.mjs</code>)</span>
-          <button type="button" className="button" onClick={() => void copyText(snippetJson, 'snippet')}>
-            {copied === 'snippet' ? 'Copied JSON' : 'Copy JSON'}
-          </button>
+          <span>MCP Client Config — Streamable HTTP (<code>rgmx-mcp</code>)</span>
+          <div className="rgmx-ed-row">
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => void copyText(installPrompt, 'prompt')}
+            >
+              {copied === 'prompt' ? 'Copied Prompt!' : 'Copy Install Prompt'}
+            </button>
+            <button type="button" className="button" onClick={() => void copyText(snippetJson, 'snippet')}>
+              {copied === 'snippet' ? 'Copied JSON' : 'Copy JSON'}
+            </button>
+          </div>
         </div>
         <pre className="rgmx-ed-pre">{snippetJson}</pre>
       </div>

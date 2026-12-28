@@ -50,6 +50,8 @@ interface BuilderLayoutProps {
   viewUrl: string;
   initialJokes?: string[];
   jokesNeedsRefresh?: boolean;
+  aiConfigured?: boolean;
+  aiModel?: string;
 }
 
 export function BuilderLayout({
@@ -59,6 +61,8 @@ export function BuilderLayout({
   viewUrl,
   initialJokes = [],
   jokesNeedsRefresh = false,
+  aiConfigured = false,
+  aiModel,
 }: BuilderLayoutProps) {
   const activeTab = useEditorStore((s) => s.activeTab);
   const setActiveTab = useEditorStore((s) => s.setActiveTab);
@@ -583,7 +587,15 @@ export function BuilderLayout({
             {!clientMode && (
               <div className={`rgmx-panel-slot rgmx-panel-slot--right ${rightVisible ? 'is-open' : 'is-closed'}`} aria-hidden={!rightVisible}>
                 <PanelErrorBoundary name="Inspector">
-                  <Inspector client={client} schemas={schemas} onSyncFromServer={handleReload} onNotify={showToast} />
+                  <Inspector
+                    client={client}
+                    schemas={schemas}
+                    aiConfigured={aiConfigured}
+                    aiModel={aiModel}
+                    adminUrl={adminUrl}
+                    onSyncFromServer={handleReload}
+                    onNotify={showToast}
+                  />
                 </PanelErrorBoundary>
               </div>
             )}

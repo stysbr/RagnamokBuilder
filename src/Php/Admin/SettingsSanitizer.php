@@ -42,6 +42,46 @@ final class SettingsSanitizer
             $tokenHash = hash('sha256', $input['mcp_token']);
         }
 
+        $aiProvider = is_string($base['ai_provider'] ?? null) ? $base['ai_provider'] : 'ragnamox_gateway';
+        if (isset($input['ai_provider']) && is_string($input['ai_provider'])) {
+            $candidate = sanitize_key($input['ai_provider']);
+            if (in_array($candidate, SettingsSchema::allowedAiProviders(), true)) {
+                $aiProvider = $candidate;
+            }
+        }
+
+        $aiBaseUrl = is_string($base['ai_base_url'] ?? null) ? $base['ai_base_url'] : '';
+        if (array_key_exists('ai_base_url', $input) && is_string($input['ai_base_url'])) {
+            $candidateUrl = trim(esc_url_raw($input['ai_base_url']));
+            if ($candidateUrl === '') {
+                $aiBaseUrl = '';
+            } elseif (SecretCipher::isSafeGatewayUrl($candidateUrl)) {
+                $aiBaseUrl = rtrim($candidateUrl, '/');
+            }
+        }
+
+        $aiModel = is_string($base['ai_model'] ?? null) && $base['ai_model'] !== '' ? $base['ai_model'] : 'gpt-4o-mini';
+        if (isset($input['ai_model']) && is_string($input['ai_model'])) {
+            $candidateModel = preg_replace('/[^a-zA-Z0-9._:\/-]/', '', trim($input['ai_model'])) ?? '';
+            if ($candidateModel !== '') {
+                $aiModel = substr($candidateModel, 0, 120);
+            }
+        }
+
+        $aiKeyEncrypted = (string) ($base['ai_api_key_encrypted'] ?? '');
+        $aiKeyHint = (string) ($base['ai_api_key_hint'] ?? '');
+        if ($this->toBool($input, 'ai_api_key_revoke', false)) {
+            $aiKeyEncrypted = '';
+            $aiKeyHint = '';
+        } elseif (isset($input['ai_api_key']) && is_string($input['ai_api_key']) && trim($input['ai_api_key']) !== '') {
+            $rawKey = trim($input['ai_api_key']);
+            $encrypted = SecretCipher::encrypt($rawKey);
+            if ($encrypted !== '') {
+                $aiKeyEncrypted = $encrypted;
+                $aiKeyHint = SecretCipher::mask($rawKey);
+            }
+        }
+
         return [
             'post_types' => $postTypes,
             'css_output_mode' => $cssMode,
@@ -58,6 +98,12 @@ final class SettingsSanitizer
             'enable_dynamic_php' => $this->toBool($input, 'enable_dynamic_php', (bool) $base['enable_dynamic_php']),
             'enable_mcp_server' => $this->toBool($input, 'enable_mcp_server', (bool) $base['enable_mcp_server']),
             'mcp_token_hash' => $tokenHash,
+            'ai_provider' => $aiProvider,
+            'ai_base_url' => $aiBaseUrl,
+            'ai_model' => $aiModel,
+            'ai_api_key_encrypted' => $aiKeyEncrypted,
+            'ai_api_key_hint' => $aiKeyHint,
+            'ai_auto_execute' => $this->toBool($input, 'ai_auto_execute', (bool) ($base['ai_auto_execute'] ?? true)),
             'maintenance_mode' => $this->toBool($input, 'maintenance_mode', (bool) $base['maintenance_mode']),
             'client_mode_enabled' => $this->toBool($input, 'client_mode_enabled', (bool) $base['client_mode_enabled']),
             'custom_head_code' => isset($input['custom_head_code']) && is_string($input['custom_head_code']) && (!function_exists('current_user_can') || current_user_can('unfiltered_html'))

@@ -45,6 +45,7 @@ use Ragnamox\Query\QueryLoopEngine;
 use Ragnamox\Rendering\ElementTreeRenderer;
 use Ragnamox\Rendering\PageRenderer;
 use Ragnamox\Rest\AdminToolsController;
+use Ragnamox\Rest\AiChatController;
 use Ragnamox\Rest\BuilderToolsController;
 use Ragnamox\Rest\ComponentsController;
 use Ragnamox\Rest\ElementsController;
@@ -323,6 +324,10 @@ final class ThemeKernel
             $s->get(JokeCacheService::class),
             $s->get(SettingsRepository::class),
         ));
+        $c->set(AiChatController::class, static fn(ServiceContainer $s): AiChatController => new AiChatController(
+            $s->get(SettingsRepository::class),
+            $s->get(McpToolRegistry::class),
+        ));
         $c->set(RestRouteRegistrar::class, static fn(ServiceContainer $s): RestRouteRegistrar => new RestRouteRegistrar([
             $s->get(SettingsController::class),
             $s->get(PageContentController::class),
@@ -337,6 +342,7 @@ final class ThemeKernel
             $s->get(SubmissionsController::class),
             $s->get(AdminToolsController::class),
             $s->get(PersonalityController::class),
+            $s->get(AiChatController::class),
             $s->get(McpController::class),
         ]));
     }

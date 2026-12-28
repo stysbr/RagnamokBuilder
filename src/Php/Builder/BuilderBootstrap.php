@@ -141,7 +141,8 @@ final class BuilderBootstrap
             wp_die(esc_html__('You do not have permission to edit this post.', 'ragnamox'), 403);
         }
 
-        $clientModeSetting = (bool) ThemeKernel::boot()->container()->get(SettingsRepository::class)->get('client_mode_enabled', false);
+        $settingsRepo = ThemeKernel::boot()->container()->get(SettingsRepository::class);
+        $clientModeSetting = (bool) $settingsRepo->get('client_mode_enabled', false);
         $modeParam = isset($_GET['mode']) && is_string($_GET['mode'])
             ? sanitize_key((string) wp_unslash($_GET['mode']))
             : '';
@@ -169,6 +170,9 @@ final class BuilderBootstrap
             'clientModeLocked' => $clientModeSetting,
             'jokes' => $cachedJokes,
             'jokesNeedsRefresh' => $jokesNeedsRefresh,
+            'aiConfigured' => $settingsRepo->isAiConfigured(),
+            'aiProvider' => (string) $settingsRepo->get('ai_provider', 'ragnamox_gateway'),
+            'aiModel' => (string) $settingsRepo->get('ai_model', 'gpt-4o-mini'),
         ];
 
         $this->renderShellHtml($bootData);

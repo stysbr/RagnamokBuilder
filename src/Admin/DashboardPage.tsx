@@ -36,6 +36,26 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
   const stats = bootData.stats;
   const urls = bootData.adminUrls;
   const mcpReady = bootData.settings.enable_mcp_server && bootData.settings.mcp_token_configured;
+  const aiReady = bootData.settings.ai_api_key_configured;
+  const [copiedMcpPrompt, setCopiedMcpPrompt] = useState(false);
+
+  const handleCopyMcpPrompt = async () => {
+    const mcpEndpoint = `${bootData.restUrl.replace(/\/$/, '')}/mcp`;
+    const prompt = [
+      'Install and connect the Ragnamox Builder MCP server (`rgmx-mcp`) using Streamable HTTP directly.',
+      `- Name: rgmx-mcp`,
+      `- Transport: Streamable HTTP (type: "http")`,
+      `- URL: ${mcpEndpoint}`,
+      '- Header: Authorization: Bearer <PASTE_YOUR_RAGNAMOX_MCP_TOKEN>',
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setCopiedMcpPrompt(true);
+      setTimeout(() => setCopiedMcpPrompt(false), 1800);
+    } catch {
+      setCopiedMcpPrompt(false);
+    }
+  };
   const showJokes = !bootData.clientModeEnabled;
   const [joke, setJoke] = useState(bootData.joke ?? '');
   const [refreshingJoke, setRefreshingJoke] = useState(false);
@@ -165,6 +185,9 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
               Tools &amp; Export
             </a>
           )}
+          <button type="button" className="button" onClick={() => void handleCopyMcpPrompt()}>
+            {copiedMcpPrompt ? 'Copied rgmx-mcp Prompt!' : 'Copy rgmx-mcp Install Prompt'}
+          </button>
         </div>
       </section>
 
@@ -219,6 +242,12 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
             <div>
               <dt>SEO Mode</dt>
               <dd>{bootData.seoPlugin ? `Delegated to ${bootData.seoPlugin}` : 'Built-in Ragnamox SEO'}</dd>
+            </div>
+            <div>
+              <dt>AI Gateway (BYOK)</dt>
+              <dd className={aiReady ? 'rgmx-ed-status--ok' : undefined}>
+                {aiReady ? `Connected (${bootData.settings.ai_model || 'configured'})` : 'Not configured'}
+              </dd>
             </div>
             <div>
               <dt>MCP Server</dt>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { RagnamoxApiClient } from '@shared/apiClient';
+import { AiGatewaySection } from './AiGatewaySection';
 import { DashboardPage } from './DashboardPage';
 import { McpTokenSection } from './McpTokenSection';
 import { SubmissionsPage } from './SubmissionsPage';
@@ -33,6 +34,7 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
   const [settings, setSettings] = useState<RagnamoxSettings>(bootData.settings);
   const [activeTab, setActiveTab] = useState<SettingsTab>(getInitialTab);
   const [mcpToken, setMcpToken] = useState('');
+  const [aiApiKey, setAiApiKey] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [copiedReport, setCopiedReport] = useState(false);
   const [client] = useState(() => new RagnamoxApiClient({ restUrl: bootData.restUrl, nonce: bootData.nonce }));
@@ -67,10 +69,12 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
       const payload: SettingsUpdatePayload = {
         ...settings,
         ...(mcpToken.trim() !== '' ? { mcp_token: mcpToken.trim() } : {}),
+        ...(aiApiKey.trim() !== '' ? { ai_api_key: aiApiKey.trim() } : {}),
       };
       const result = await client.post<SaveResponse>('/settings', payload);
       setSettings(result.settings);
       setMcpToken('');
+      setAiApiKey('');
       setStatus('saved');
     } catch {
       setStatus('error');
@@ -83,6 +87,18 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
       const result = await client.post<SaveResponse>('/settings', { mcp_token_revoke: true });
       setSettings(result.settings);
       setMcpToken('');
+      setStatus('saved');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const handleRevokeAiKey = async () => {
+    setStatus('saving');
+    try {
+      const result = await client.post<SaveResponse>('/settings', { ai_api_key_revoke: true });
+      setSettings(result.settings);
+      setAiApiKey('');
       setStatus('saved');
     } catch {
       setStatus('error');
@@ -358,15 +374,25 @@ export function AdminApp({ bootData }: { bootData: AdminBootData }) {
           )}
 
           {activeTab === 'ai-mcp' && (
-            <McpTokenSection
-              client={client}
-              restUrl={bootData.restUrl}
-              settings={settings}
-              mcpToken={mcpToken}
-              onChangeEnabled={(enabled) => setSettings((p) => ({ ...p, enable_mcp_server: enabled }))}
-              onChangeToken={setMcpToken}
-              onRevokeToken={handleRevokeToken}
-            />
+            <>
+              <AiGatewaySection
+                client={client}
+                settings={settings}
+                aiApiKey={aiApiKey}
+                onChange={(patch) => setSettings((p) => ({ ...p, ...patch }))}
+                onChangeApiKey={setAiApiKey}
+                onRevokeApiKey={handleRevokeAiKey}
+              />
+              <McpTokenSection
+                client={client}
+                restUrl={bootData.restUrl}
+                settings={settings}
+                mcpToken={mcpToken}
+                onChangeEnabled={(enabled) => setSettings((p) => ({ ...p, enable_mcp_server: enabled }))}
+                onChangeToken={setMcpToken}
+                onRevokeToken={handleRevokeToken}
+              />
+            </>
           )}
 
           {activeTab === 'tools' && <ToolsPage client={client} initialStats={bootData.stats} />}

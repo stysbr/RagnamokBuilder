@@ -46,7 +46,7 @@ final class SettingsRepository
     }
 
     /**
-     * Return settings safe for client responses (never expose raw token hash).
+     * Return settings safe for client responses (never expose raw token hash or encrypted API key).
      *
      * @return array<string, mixed>
      */
@@ -57,6 +57,38 @@ final class SettingsRepository
         unset($settings['mcp_token_hash']);
         $settings['mcp_token_configured'] = $hasToken;
 
+        $hasAiKey = is_string($settings['ai_api_key_encrypted'] ?? null) && $settings['ai_api_key_encrypted'] !== '';
+        unset($settings['ai_api_key_encrypted']);
+        $settings['ai_api_key_configured'] = $hasAiKey;
+        $settings['ai_api_key_hint'] = $hasAiKey ? (string) ($settings['ai_api_key_hint'] ?? '') : '';
+
         return $settings;
+    }
+
+    public function getAiApiKey(): string
+    {
+        $encrypted = $this->get('ai_api_key_encrypted', '');
+        if (!is_string($encrypted) || $encrypted === '') {
+            return '';
+        }
+
+        return SecretCipher::decrypt($encrypted);
+    }
+
+    public function getResolvedAiBaseUrl(): string
+    {
+        $custom = trim((string) $this->get('ai_base_url', ''));
+        if ($custom !== '') {
+            return rtrim($custom, '/');
+        }
+
+        $provider = (string) $this->get('ai_provider', 'ragnamox_gateway');
+        $defaults = SettingsSchema::aiProviderDefaults();
+        return rtrim($defaults[$provider] ?? '', '/');
+    }
+
+    public function isAiConfigured(): bool
+    {
+        return $this->getAiApiKey() !== '' && $this->getResolvedAiBaseUrl() !== '';
     }
 }

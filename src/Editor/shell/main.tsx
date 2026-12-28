@@ -28,6 +28,9 @@ interface EditorBootData {
   clientModeLocked?: boolean;
   jokes?: string[];
   jokesNeedsRefresh?: boolean;
+  aiConfigured?: boolean;
+  aiProvider?: string;
+  aiModel?: string;
   timelines?: MotionTimeline[];
   components?: ReusableComponent[];
 }
@@ -61,6 +64,8 @@ if (rootEl) {
           viewUrl={boot.viewUrl || '/'}
           initialJokes={boot.clientMode ? [] : (boot.jokes ?? [])}
           jokesNeedsRefresh={boot.clientMode ? false : Boolean(boot.jokesNeedsRefresh)}
+          aiConfigured={Boolean(boot.aiConfigured)}
+          aiModel={boot.aiModel}
         />
       </StrictMode>,
     );

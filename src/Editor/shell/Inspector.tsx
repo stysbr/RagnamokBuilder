@@ -35,11 +35,22 @@ import {
 interface InspectorProps {
   client?: RagnamoxApiClient;
   schemas?: ElementSchema[];
+  aiConfigured?: boolean;
+  aiModel?: string;
+  adminUrl?: string;
   onSyncFromServer: () => Promise<void> | void;
   onNotify?: (kind: 'ok' | 'error', text: string) => void;
 }
 
-export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: InspectorProps) {
+export function Inspector({
+  client,
+  schemas = [],
+  aiConfigured = false,
+  aiModel,
+  adminUrl,
+  onSyncFromServer,
+  onNotify,
+}: InspectorProps) {
   const pageId = useEditorStore((s) => s.pageId);
   const selectedId = useEditorStore((s) => s.selectedId);
   const node = useEditorStore((s) => (s.selectedId ? s.elementsById[s.selectedId] : undefined));
@@ -361,7 +372,15 @@ export function Inspector({ client, schemas = [], onSyncFromServer, onNotify }: 
 
       {inspectorTab === 'ai' && (
         <div className="rgmx-ed-insp-body">
-          <AgentPromptBox pageId={pageId} node={node} onSyncFromServer={onSyncFromServer} />
+          <AgentPromptBox
+            client={client}
+            pageId={pageId}
+            node={node}
+            aiConfigured={aiConfigured}
+            aiModel={aiModel}
+            adminUrl={adminUrl}
+            onSyncFromServer={onSyncFromServer}
+          />
         </div>
       )}
     </aside>

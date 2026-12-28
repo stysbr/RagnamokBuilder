@@ -1,16 +1,63 @@
 import { useEffect, useState } from 'react';
 import { buildAiElementContext, type ElementNode } from '@shared/element';
+import type { RagnamoxApiClient } from '@shared/apiClient';
+import { AiChatPanel } from './AiChatPanel';
 
 const BRIDGE_URL = 'http://127.0.0.1:4177';
 const TOKEN_STORAGE_KEY = 'ragnamox_bridge_token';
 
 interface AgentPromptBoxProps {
+  client?: RagnamoxApiClient;
   pageId: number;
   node: ElementNode;
+  aiConfigured?: boolean;
+  aiModel?: string;
+  adminUrl?: string;
   onSyncFromServer: () => Promise<void> | void;
 }
 
-export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBoxProps) {
+export function AgentPromptBox({
+  client,
+  pageId,
+  node,
+  aiConfigured = false,
+  aiModel,
+  adminUrl = '/wp-admin/',
+  onSyncFromServer,
+}: AgentPromptBoxProps) {
+  if (aiConfigured && client) {
+    return (
+      <AiChatPanel
+        client={client}
+        pageId={pageId}
+        node={node}
+        model={aiModel}
+        onSyncFromServer={onSyncFromServer}
+      />
+    );
+  }
+
+  return (
+    <LocalAgentFallback
+      pageId={pageId}
+      node={node}
+      adminUrl={adminUrl}
+      onSyncFromServer={onSyncFromServer}
+    />
+  );
+}
+
+function LocalAgentFallback({
+  pageId,
+  node,
+  adminUrl,
+  onSyncFromServer,
+}: {
+  pageId: number;
+  node: ElementNode;
+  adminUrl: string;
+  onSyncFromServer: () => Promise<void> | void;
+}) {
   const [prompt, setPrompt] = useState('');
   const [agent, setAgent] = useState<'agy' | 'hermes'>('agy');
   const [bridgeToken, setBridgeToken] = useState(() => {
@@ -83,8 +130,24 @@ export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBo
     }
   };
 
+  const settingsUrl = `${adminUrl.replace(/\/+$/, '')}/admin.php?page=ragnamox-settings#ai-mcp`;
+
   return (
-    <div className="rgmx-ed-section-box rgmx-ed-agent-box">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="rgmx-ed-section-box rgmx-ai-cta-box">
+        <div className="rgmx-ed-panel-header">
+          <span>Built-in AI Chat</span>
+          <span className="rgmx-ed-dot">BYOK</span>
+        </div>
+        <p className="rgmx-ai-cta-text">
+          Connect an OpenAI-compatible API key (Ragnamox ID Gateway, OpenAI, OpenRouter, or custom URL) to unlock live in-editor AI chat with direct canvas editing.
+        </p>
+        <a className="rgmx-ed-btn rgmx-ed-btn--primary" href={settingsUrl} target="_blank" rel="noopener noreferrer">
+          Configure AI Gateway
+        </a>
+      </div>
+
+      <div className="rgmx-ed-section-box rgmx-ed-agent-box">
       <div className="rgmx-ed-panel-header">
         <span>Ask Local Agent (#{node.id})</span>
         <span className={`rgmx-ed-dot ${online ? 'is-on' : ''}`} title={online ? 'Bridge online' : 'Bridge offline'}>
@@ -133,6 +196,7 @@ export function AgentPromptBox({ pageId, node, onSyncFromServer }: AgentPromptBo
         </button>
       </div>
       {message && <p className={`rgmx-ed-agent-msg ${status === 'error' ? 'is-err' : ''}`}>{message}</p>}
+      </div>
     </div>
   );
 }

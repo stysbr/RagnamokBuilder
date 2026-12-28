@@ -16,6 +16,12 @@ export interface RagnamoxSettings {
   enable_dynamic_php: boolean;
   enable_mcp_server: boolean;
   mcp_token_configured: boolean;
+  ai_provider: 'ragnamox_gateway' | 'openai' | 'openrouter' | 'custom';
+  ai_base_url: string;
+  ai_model: string;
+  ai_api_key_configured: boolean;
+  ai_api_key_hint: string;
+  ai_auto_execute: boolean;
   maintenance_mode: boolean;
   client_mode_enabled: boolean;
   custom_head_code: string;
@@ -86,7 +92,11 @@ export interface AdminBootData {
   adminUrls?: AdminUrls;
 }
 
-export type SettingsUpdatePayload = Partial<Omit<RagnamoxSettings, 'mcp_token_configured'>> & {
+export type SettingsUpdatePayload = Partial<
+  Omit<RagnamoxSettings, 'mcp_token_configured' | 'ai_api_key_configured' | 'ai_api_key_hint'>
+> & {
   mcp_token?: string;
   mcp_token_revoke?: boolean;
+  ai_api_key?: string;
+  ai_api_key_revoke?: boolean;
 };
