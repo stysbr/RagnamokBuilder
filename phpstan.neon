@@ -6,5 +6,6 @@ parameters:
   paths:
     - src/Php
   treatPhpDocTypesAsCertain: false
-  bootstrapFiles: []
+  bootstrapFiles:
+    - phpstan-bootstrap.php
   reportUnmatchedIgnoredErrors: false

@@ -10,12 +10,12 @@ if (!defined('ABSPATH')) {
 final class DynamicDataParser
 {
     /**
-     * @var array<string, callable(string, array<string, string>): string>
+     * @var array<string, callable(string, array<int|string, string>): string>
      */
     private array $providers = [];
 
     /**
-     * @param callable(string, array<string, string>): string $resolver
+     * @param callable(string, array<int|string, string>): string $resolver
      */
     public function registerProvider(string $prefix, callable $resolver): void
     {
@@ -64,7 +64,7 @@ final class DynamicDataParser
     }
 
     /**
-     * @param array<string, string> $args
+     * @param array<int|string, string> $args
      */
     private function resolveCoreTag(string $tag, array $args, string $original, ?int $postId, bool $escapeHtml): string
     {

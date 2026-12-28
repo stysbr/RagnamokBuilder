@@ -78,7 +78,7 @@ final class ElementConditionEvaluator
             return false;
         }
         $user = wp_get_current_user();
-        return isset($user->roles) && is_array($user->roles) && in_array($role, $user->roles, true);
+        return in_array($role, $user->roles, true);
     }
 
     private function checkCustomField(string $key, string $expected): bool

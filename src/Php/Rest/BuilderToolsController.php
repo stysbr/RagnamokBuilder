@@ -89,13 +89,13 @@ final class BuilderToolsController extends BaseController
                     }
                     $taxList[] = [
                         'name' => (string) $tax->name,
-                        'label' => isset($tax->label) && is_string($tax->label) ? $tax->label : (string) $tax->name,
+                        'label' => $tax->label !== '' ? $tax->label : (string) $tax->name,
                     ];
                 }
             }
             $postTypes[] = [
                 'name' => (string) $obj->name,
-                'label' => isset($obj->label) && is_string($obj->label) ? $obj->label : (string) $obj->name,
+                'label' => $obj->label !== '' ? $obj->label : (string) $obj->name,
                 'hasArchive' => !empty($obj->has_archive),
                 'taxonomies' => $taxList,
             ];
