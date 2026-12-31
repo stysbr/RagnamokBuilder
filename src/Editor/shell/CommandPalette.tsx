@@ -101,6 +101,7 @@ export function CommandPalette({
     elementsById,
     onOpenGlobalStyles,
     onOpenHtmlImporter,
+    onOpenPageSwitcher,
     onOpenRevisions,
     onOpenTemplates,
     onSave,

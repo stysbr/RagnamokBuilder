@@ -114,4 +114,38 @@ describe('compilePreviewStylesheet', () => {
     expect(css).not.toContain(':.btn');
     expect(css).not.toContain(':span');
   });
+
+  it('strips nested, mixed-case, spaced, and unclosed </style> bypass payloads in _cssCustom', () => {
+    const payloads = [
+      '</style</style>>',
+      '</st</style>yle>',
+      '< / StYlE   >',
+      'color: red; </style',
+      '%root% { color: #0f0; } </st</STYLE >yle><script>alert(1)</script>',
+    ];
+
+    for (const payload of payloads) {
+      const elements: ElementNode[] = [
+        {
+          id: 'rgmx_sec01',
+          name: 'block',
+          parent: '0',
+          children: [],
+          label: 'Sec',
+          settings: { _cssCustom: payload },
+        },
+      ];
+      const styles: GlobalStylesState = {
+        breakpoints: [],
+        variables: [],
+        palettes: [],
+        globalClasses: [],
+        themeStyles: {},
+        fonts: [],
+      };
+      const css = compilePreviewStylesheet(elements, styles);
+      expect(css.toLowerCase()).not.toContain('</style');
+      expect(css.toLowerCase()).not.toMatch(/<\s*\/\s*style/);
+    }
+  });
 });

@@ -73,7 +73,8 @@ export function DashboardPage({ bootData }: { bootData: AdminBootData }) {
         .post<{ ok: boolean; jokes?: string[] }>('/personality/jokes/refresh', {})
         .then((res) => {
           if (res.ok && Array.isArray(res.jokes) && res.jokes.length > 0) {
-            setJoke(res.jokes[Math.floor(Math.random() * res.jokes.length)] ?? joke);
+            const list = res.jokes;
+            setJoke((prev) => list[Math.floor(Math.random() * list.length)] ?? prev);
           }
         })
         .catch(() => undefined);

@@ -1,5 +1,6 @@
 import type { ElementNode } from './element';
 import type { GlobalStylesState } from './style';
+import { stripStyleCloseTags } from './htmlSanitizer';
 
 const SIMPLE_CSS_MAP: Record<string, string> = {
   _display: 'display',
@@ -83,10 +84,6 @@ function buildSpacing(settings: Record<string, unknown>, key: string, prop: stri
   return out;
 }
 
-function sanitizeCss(css: string): string {
-  return css.replace(/<\/\s*style\b[^>]*>/gi, '');
-}
-
 function buildBorderBox(settings: Record<string, unknown>): string[] {
   const out: string[] = [];
   const bw = settings._borderWidth;
@@ -146,7 +143,7 @@ export function compileRule(selector: string, settings: Record<string, unknown>)
 
   let topLevelCustom = '';
   if (typeof settings._cssCustom === 'string' && settings._cssCustom.trim() !== '') {
-    const raw = sanitizeCss(settings._cssCustom.trim());
+    const raw = stripStyleCloseTags(settings._cssCustom.trim());
     if (raw.includes('%root%') || raw.includes('{')) {
       topLevelCustom = raw.replaceAll('%root%', selector);
     } else {
