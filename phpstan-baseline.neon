@@ -1,0 +1,565 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Admin/AdminMenuRegistrar.php
+
+		-
+			message: '#^Parameter \#1 \$handle of function wp_enqueue_script expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Admin/AdminMenuRegistrar.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Admin/SecretCipher.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: src/Php/Admin/SettingsSanitizer.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: src/Php/Builder/BuilderBootstrap.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: src/Php/Builder/BuilderBootstrap.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, Ragnamox\\Personality\\JokeCacheService\|null given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 2
+			path: src/Php/Builder/BuilderBootstrap.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Builder/BuilderBootstrap.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Components/ComponentPropertyResolver.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, DOMDocument\|null given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: src/Php/Converters/HtmlToRagnamoxConverter.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/Php/Converters/HtmlToRagnamoxConverter.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: src/Php/Elements/AbstractElement.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Elements/AbstractElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Elements/Catalog/BreadcrumbsElement.php
+
+		-
+			message: '#^Only booleans are allowed in &&, WP_Post_Type\|null given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: src/Php/Elements/Catalog/BreadcrumbsElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/CodeElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Elements/Catalog/ComponentElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Elements/Catalog/Form/FormCheckboxElement.php
+
+		-
+			message: '#^Casting to string something that''s already string\.$#'
+			identifier: cast.useless
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormInputElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormInputElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormRadioElement.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormRadioElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormSelectElement.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormSelectElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/Form/FormTextareaElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/ImageElement.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/ImageGalleryElement.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/ListElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: src/Php/Elements/Catalog/PostMetaElement.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Elements/Catalog/ShortcodeElement.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 2
+			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 7
+			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\<0, max\>\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Exporter/StandaloneThemeCompiler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 5
+			path: src/Php/Forms/FormSubmissionHandler.php
+
+		-
+			message: '#^Only booleans are allowed in &&, string\|false given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: src/Php/Forms/FormSubmissionHandler.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Forms/FormSubmissionHandler.php
+
+		-
+			message: '#^Calling error_log\(\) is forbidden, Direct error_log\(\) is disallowed in src/Php/\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/Php/Mcp/McpDispatcher.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Mcp/Tools/PageTools.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Mcp/Tools/StyleTools.php
+
+		-
+			message: '#^Parameter \#1 \$pageIds of method Ragnamox\\Exporter\\PackageExporter\:\:exportPackage\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Mcp/Tools/WorkflowTools.php
+
+		-
+			message: '#^Parameter \#2 \$pageIds of method Ragnamox\\Exporter\\StandaloneThemeCompiler\:\:buildZip\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Mcp/Tools/WorkflowTools.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Motion/GsapConfigSerializer.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Personality/JokeCacheService.php
+
+		-
+			message: '#^Only booleans are allowed in &&, mixed given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: src/Php/Personality/JokeCacheService.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 2
+			path: src/Php/Personality/JokeCacheService.php
+
+		-
+			message: '#^Argument of an invalid type array\<int\|WP_Post\>\|null supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: src/Php/Query/QueryLoopEngine.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: src/Php/Query/QueryLoopEngine.php
+
+		-
+			message: '#^Cannot cast int\|WP_Post to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/Php/Query/QueryLoopEngine.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: src/Php/Query/QueryLoopEngine.php
+
+		-
+			message: '#^Cannot call method is_in_stock\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Php/Rendering/ElementConditionEvaluator.php
+
+		-
+			message: '#^Cannot call method is_on_sale\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Php/Rendering/ElementConditionEvaluator.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: src/Php/Rendering/ElementTreeRenderer.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Rendering/HtmlAttributeBuilder.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Rendering/HtmlAttributeBuilder.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/Php/Rendering/HtmlAttributeBuilder.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Rest/AiChatController.php
+
+		-
+			message: '#^Parameter \#2 \$status of class WP_REST_Response constructor expects int\<100, 599\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Rest/BaseController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:esc_like\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:get_col\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:prepare\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 5
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 2
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/Php/Rest/BuilderToolsController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Rest/ExportController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Rest/ExportController.php
+
+		-
+			message: '#^Parameter \#1 \$pageIds of method Ragnamox\\Exporter\\PackageExporter\:\:exportPackage\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Rest/ExportController.php
+
+		-
+			message: '#^Parameter \#2 \$pageIds of method Ragnamox\\Exporter\\StandaloneThemeCompiler\:\:buildZip\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Php/Rest/ExportController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Rest/PageSettingsController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Rest/PageSwitcherController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Rest/PersonalityController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Seo/SeoHeadRenderer.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Php/Seo/SeoHeadRenderer.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: src/Php/Storage/ContentOnlyGuard.php
+
+		-
+			message: '#^Only booleans are allowed in &&, WP_User\|null given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: src/Php/Storage/PageRevisionRepository.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Storage/SaveCoordinator.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: src/Php/Styling/BreakpointRegistry.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 5
+			path: src/Php/Styling/CustomFontStore.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\|false given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: src/Php/Styling/CustomFontStore.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Php/Styling/CustomFontStore.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\|false given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 2
+			path: src/Php/Styling/CustomFontStore.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/Php/Styling/CustomFontStore.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Styling/FrontendStyleEnqueuer.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: src/Php/Styling/GlobalClassRepository.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: src/Php/Styling/ResponsiveCssCompiler.php
+
+		-
+			message: '#^Parameter \#1 \$string of function strtolower expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Php/Styling/SvgSanitizer.php
+
+		-
+			message: '#^Method Ragnamox\\Styling\\VariableRenamePropagator\:\:replaceRecursive\(\) should return T but returns array\<mixed\>\|T of mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Php/Styling/VariableRenamePropagator.php
+
+		-
+			message: '#^Method Ragnamox\\Styling\\VariableRenamePropagator\:\:replaceRecursive\(\) should return T but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Php/Styling/VariableRenamePropagator.php
+
+		-
+			message: '#^Method Ragnamox\\Templates\\TemplateConditionEvaluator\:\:extractRules\(\) should return list\<array\<string, mixed\>\> but returns array\{non\-empty\-array\<int\|string, mixed\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Php/Templates/TemplateConditionEvaluator.php
+
+		-
+			message: '#^Cannot call method get_price_html\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Php/WooCommerce/WooBootstrap.php
+
+		-
+			message: '#^Cannot call method get_sku\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Php/WooCommerce/WooBootstrap.php
+
+		-
+			message: '#^Cannot call method is_in_stock\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Php/WooCommerce/WooBootstrap.php

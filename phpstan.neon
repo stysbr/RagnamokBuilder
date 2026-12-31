@@ -1,11 +1,60 @@
 includes:
   - vendor/szepeviktor/phpstan-wordpress/extension.neon
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - vendor/spaze/phpstan-disallowed-calls/extension.neon
+  - phpstan-baseline.neon
 
 parameters:
-  level: 5
+  level: 8
   paths:
     - src/Php
   treatPhpDocTypesAsCertain: false
+  checkUninitializedProperties: true
+  reportUnmatchedIgnoredErrors: true
   bootstrapFiles:
     - phpstan-bootstrap.php
-  reportUnmatchedIgnoredErrors: false
+  disallowedFunctionCalls:
+    -
+      function: 'eval()'
+      message: 'eval() is blocked outside HMAC-verified CodeElement::renderSignedPhp().'
+      allowIn:
+        - src/Php/Elements/Catalog/CodeElement.php
+    -
+      function: 'exec()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'shell_exec()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'system()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'passthru()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'proc_open()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'popen()'
+      message: 'Shell execution is disallowed.'
+    -
+      function: 'unserialize()'
+      message: 'Use JSON instead of unserialize().'
+    -
+      function: 'extract()'
+      message: 'extract() pollutes local scope and is disallowed.'
+    -
+      function: 'var_dump()'
+      message: 'Debug output is disallowed in production code.'
+    -
+      function: 'print_r()'
+      message: 'Debug output is disallowed in production code.'
+    -
+      function: 'dd()'
+      message: 'Debug output is disallowed in production code.'
+    -
+      function: 'dump()'
+      message: 'Debug output is disallowed in production code.'
+    -
+      function: 'error_log()'
+      message: 'Direct error_log() is disallowed in src/Php/.'
