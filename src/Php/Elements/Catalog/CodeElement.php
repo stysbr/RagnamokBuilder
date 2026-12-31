@@ -7,8 +7,7 @@ namespace Ragnamox\Elements\Catalog;
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamox\Admin\SettingsRepository;
-use Ragnamox\Core\ThemeKernel;
+use Closure;
 use Ragnamox\Domain\ElementNode;
 use Ragnamox\Elements\AbstractElement;
 use Ragnamox\Elements\CodeSignatureGuard;
@@ -16,6 +15,14 @@ use Ragnamox\Styling\CssRuleBuilder;
 
 final class CodeElement extends AbstractElement
 {
+    /**
+     * @param (Closure(): bool)|null $isDynamicPhpEnabled
+     */
+    public function __construct(
+        private readonly ?Closure $isDynamicPhpEnabled = null,
+        private readonly ?CodeSignatureGuard $signatureGuard = null,
+    ) {
+    }
     public function name(): string { return 'code'; }
     public function label(): string { return 'Code (HTML/CSS/JS)'; }
     public function category(): string { return 'code'; }
@@ -69,14 +76,13 @@ final class CodeElement extends AbstractElement
 
     private function renderSignedPhp(string $php, string $signature): string
     {
-        $container = ThemeKernel::boot()->container();
-        $enabled = (bool) $container->get(SettingsRepository::class)->get('enable_dynamic_php', false);
-        if (!$enabled) {
+        if ($this->isDynamicPhpEnabled === null || $this->signatureGuard === null) {
             return '';
         }
-
-        $guard = $container->get(CodeSignatureGuard::class);
-        if (!$guard->verify($php, $signature)) {
+        if (!($this->isDynamicPhpEnabled)()) {
+            return '';
+        }
+        if (!$this->signatureGuard->verify($php, $signature)) {
             return '';
         }
 

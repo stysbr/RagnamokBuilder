@@ -189,7 +189,21 @@ final class ThemeKernel
         $c = $this->container;
         $c->set(ElementTreeNormalizer::class, static fn(): ElementTreeNormalizer => new ElementTreeNormalizer());
         $c->set(ElementTreeValidator::class, static fn(): ElementTreeValidator => new ElementTreeValidator());
-        $c->set(ElementRegistry::class, static fn(): ElementRegistry => ElementCatalogBootstrap::createDefaultRegistry());
+        $c->set(ElementRegistry::class, static fn(ServiceContainer $s): ElementRegistry => ElementCatalogBootstrap::createDefaultRegistry(
+            static fn(): bool => (bool) $s->get(SettingsRepository::class)->get('enable_dynamic_php', false),
+            $s->get(CodeSignatureGuard::class),
+            static function () use ($s): bool {
+                $disabled = (bool) $s->get(SettingsRepository::class)->get('disable_lazy_load', false);
+                if (!$disabled && function_exists('is_singular') && is_singular() && function_exists('get_queried_object_id')) {
+                    $postId = (int) get_queried_object_id();
+                    if ($postId > 0) {
+                        $ps = $s->get(PageSettingsRepository::class)->get($postId);
+                        $disabled = isset($ps['disable_lazy_load']) && (bool) $ps['disable_lazy_load'];
+                    }
+                }
+                return $disabled;
+            },
+        ));
         $c->set(PageContentRepository::class, static fn(): PageContentRepository => new PageContentRepository());
         $c->set(PageRevisionRepository::class, static fn(): PageRevisionRepository => new PageRevisionRepository());
         $c->set(PageSettingsRepository::class, static fn(): PageSettingsRepository => new PageSettingsRepository());

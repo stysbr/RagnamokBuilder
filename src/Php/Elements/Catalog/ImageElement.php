@@ -7,15 +7,20 @@ namespace Ragnamox\Elements\Catalog;
 if (!defined('ABSPATH')) {
     exit;
 }
-use Ragnamox\Admin\SettingsRepository;
-use Ragnamox\Core\ThemeKernel;
+use Closure;
 use Ragnamox\Domain\ElementNode;
 use Ragnamox\Elements\AbstractElement;
 use Ragnamox\Rendering\HtmlAttributeBuilder;
-use Ragnamox\Storage\PageSettingsRepository;
 
 final class ImageElement extends AbstractElement
 {
+    /**
+     * @param (Closure(): bool)|null $isLazyLoadDisabled
+     */
+    public function __construct(
+        private readonly ?Closure $isLazyLoadDisabled = null,
+    ) {
+    }
     public function name(): string { return 'image'; }
     public function label(): string { return 'Image'; }
     public function category(): string { return 'basic'; }
@@ -38,18 +43,7 @@ final class ImageElement extends AbstractElement
             return '';
         }
 
-        $disableLazy = false;
-        if (function_exists('get_queried_object_id')) {
-            $container = ThemeKernel::boot()->container();
-            $disableLazy = (bool) $container->get(SettingsRepository::class)->get('disable_lazy_load', false);
-            if (!$disableLazy && function_exists('is_singular') && is_singular()) {
-                $postId = (int) get_queried_object_id();
-                if ($postId > 0) {
-                    $ps = $container->get(PageSettingsRepository::class)->get($postId);
-                    $disableLazy = !empty($ps['disable_lazy_load']);
-                }
-            }
-        }
+        $disableLazy = $this->isLazyLoadDisabled !== null ? ($this->isLazyLoadDisabled)() : false;
 
         $attrs = $this->rootAttributes($node, ['rgmx-image']);
         $attrs['src'] = $src;

@@ -151,12 +151,6 @@ parameters:
 			path: src/Php/Elements/Catalog/Form/FormTextareaElement.php
 
 		-
-			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
-			identifier: empty.notAllowed
-			count: 1
-			path: src/Php/Elements/Catalog/ImageElement.php
-
-		-
 			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
 			identifier: ternary.shortNotAllowed
 			count: 1
@@ -179,36 +173,6 @@ parameters:
 			identifier: empty.notAllowed
 			count: 1
 			path: src/Php/Elements/Catalog/ShortcodeElement.php
-
-		-
-			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
-			identifier: arrayFilter.strict
-			count: 2
-			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
-
-		-
-			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
-			identifier: empty.notAllowed
-			count: 7
-			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
-
-		-
-			message: '#^Only booleans are allowed in a negated boolean, int\<0, max\>\|false given\.$#'
-			identifier: booleanNot.exprNotBoolean
-			count: 1
-			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
-
-		-
-			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
-			identifier: booleanNot.exprNotBoolean
-			count: 1
-			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
-
-		-
-			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
-			identifier: ternary.shortNotAllowed
-			count: 2
-			path: src/Php/Exporter/DynamicTemplatePhpCompiler.php
 
 		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'

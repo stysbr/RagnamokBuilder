@@ -7,6 +7,7 @@ namespace Ragnamox\Elements;
 if (!defined('ABSPATH')) {
     exit;
 }
+use Closure;
 use Ragnamox\Elements\Catalog\AccordionNestedElement;
 use Ragnamox\Elements\Catalog\BackToTopElement;
 use Ragnamox\Elements\Catalog\BlockElement;
@@ -58,8 +59,15 @@ use Ragnamox\WooCommerce\WooCatalogBootstrap;
 
 final class ElementCatalogBootstrap
 {
-    public static function createDefaultRegistry(): ElementRegistry
-    {
+    /**
+     * @param (Closure(): bool)|null $isDynamicPhpEnabled
+     * @param (Closure(): bool)|null $isLazyLoadDisabled
+     */
+    public static function createDefaultRegistry(
+        ?Closure $isDynamicPhpEnabled = null,
+        ?CodeSignatureGuard $signatureGuard = null,
+        ?Closure $isLazyLoadDisabled = null,
+    ): ElementRegistry {
         $registry = new ElementRegistry();
 
         $defaults = [
@@ -76,13 +84,13 @@ final class ElementCatalogBootstrap
             new SpacerElement(),
             new IconBoxElement(),
             new ListElement(),
-            new ImageElement(),
+            new ImageElement($isLazyLoadDisabled),
             new ImageGalleryElement(),
             new VideoElement(),
             new SvgElement(),
             new ButtonElement(),
             new CustomHtmlElement(),
-            new CodeElement(),
+            new CodeElement($isDynamicPhpEnabled, $signatureGuard),
             new ShortcodeElement(),
             new TemplateElement(),
             new ComponentElement(),
