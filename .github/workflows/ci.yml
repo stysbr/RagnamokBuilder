@@ -8,7 +8,7 @@ on:
 
 jobs:
   frontend:
-    name: Typecheck, Test & Build (Node)
+    name: Lint, Map Check, Typecheck, Test & Build (Node)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run check:map
       - run: npm run typecheck
       - run: npm run test -- --run
       - run: npm run build
@@ -52,7 +54,7 @@ jobs:
           tools: composer
       - name: Install dev dependencies (when composer.lock or valid manifest is available)
         run: composer install --no-interaction --prefer-dist
-      - name: Run PHPStan
-        run: composer lint
+      - name: Run PHPStan (Level 8 + strict rules + baseline)
+        run: php -d memory_limit=1G vendor/bin/phpstan analyse --configuration=phpstan.neon --no-progress
       - name: Run PHPUnit
-        run: composer test
+        run: vendor/bin/phpunit --configuration=phpunit.xml.dist
