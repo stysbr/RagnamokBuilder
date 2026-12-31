@@ -3,8 +3,8 @@
 > **Important for contributors & agents:** This file is the primary architectural atlas for **Ragnamox Builder**.
 > Update it whenever files, modules, REST endpoints, DB tables, CPTs, or important hooks are added, removed, moved, or renamed.
 
-**Last Updated:** 2026-12-27  
-**Status:** Pre-open-source security & readiness hardening complete (PHP 8.2+, WordPress 6.5+, React 19 + TypeScript + Vite)
+**Last Updated:** 2027-01-01  
+**Status:** Phase 1–3 deterministic guardrails active (ESLint Flat Config, PHPStan Level 8 + baseline, PHPUnit bootstrap, PHP↔TS contract parity, `CODEBASE_MAP.md` auto-guard)
 
 ---
 
@@ -66,14 +66,10 @@ Dependency rule (no circular imports):
 
 ### Root & Tooling
 - `style.css`, `functions.php`, `index.php`, `page.php`, `single.php`, `archive.php`, `search.php`, `404.php`, `header.php`, `footer.php`, `sidebar.php`, `comments.php` — WordPress theme entry points delegating to `ThemeKernel` and `TemplateDispatcher`.
-- `composer.json`, `phpstan.neon`, `phpunit.xml.dist` — PHP 8.2+ PSR-4 (`Ragnamox\`), PHPStan level config, and PHPUnit 11 config.
-- `package.json`, `tsconfig.json`, `vite.config.ts` — Node/Vite multi-entry build, Vitest unit tests, React 19, Zustand, Immer, GSAP, Radix Icons, and DOMPurify.
-- `docker-compose.yml` — Local WordPress 6.7 / PHP 8.3 + MariaDB 11.4 + WP-CLI dev stack (bound to `127.0.0.1:8088`).
-- `.github/workflows/ci.yml` — Frontend typecheck/test/build, PHP 8.2/8.3 syntax lint, `composer validate --strict`, and PHPStan/PHPUnit quality job.
-- `.github/workflows/release.yml` — Builds `dist/` and packages an installable `ragnamox-builder.zip` release artifact.
-- `mcp-server/stdio-bridge.mjs` — Zero-dependency STDIO-to-HTTP MCP bridge (serialized request queue, 30s timeout, non-localhost HTTP Bearer warning).
-- `mcp-server/agent-bridge.mjs` — Optional loopback CLI agent bridge (`127.0.0.1:4177`, fail-closed `RAGNAMOX_BRIDGE_TOKEN` auth with `timingSafeEqual`, byte-length cap HTTP 413, origin allowlist).
-- `scripts/` — `wp-setup.sh` (random password or `WP_ADMIN_PASSWORD`).
+- `composer.json`, `composer.lock`, `phpstan.neon`, `phpstan-bootstrap.php`, `phpstan-baseline.neon`, `phpunit.xml.dist` — PHP 8.2+ PSR-4 (`Ragnamox\`), PHPStan Level 8 (`phpstan-wordpress`, `phpstan-strict-rules`, `spaze/phpstan-disallowed-calls`, baseline for legacy debt), and PHPUnit 11 config.
+- `package.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.mjs` — Node/Vite multi-entry build, ESLint Flat Config (`exhaustive-deps`, SRP line warnings, boundary imports, `fetch`/timer guards), Vitest unit & parity tests, React 19, `@assistant-ui/react`, Zustand, Immer, GSAP, Radix Icons, and DOMPurify.
+- `child-theme/` — Starter `ragnamox-builder-child` theme.
+- `scripts/` — `wp-setup.sh` (random password or `WP_ADMIN_PASSWORD`), `check-codebase-map.mjs` (zero-dependency `CODEBASE_MAP.md` drift guard).
 - `LICENSE` — Canonical full GNU General Public License Version 2 text.
 
 ### Backend (`src/Php/`)
@@ -83,9 +79,9 @@ Dependency rule (no circular imports):
 - **Styling:** `CssRuleBuilder` (`stripStyleCloseTags()` fixed-point loop & `sanitizeCssValue()`), `ResponsiveCssCompiler` (sanitized selectors & fixed-point strip), `CssVariableManager`, `GlobalClassRepository` (`sanitize_html_class` on `save()`), `ColorPaletteRepository`, `BreakpointRegistry`, `CustomFontStore`, `DerivedCssCacheStore`, `ThemeStyleEngine`, `VariableRenamePropagator`, `FrontendStyleEnqueuer`, `SvgSanitizer` (blocks `<!DOCTYPE`/`<!ENTITY`, external `url()`, obfuscated schemes).
 - **Elements:** `AbstractElement`, `ElementRegistry`, `ElementCatalogBootstrap`, `CodeSignatureGuard` (uses `AUTH_SALT` or persistent random option secret), plus 47 native elements under `Catalog/` (`SlotElement` gates `_slotHtml` via `ComponentElement::isRendering()`; `ShortcodeElement` honors `_shortcodeRestricted`; `CodeElement` loop-strips `</style>` and `</script>`; `FormElement` reads `ElementTreeRenderer::currentOwnerPostId()`).
 - **Rendering:** `TemplateDispatcher`, `PageRenderer` (uses `renderForPost()`), `ElementTreeRenderer` (tracks owning post ID), `ElementConditionEvaluator`, `HtmlAttributeBuilder` (strips ASCII control chars/whitespace before URL scheme checks, blocks `srcdoc`, validates `poster`/`data`/`background`/`srcset`).
-- **REST (`src/Php/Rest/`):** `BaseController`, `RestRouteRegistrar`, `SettingsController`, `PageContentController`, `PageSettingsController`, `PageSwitcherController`, `ElementsController`, `ComponentsController` (uses `prepareComponentElements()` + Client Mode guard), `StylesController`, `MotionController`, `PersonalityController` (`POST /ragnamox/v1/personality/jokes/refresh`, nonce + `CAP_USE_BUILDER`, returns `403` in Client Mode), `BuilderToolsController` (preserves status on template update, returns sanitized revision elements), `ExportController`, `SubmissionsController` (`esc_like()` + whitespace-safe CSV formula guard), `AdminToolsController` (`esc_like()` + guarded `wp_count_posts()`).
-- **MCP (`src/Php/Mcp/`):** `McpAuthGuard` (sets explicit MCP Bearer context), `McpController` (resets Bearer context in `finally`), `McpDispatcher` (hides raw internal exception messages), `McpToolRegistry`, `Tools/PageTools` (allowlists `post_type`/`status` on `create_page`), `Tools/StyleTools`, `Tools/WorkflowTools` (routes `upsert_component` through `prepareComponentElements()`).
-- **Abilities, Builder, Admin:** `PageAbilities`, `StyleAbilities`, `TemplateAbilities` (verifies `ragnamox_template` post type before update), `BuilderBootstrap` (`ABSPATH` guarded, `edit_post` check in `addRowAction()`), `AdminMenuRegistrar` (creates default `Home` as `draft`, aligns `Global Styles` to `CAP_EDIT_GLOBAL_STYLES`), `AdminPageRenderer` (restricts `systemInfo`/`submissions_count` to `manage_options`), `GlobalStylesPageRenderer`, `SettingsRepository`, `SettingsSanitizer`, `SettingsSchema`.
+- **REST (`src/Php/Rest/`):** `BaseController`, `RestRouteRegistrar`, `SettingsController`, `PageContentController`, `PageSettingsController`, `PageSwitcherController`, `ElementsController`, `ComponentsController` (uses `prepareComponentElements()` + Client Mode guard), `StylesController`, `MotionController`, `AiChatController` (`/ai/status`, `/ai/test`, `/ai/chat` OpenAI-compatible proxy executing native MCP tools with native-first/`_cssCustom` system rules), `PersonalityController` (`POST /ragnamox/v1/personality/jokes/refresh`, nonce + `CAP_USE_BUILDER`, returns `403` in Client Mode), `BuilderToolsController` (preserves status on template update, returns sanitized revision elements), `ExportController`, `SubmissionsController` (`esc_like()` + whitespace-safe CSV formula guard), `AdminToolsController` (`esc_like()` + guarded `wp_count_posts()`).
+- **MCP (`src/Php/Mcp/`):** `McpAuthGuard` (sets explicit MCP Bearer context), `McpController` (resets Bearer context in `finally`), `McpDispatcher` (hides raw internal exception messages), `McpToolRegistry`, `Tools/PageTools.php` (11 tools; native-first + `_cssCustom` guidance; allowlists `post_type`/`status` on `create_page`), `Tools/StyleTools.php` (7 tools), `Tools/WorkflowTools.php` (9 tools; routes `upsert_component` through `prepareComponentElements()`).
+- **Abilities, Builder, Admin:** `PageAbilities`, `StyleAbilities`, `TemplateAbilities` (verifies `ragnamox_template` post type before update), `BuilderBootstrap` (`ABSPATH` guarded, `edit_post` check in `addRowAction()`, passes `aiConfigured`/`aiProvider`/`aiModel`), `AdminMenuRegistrar` (creates default `Home` as `draft`, aligns `Global Styles` to `CAP_EDIT_GLOBAL_STYLES`), `AdminPageRenderer` (restricts `systemInfo`/`submissions_count` to `manage_options`), `GlobalStylesPageRenderer`, `SecretCipher.php` (libsodium/AES-256-GCM BYOK encryption + SSRF URL guard), `SettingsRepository`, `SettingsSanitizer`, `SettingsSchema`.
 - **Exporter & Converters:** `PackageExporter`, `PackageImporter` (allowlists `post_type`, sanitizes components, `wp_slash()` on `template_conditions`), `StandaloneThemeCompiler` (`ABSPATH` guarded, defaults to `['publish']`, random archive filename in guarded `uploads/ragnamox/exports/`), `DynamicTemplatePhpCompiler` (fails closed on `preg_replace` null), `ThemeZipAssetWriter`, `HtmlToRagnamoxConverter` (`LIBXML_NONET`, sanitizes `svg`/`href`).
 - **Personality (`src/Php/Personality/`):** `JokeCacheService` (transient `ragnamox_jokes_v1` 12h TTL, 30m offline backoff, 60s refresh lock, `wp_safe_remote_get()` 2.5s timeout, 8 classic dev fallbacks, bypassed in Client Mode), `CopyProvider` (dual-tone PHP copy helper).
 - **Forms, Motion, Popups, Query, SEO, Templates, WooCommerce, CLI:** `FormSubmissionHandler` (validates post/form existence, caps field count/payload size, uses `wp_safe_remote_post()`), `SubmissionTableSchema`, `GsapAssetEnqueuer`, `GsapConfigSerializer`, `TimelineRepository`, `PopupRenderer`, `QueryLoopEngine`, `FilterIndexSchema`, `SeoHeadRenderer`, `TemplatePostType`, `TemplateResolver`, `TemplateConditionEvaluator`, `WooBootstrap`, `WooCatalogBootstrap`, `WooCommerce/Elements/*` (`WooProductsElement` caps `limit` to `1..100`, `columns` to `1..12`), `RagnamoxCliCommand`.
@@ -93,22 +89,26 @@ Dependency rule (no circular imports):
 ### Frontend (`src/`)
 - **`src/Editor/shared/`:** `apiClient.ts`, `bridge.ts`, `clientEditable.ts`, `component.ts`, `cpt.ts`, `cssCompiler.ts`, `dnd.ts`, `element.ts`, `elementDefaults.ts` (aligned `offcanvas` `Toggle (Close)` interaction schema), `googleFonts.ts`, `gsapPlayer.ts`, `hoverPresets.ts`, `htmlSanitizer.ts` (`DOMPurify` HTML/SVG sanitizers + fixed-point `stripStyleCloseTags`), `motion.ts`, `motionPresets.ts` (**58** presets), `motionPreviewBus.ts`, `pageSettings.ts`, `personality/{copy.ts,roasts.ts}` (dual-tone microcopy, 1×/session UX roasts, save-joke cadence, Light Mode prank copy), `snippet.ts`, `snippetV2.ts` (deep sanitization of bundled components, `php_signature`, short tags, `_backgroundImage`, embedded JS detection), `style.ts`, `styleTarget.ts`.
 - **`src/Editor/store/`:** `useEditorStore.ts`, `storeTypes.ts`, `slices/{componentsSlice,elementsSlice,historySlice,styleActions,treeActions}.ts`.
-- **`src/Editor/shell/`:** `BuilderLayout.tsx` (safe history guard reset, personality roasts & lazy joke refresh), `LightModePrankButton.tsx` (escalating Light Mode prank toggle, hidden in Client Mode), `LiveCanvas.tsx` (interactive React portal canvas with DOMPurify-sanitized raw HTML/SVG; unsandboxed for WebKit/Safari event dispatch), `CanvasPreviewNode.tsx` (sanitized HTML + `stripStyleCloseTags`), `CanvasLeafRenderer.tsx` (sanitized `svg` + `rich-text`), `ComponentThumbnail.tsx` (`sandbox="allow-same-origin"`, sanitized HTML, cycle guard), `HoverStateStudio.tsx` (`sandbox="allow-same-origin"`, sanitized HTML, cycle guard), `ExportLibraryModal.tsx` (state sync on reopen), `AgentPromptBox.tsx` (clipboard error handling, debounced `/health` only on token change), `Inspector.tsx`, `StructureTree.tsx`, `ClassStateBar.tsx`, `MotionTimeline/*`, modals & panels.
+- **`src/Editor/shell/`:** `main.tsx`, `BuilderLayout.tsx`, `Topbar.tsx`, `ClientTopbar.tsx`, `ClientPopover.tsx`, `ClientContentDrawer.tsx`, `LightModePrankButton.tsx`, `LiveCanvas.tsx` (React portal iframe canvas + smart `selectedId` auto-scroll), `CanvasContextMenu.tsx`, `CanvasPreviewNode.tsx`, `CanvasLeafRenderer.tsx`, `ComponentThumbnail.tsx`, `ComponentsPanel.tsx`, `HoverStateStudio.tsx`, `HoverTooltip.tsx`, `GlobalStylesWorkspace.tsx`, `ElementIcon.tsx`, `ElementPicker.tsx`, `EditorIcons.tsx`, `RagnamoxLogo.tsx`, `PanelErrorBoundary.tsx`, `CommandPalette.tsx`, `PageSwitcher.tsx`, `PageSettingsModal.tsx`, `RevisionsModal.tsx`, `TemplatesManagerModal.tsx`, `HtmlImporterModal.tsx`, `ExportLibraryModal.tsx`, `Inspector.tsx`, `StructureTree.tsx`, `ClassStateBar.tsx`, `AgentPromptBox.tsx`, `AiChatPanel.tsx` (`@assistant-ui/react` live chat), `aiActivityHighlight.ts` (lightweight iframe ghost cursor + emerald pulse), `useCanvasMotionPreview.ts`, `MotionTimeline/`.
 - **`src/Editor/controls/`:** Universal property, spacing, layout, grid, typography, background, border/shadow, motion, query loop, conditions, dynamic data, and custom attribute controls.
-- **`src/Admin/`:** `AdminApp.tsx`, `DashboardPage.tsx`, `SubmissionsPage.tsx` (250ms search debounce + `Escape` modal close), `ToolsPage.tsx`, `ExportImportSection.tsx` (valid package JSON placeholder), `McpTokenSection.tsx`.
-- **`src/GlobalStyles/`:** `GlobalStylesApp.tsx`, `VariablesSection.tsx`, `PalettesSection.tsx`, `ClassesSection.tsx`, `ThemeBreakpointsSection.tsx`, `FontsSection.tsx`, `StyleGuidePreview.tsx`.
+- **`src/Admin/`:** `main.tsx`, `types.ts`, `AdminApp.tsx`, `DashboardPage.tsx`, `SubmissionsPage.tsx` (250ms search debounce + `Escape` modal close), `ToolsPage.tsx`, `ExportImportSection.tsx`, `AiGatewaySection.tsx` (BYOK OpenAI-compatible presets + test connection), `McpTokenSection.tsx` (Streamable HTTP `rgmx-mcp` config & one-click Install Prompt).
+- **`src/GlobalStyles/`:** `main.tsx`, `GlobalStylesApp.tsx`, `VariablesSection.tsx`, `PalettesSection.tsx`, `ClassesSection.tsx`, `ThemeBreakpointsSection.tsx`, `FontsSection.tsx`, `StyleGuidePreview.tsx`.
 - **`src/Frontend/`:** `interactive.ts` (idempotent `dataset.rgmx*Bound` flags, module-level `keydown` guard, `CSS.escape()` on `panel.id`), `gsap-runtime.ts`.
 
 ### Tests (`tests/`)
-- `tests/Editor/` — 14 Vitest suites (`apiClient`, `clientEditable`, `component`, `cssCompiler`, `dnd`, `editorStore`, `elementContext`, `elementDefaults`, `googleFonts`, `motionTimeline`, `personality`, `snippet`, `snippetV2`, `styleTarget`).
-- `tests/Php/Unit/` — `ElementTreeTest.php`, `ServiceContainerTest.php` (requires PHPUnit 11 / `composer install`).
+- `tests/Editor/` — 15 Vitest suites (`apiClient`, `clientEditable`, `component`, `contractParity`, `cssCompiler`, `dnd`, `editorStore`, `elementContext`, `elementDefaults`, `googleFonts`, `motionTimeline`, `personality`, `snippet`, `snippetV2`, `styleTarget`).
+- `tests/Php/` — `bootstrap.php` (defines `ABSPATH` for standalone CLI runs) + `Unit/ElementTreeTest.php`, `Unit/ServiceContainerTest.php` (PHPUnit 11).
 
 ---
 
 ## 3. Verification Summary
 
+- `npm run lint` — ESLint Flat Config (`eslint.config.mjs`)
 - `npm run typecheck` — TypeScript strict check
-- `npm run test -- --run` — Vitest unit tests
+- `npm run test -- --run` — Vitest unit & PHP↔TS contract parity tests
+- `npm run check:map` — `CODEBASE_MAP.md` drift guard (`scripts/check-codebase-map.mjs`)
 - `npm run build` — Vite multi-entry production build -> `dist/`
 - `php -l` — Syntax validation across all PHP files (via Docker container)
+- `vendor/bin/phpstan analyse` — PHPStan Level 8 (`strict-rules`, `disallowed-calls`, baseline)
+- `vendor/bin/phpunit` — PHPUnit 11 unit tests (`tests/Php/bootstrap.php`)
 - `composer validate --strict` — Composer manifest check

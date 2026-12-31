@@ -64,7 +64,20 @@ Every file, class, and component must have a single responsibility.
   - TypeScript/React: `npm run typecheck`, `npm run test -- --run`, and `npm run build`.
   - Keep `CODEBASE_MAP.md` synchronized with the actual directory tree.
 
-## 6. Domain Rules
+## 6. Mandatory Verification Gate
+Before closing any task or committing changes, every AI agent **must** run and pass all applicable checks with `0` errors:
+- **Frontend / Docs / Map:**
+  1. `npm run lint` (`eslint src` — ESLint Flat Config)
+  2. `npm run typecheck` (`tsc --noEmit`)
+  3. `npm run test -- --run` (Vitest unit & PHP↔TS contract parity tests)
+  4. `npm run check:map` (`node scripts/check-codebase-map.mjs`)
+  5. `npm run build` (`vite build`)
+- **Backend PHP (when any `.php` or Composer file changes):**
+  6. `php -l` across modified/all `src/Php/` files
+  7. `vendor/bin/phpstan analyse --configuration=phpstan.neon` (Level 8 + strict-rules + disallowed-calls + baseline)
+  8. `vendor/bin/phpunit --configuration=phpunit.xml.dist` (PHPUnit 11 via `tests/Php/bootstrap.php`)
+
+## 7. Domain Rules
 - Backend PHP & WordPress: `.agents/rules/php-srp-architecture.md`
 - Frontend React + TS Editor: `.agents/rules/react-editor-architecture.md`
 - Codebase Map Protocol: `.agents/rules/codebase-map-protocol.md`
