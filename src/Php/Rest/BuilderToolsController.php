@@ -154,7 +154,7 @@ final class BuilderToolsController extends BaseController
     public function listRevisions(WP_REST_Request $request): WP_REST_Response
     {
         $postId = absint((string) $request->get_param('id'));
-        if ($postId > 0 && !current_user_can('edit_post', $postId)) {
+        if ($postId <= 0 || !current_user_can('edit_post', $postId)) {
             return $this->ok(['message' => 'Forbidden.'], 403);
         }
         $summary = array_map(static fn(array $r): array => [

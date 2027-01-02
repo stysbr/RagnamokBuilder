@@ -305,7 +305,10 @@ final class ThemeKernel
         $c->set(PageSettingsController::class, static fn(ServiceContainer $s): PageSettingsController => new PageSettingsController($s->get(PageSettingsRepository::class)));
         $c->set(PageSwitcherController::class, static fn(): PageSwitcherController => new PageSwitcherController());
         $c->set(ElementsController::class, static fn(ServiceContainer $s): ElementsController => new ElementsController($s->get(ElementRegistry::class)));
-        $c->set(ComponentsController::class, static fn(ServiceContainer $s): ComponentsController => new ComponentsController($s->get(ComponentRepository::class)));
+        $c->set(ComponentsController::class, static fn(ServiceContainer $s): ComponentsController => new ComponentsController(
+            $s->get(ComponentRepository::class),
+            $s->get(SaveCoordinator::class),
+        ));
         $c->set(StylesController::class, static fn(ServiceContainer $s): StylesController => new StylesController(
             $s->get(StyleAbilities::class),
             $s->get(BreakpointRegistry::class),

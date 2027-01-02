@@ -139,7 +139,7 @@ final class PageSwitcherController extends BaseController
         ], true);
 
         if (is_wp_error($postId)) {
-            return $this->ok(['error' => $postId->get_error_message()], 500);
+            return $this->ok(['error' => 'Failed to create page.'], 500);
         }
 
         if ($postType === TemplatePostType::POST_TYPE) {

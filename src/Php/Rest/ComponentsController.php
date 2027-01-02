@@ -9,7 +9,6 @@ if (!defined('ABSPATH')) {
 }
 use Ragnamox\Components\ComponentRepository;
 use Ragnamox\Core\CapabilityManager;
-use Ragnamox\Core\ThemeKernel;
 use Ragnamox\Storage\SaveCoordinator;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -18,6 +17,7 @@ final class ComponentsController extends BaseController
 {
     public function __construct(
         private readonly ComponentRepository $components,
+        private readonly SaveCoordinator $saveCoordinator,
     ) {
     }
 
@@ -69,7 +69,7 @@ final class ComponentsController extends BaseController
 
         $elements = isset($raw['elements']) && is_array($raw['elements']) ? array_values($raw['elements']) : [];
         if ($elements !== []) {
-            $prepared = ThemeKernel::boot()->container()->get(SaveCoordinator::class)->prepareComponentElements($elements, $existingElements);
+            $prepared = $this->saveCoordinator->prepareComponentElements($elements, $existingElements);
             if (!$prepared['ok']) {
                 return $this->ok(['saved' => false, 'message' => 'Invalid component elements.', 'errors' => $prepared['errors']], 422);
             }

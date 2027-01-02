@@ -233,8 +233,8 @@ final class AiChatController extends BaseController
                         if ($this->isMutatingTool($name)) {
                             $didMutate = true;
                         }
-                    } catch (\Throwable $e) {
-                        $output = ['error' => $e->getMessage()];
+                    } catch (\Throwable) {
+                        $output = ['error' => 'Tool execution failed due to an internal error.'];
                         $ok = false;
                     }
                 }
